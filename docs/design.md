@@ -135,25 +135,35 @@ word    = 连续的非空白且非 ( ) " | 字符 ;
 | `after:` `before:` | | 含边界日期：YYYY / YYYY-MM / YYYY-MM-DD（`after:2026-09` = ≥09-01，`before:2026-09` = ≤09-30） | `after:2026-09` |
 | `has:` | | `attachment` | `has:attachment` |
 
-语义：ASCII 不区分大小写；子串匹配；`/re/` 为 Rust regex，默认作用于标题+正文，可加字段前缀。
+语义：ASCII 不区分大小写；子串匹配；`/re/` 为 Rust regex，默认不区分大小写（`(?-i)` 关闭），默认作用于标题+正文（不含附件名），`file:/re/` 作用于附件名。
 
-编译：≥3 字符的文本叶子 → `id IN (SELECT rowid FROM notice_fts WHERE notice_fts MATCH ?)`（列过滤 + 双引号转义，参数绑定）；<3 字符 → 对应列 `LIKE ? ESCAPE '\'`；正则 → 自定义 `regexp(pattern, text)` 函数（编译结果缓存）。
+细则：
 
-排序：默认 `published DESC, id DESC`；`--sort relevance` 用 `bm25(notice_fts)`，查询中无正向 FTS 叶子时回退日期排序并在 stderr 提示。
+- `OR` 仅大写（或 `|`）；小写 `or` 是普通词。
+- 未知的 `name:` 不是字段，整个 token 作为普通词（如 `http://x`）。
+- 字段分隔符仅 ASCII `:`，全角 `：` 不算。
+- `-` 必须紧贴检索项；`-` 后为空白、`)`、`|` 或结尾是错误。
+- `ext:`/`src:`/`kind:`/`after:`/`before:`/`has:` 不接受正则；`has:` 只接受 `attachment`。
+- `src:v` = 来源 id 等于 v（ASCII 小写化）或名称包含 v。
+- 引号短语无转义；正则内 `\/` 表示 `/`，其他 `\x` 原样交给 regex。
+
+编译：≥3 字符的文本叶子 → `id IN (SELECT rowid FROM notice_fts WHERE notice_fts MATCH ?)`（列过滤 + 双引号转义，参数绑定）；<3 字符 → 对应列 `LIKE ? ESCAPE '\'`（正文用 `ifnull(body,'')`，使取反对无正文的通知仍正确）；正则 → 自定义 `regexp(pattern, text)` 函数（编译结果缓存，无效正则在编译查询时即报错）。
+
+排序：默认 `published DESC, id DESC`；`--sort relevance` 对所有「正向且 ≥3 字」的文本叶子以 OR 连接做 FTS 查询，经 LEFT JOIN 取 `bm25(notice_fts)`，未命中的行（如仅 LIKE 命中）排在最后；无此类叶子时回退日期排序并在 stderr 提示。
 
 ## 7. CLI
 
 | 命令 | 参数 | 行为 |
 |---|---|---|
-| `nwq search` / `s` | `<QUERY>...`（拼接为查询串）, `--src <ID>`(可重复), `--kind <KIND>`(可重复), `--since/--until <DATE>`, `-n/--limit <N>`=20, `--sort date\|relevance`, `--format table\|json\|jsonl\|url` | 表格列：ID、日期、来源、标题（按显示宽度截断）、附件数；旗标等价于 AND 对应字段项 |
-| `nwq show <ID>` | | 标题、日期、来源、作者、URL、正文、附件列表 |
-| `nwq open <ID>` | | 系统浏览器打开 URL |
-| `nwq sources` | `--kind` | 来源、类型、条数、最近发布日期 |
+| `nwq search` / `s` | `<QUERY>...`（拼接为查询串）, `--src <ID>`(可重复), `--kind <KIND>`(可重复), `--since/--until <DATE>`, `-n/--limit <N>`=20（0 不限）, `--sort date\|relevance`, `--format table\|json\|jsonl\|url` | 选项可写在查询词之间或之后（argv 预处理会把已识别的选项前移；单独的 `-n` 总是选项）。表格列：ID、日期、来源（名称）、标题（按显示宽度截断）、附件数；旗标等价于 AND 对应字段项，重复的 `--src`/`--kind` 之间为 OR。无结果、结果被截断、相关度排序回退的提示写 stderr，无结果仍退出 0。json/jsonl 字段：`id,title,published,url,author,origin,sources[{id,name}],attachments[{name,url,ext}]`，不含 `body` |
+| `nwq show <ID>` | | 标题（加粗）、日期、来源、作者、发布单位、链接、空行、正文（无正文时提示用 `nwq open`）、附件列表；终端控制字符会被过滤 |
+| `nwq open <ID>` | | 系统浏览器打开 URL；仅 http(s)，否则拒绝 |
+| `nwq sources` | `--kind`(可重复) | 列 ID、名称、类型、通知数、最近发布 |
 | `nwq sync` | `--url <URL>`（env `NWQ_INDEX_URL`）, `--force` | 读 manifest → schema 不符则提示升级 nwq；sha256 与本地相同则“已是最新”；否则下载到临时文件、校验 sha256、解压、原子替换 |
 | `nwq crawl` | `--src <ID>`(可重复), `--full`, `--since <DATE>`, `--max-pages <N>` | 见第 4 节；每个来源一行 `<id>\t新增 N\t更新 N\t失败 N`（出错时附 `\t错误：…`），进度与警告写 stderr |
 | `nwq status` | | 索引路径与大小、schema、构建时间、nwq 版本、收录起始、来源数、通知数（含正文）、附件数 |
 
-全局 `--db <PATH>`（env `NWQ_DB`），默认 `directories::ProjectDirs::from("", "", "nwq")` 的 data 目录下 `index.sqlite`；`--color auto|always|never`。
+全局 `--db <PATH>`（env `NWQ_DB`），默认 `directories::ProjectDirs::from("", "", "nwq")` 的 data 目录下 `index.sqlite`；`--color auto|always|never`：auto = stdout 为终端且未设置非空的 `NO_COLOR`；颜色仅用于加粗表头与 `show` 的标签。
 
 示例：
 
@@ -178,7 +188,7 @@ workspace 结构、just 配方、cocogitto 发版流程、Nix 环境见 [AGENTS.
 
 - **M0** 骨架（已完成）。
 - **M1**（已完成）crawl + store：school、jiaowu、cie 端到端入库，`crawl`/`status`，fixture 测试，实测索引体积。
-- **M2** 查询语言 + `search/show/open/sources`。
+- **M2**（已完成）查询语言 + `search/show/open/sources`。
 - **M3** 全量来源目录、`index.yml`、`sync`。
 - **M4** tag 触发多平台二进制发布（Linux/macOS/Windows）+ 安装说明。
 - 之后可选 TUI/Web 前端（复用 nwq-store）。

@@ -1,19 +1,23 @@
 //! The `nwq` command-line interface.
 
 use std::fs;
-use std::path::PathBuf;
+use std::io::IsTerminal;
+use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 use std::sync::Mutex;
 
-use anyhow::{Context, bail};
+use anyhow::{Context, anyhow, bail};
 use chrono::{Local, Months, NaiveDate, SecondsFormat, Utc};
-use clap::{Args, Parser, Subcommand};
+use clap::{Args, CommandFactory, Parser, Subcommand, ValueEnum};
 use directories::ProjectDirs;
-use nwq_core::PartialDate;
+use nwq_core::{PartialDate, Query, SourceKind, Term};
 use nwq_crawl::Catalog;
 use nwq_crawl::crawl::{CrawlOptions, Event, crawl};
 use nwq_crawl::fetch::HttpFetcher;
-use nwq_store::Store;
+use nwq_store::{Record, SearchOptions, Sort, Store};
+
+mod argv;
+mod render;
 
 #[derive(Parser)]
 #[command(name = "nwq", version, about = "西北农林科技大学通知公告检索工具")]
@@ -21,6 +25,15 @@ struct Cli {
     /// 索引文件路径（默认在用户数据目录）
     #[arg(long, global = true, env = "NWQ_DB", value_name = "PATH")]
     db: Option<PathBuf>,
+    /// 何时使用颜色
+    #[arg(
+        long,
+        global = true,
+        value_enum,
+        default_value_t = ColorChoice::Auto,
+        value_name = "WHEN"
+    )]
+    color: ColorChoice,
     #[command(subcommand)]
     command: Command,
 }
@@ -29,19 +42,81 @@ struct Cli {
 enum Command {
     /// 检索通知公告
     #[command(visible_alias = "s")]
-    Search,
+    Search(SearchArgs),
     /// 显示通知全文与附件
-    Show,
+    Show(IdArgs),
     /// 在浏览器中打开通知原文
-    Open,
+    Open(IdArgs),
     /// 列出已收录的来源
-    Sources,
+    Sources(SourcesArgs),
     /// 下载最新的预构建索引
     Sync,
     /// 抓取来源并更新本地索引（维护者使用）
     Crawl(CrawlArgs),
     /// 显示本地索引状态
     Status,
+}
+
+#[derive(Clone, Copy, ValueEnum)]
+enum ColorChoice {
+    Auto,
+    Always,
+    Never,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, ValueEnum)]
+enum SortArg {
+    Date,
+    Relevance,
+}
+
+#[derive(Clone, Copy, ValueEnum)]
+enum Format {
+    Table,
+    Json,
+    Jsonl,
+    Url,
+}
+
+#[derive(Args)]
+struct IdArgs {
+    /// 通知 ID（见 nwq search 输出）
+    id: i64,
+}
+
+#[derive(Args)]
+struct SourcesArgs {
+    /// 只列出指定类型（可重复）：school/department/college 或 学校/部门/学院
+    #[arg(long, value_name = "KIND")]
+    kind: Vec<SourceKind>,
+}
+
+#[derive(Args)]
+struct SearchArgs {
+    /// 检索式，多个参数以空格拼接，语法见 docs/design.md 第 6 节
+    #[arg(value_name = "QUERY")]
+    query: Vec<String>,
+    /// 只看指定来源：id 或名称子串（可重复，多个之间为“或”）
+    #[arg(long = "src", value_name = "SRC")]
+    src: Vec<String>,
+    /// 只看指定类型（可重复）：school/department/college 或 学校/部门/学院
+    #[arg(long, value_name = "KIND")]
+    kind: Vec<SourceKind>,
+    /// 只看该日期及之后发布的：YYYY、YYYY-MM 或 YYYY-MM-DD
+    #[arg(long, value_name = "DATE")]
+    since: Option<PartialDate>,
+    /// 只看该日期及之前发布的
+    #[arg(long, value_name = "DATE")]
+    until: Option<PartialDate>,
+    /// 最多显示条数，0 表示不限
+    #[arg(short = 'n', long, value_name = "N", default_value_t = 20)]
+    limit: u32,
+    /// 排序方式
+    #[arg(long, value_enum, default_value_t = SortArg::Date)]
+    sort: SortArg,
+    /// 输出格式
+    #[arg(long, value_enum, default_value_t = Format::Table)]
+    format: Format,
 }
 
 #[derive(Args)]
@@ -148,17 +223,20 @@ fn human_size(bytes: u64) -> String {
     }
 }
 
-fn run_status(db: PathBuf) -> anyhow::Result<ExitCode> {
+fn open_existing(db: &Path) -> anyhow::Result<Store> {
     if !db.exists() {
         bail!(
             "索引不存在：{}，请先运行 nwq sync 或 nwq crawl",
             db.display()
         );
     }
+    Store::open(db).with_context(|| format!("打开索引 {} 失败", db.display()))
+}
+
+fn run_status(db: PathBuf) -> anyhow::Result<ExitCode> {
+    let store = open_existing(&db)?;
     let size = fs::metadata(&db)?.len();
-    let st = Store::open(&db)
-        .with_context(|| format!("打开索引 {} 失败", db.display()))?
-        .status()?;
+    let st = store.status()?;
     let or_unknown = |v: Option<String>| v.unwrap_or_else(|| "未知".to_owned());
     println!("索引：{}（{}）", db.display(), human_size(size));
     println!("Schema：{}", st.schema_version);
@@ -174,16 +252,147 @@ fn run_status(db: PathBuf) -> anyhow::Result<ExitCode> {
     Ok(ExitCode::SUCCESS)
 }
 
-fn main() -> anyhow::Result<ExitCode> {
-    let cli = Cli::parse();
-    let name = match cli.command {
-        Command::Crawl(args) => return run_crawl(db_path(cli.db)?, args),
-        Command::Status => return run_status(db_path(cli.db)?),
-        Command::Search => "search",
-        Command::Show => "show",
-        Command::Open => "open",
-        Command::Sources => "sources",
-        Command::Sync => "sync",
+fn use_color(c: ColorChoice) -> bool {
+    match c {
+        ColorChoice::Always => true,
+        ColorChoice::Never => false,
+        ColorChoice::Auto => {
+            std::io::stdout().is_terminal()
+                && std::env::var_os("NO_COLOR").is_none_or(|v| v.is_empty())
+        }
+    }
+}
+
+/// Treats a closed pipe (`nwq s ... | head`) as success.
+fn finish_output(r: std::io::Result<()>) -> anyhow::Result<ExitCode> {
+    match r {
+        Ok(()) => Ok(ExitCode::SUCCESS),
+        Err(e) if e.kind() == std::io::ErrorKind::BrokenPipe => Ok(ExitCode::SUCCESS),
+        Err(e) => Err(e.into()),
+    }
+}
+
+fn or_of(mut v: Vec<Query>) -> Query {
+    if v.len() == 1 {
+        v.remove(0)
+    } else {
+        Query::Or(v)
+    }
+}
+
+fn run_search(db: PathBuf, args: SearchArgs, color: bool) -> anyhow::Result<ExitCode> {
+    let parsed: Query = args
+        .query
+        .join(" ")
+        .parse()
+        .map_err(|e| anyhow!("检索式错误：{e}"))?;
+    let mut parts = vec![parsed];
+    if !args.src.is_empty() {
+        parts.push(or_of(
+            args.src
+                .iter()
+                .map(|s| Query::Term(Term::Source(s.clone())))
+                .collect(),
+        ));
+    }
+    if !args.kind.is_empty() {
+        parts.push(or_of(
+            args.kind
+                .iter()
+                .map(|k| Query::Term(Term::Kind(*k)))
+                .collect(),
+        ));
+    }
+    if let Some(d) = args.since {
+        parts.push(Query::Term(Term::After(d.first_day())));
+    }
+    if let Some(d) = args.until {
+        parts.push(Query::Term(Term::Before(d.last_day())));
+    }
+    let q = Query::And(parts);
+
+    let store = open_existing(&db)?;
+    let sort = match args.sort {
+        SortArg::Date => Sort::Date,
+        SortArg::Relevance => Sort::Relevance,
     };
-    bail!("`nwq {name}` 尚未实现，见 docs/design.md 的路线图")
+    let limit = (args.limit > 0).then_some(args.limit);
+    let res = store.search(&q, &SearchOptions { sort, limit })?;
+    if sort == Sort::Relevance && !res.ranked {
+        eprintln!("提示：检索式中没有 ≥3 字的正向检索词，无法按相关度排序，已按日期排序");
+    }
+    let stdout = std::io::stdout();
+    let mut out = stdout.lock();
+    let r = match args.format {
+        Format::Table => {
+            let r = render::search_table(&mut out, &res.hits, color);
+            if res.hits.is_empty() {
+                eprintln!("没有匹配的通知");
+            }
+            if res.truncated {
+                eprintln!("仅显示前 {} 条，可用 -n 调大（-n 0 显示全部）", args.limit);
+            }
+            r
+        }
+        Format::Json => render::search_json(&mut out, &res.hits, true),
+        Format::Jsonl => render::search_json(&mut out, &res.hits, false),
+        Format::Url => render::search_urls(&mut out, &res.hits),
+    };
+    finish_output(r)
+}
+
+fn load_record(db: &Path, id: i64) -> anyhow::Result<Record> {
+    let store = open_existing(db)?;
+    store.record(id)?.ok_or_else(|| anyhow!("通知 {id} 不存在"))
+}
+
+fn run_show(db: PathBuf, id: i64, color: bool) -> anyhow::Result<ExitCode> {
+    let rec = load_record(&db, id)?;
+    finish_output(render::show(&mut std::io::stdout().lock(), &rec, color))
+}
+
+fn run_open(db: PathBuf, id: i64) -> anyhow::Result<ExitCode> {
+    let rec = load_record(&db, id)?;
+    let url = rec.notice.url;
+    if !(url.starts_with("https://") || url.starts_with("http://")) {
+        bail!("拒绝打开非 http(s) 链接：{url}");
+    }
+    open::that_detached(&url).with_context(|| format!("无法打开浏览器，请手动访问 {url}"))?;
+    eprintln!("正在打开 {url}");
+    Ok(ExitCode::SUCCESS)
+}
+
+fn run_sources(db: PathBuf, args: SourcesArgs, color: bool) -> anyhow::Result<ExitCode> {
+    let mut stats = open_existing(&db)?.source_stats()?;
+    if !args.kind.is_empty() {
+        stats.retain(|s| args.kind.contains(&s.source.kind));
+    }
+    if stats.is_empty() {
+        eprintln!("索引中没有来源");
+        return Ok(ExitCode::SUCCESS);
+    }
+    finish_output(render::sources_table(
+        &mut std::io::stdout().lock(),
+        &stats,
+        color,
+    ))
+}
+
+fn main() -> anyhow::Result<ExitCode> {
+    let mut cmd = Cli::command();
+    cmd.build();
+    let cli = Cli::parse_from(argv::hoist_search_options(
+        &cmd,
+        std::env::args_os().collect(),
+    ));
+    let color = use_color(cli.color);
+    match cli.command {
+        Command::Crawl(args) => run_crawl(db_path(cli.db)?, args),
+        Command::Status => run_status(db_path(cli.db)?),
+        Command::Search(args) => run_search(db_path(cli.db)?, args, color),
+        Command::Show(a) => run_show(db_path(cli.db)?, a.id, color),
+        Command::Open(a) => run_open(db_path(cli.db)?, a.id),
+        Command::Sources(a) => run_sources(db_path(cli.db)?, a, color),
+        Command::Sync => bail!("`nwq sync` 尚未实现，见 docs/design.md 的路线图"),
+    }
 }

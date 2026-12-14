@@ -16,6 +16,10 @@ tokio.workspace = true
 nwq-core.workspace = true
 nwq-store.workspace = true
 nwq-crawl.workspace = true
+comfy-table.workspace = true
+open.workspace = true
+serde.workspace = true
+serde_json.workspace = true
 
 [lints]
 workspace = true

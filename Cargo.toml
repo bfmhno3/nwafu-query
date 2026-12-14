@@ -27,6 +27,9 @@ thiserror = "2"
 tokio = { version = "1", features = ["rt", "sync", "time"] }
 toml = "1"
 url = "2"
+comfy-table = "8"
+open = "5"
+serde_json = "1"
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
