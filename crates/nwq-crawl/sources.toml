@@ -1,0 +1,42 @@
+# Source catalog. Detail selectors are identical in both presets because list
+# items cross hosts (school list -> gs detail uses .art-body/.art-meta).
+
+[preset.span-date]
+item = "li"
+link = "a[href]"
+date = "span"
+page = "index{n}.htm"
+body = ".article, .article2, .art-body"
+info = ".article_author, .info, .art-meta"
+strip = "h2.t, .info, #fujian"
+
+[preset.card]
+item = "li"
+link = "a.item"
+date = ".time"
+title = ".title"
+page = "index{n}.htm"
+body = ".article, .article2, .art-body"
+info = ".article_author, .info, .art-meta"
+strip = "h2.t, .info, #fujian"
+
+[[source]]
+id = "school"
+name = "学校通知公告"
+kind = "school"
+list = "https://www.nwafu.edu.cn/whwm/tzgg/index.htm"
+preset = "card"
+
+[[source]]
+id = "jiaowu"
+name = "教务处"
+kind = "department"
+list = "https://jiaowu.nwsuaf.edu.cn/tzggB/index.htm"
+preset = "span-date"
+
+[[source]]
+id = "cie"
+name = "信息工程学院"
+kind = "college"
+list = "https://cie.nwafu.edu.cn/dtytz/tzgg/index.htm"
+preset = "span-date"
