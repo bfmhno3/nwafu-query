@@ -26,6 +26,7 @@ name = "学校通知公告"
 kind = "school"
 list = "https://www.nwafu.edu.cn/whwm/tzgg/index.htm"
 preset = "card"
+tail = true   # index..index2 newest first, then 2009 → 2025 ascending up to the last page
 
 [[source]]
 id = "jiaowu"

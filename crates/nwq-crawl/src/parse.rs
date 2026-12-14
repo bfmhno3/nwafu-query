@@ -108,6 +108,15 @@ pub fn list(html: &str, page_url: &Url, rules: &Rules) -> Vec<ListItem> {
         .collect()
 }
 
+/// Highest page offset linked from a list page (e.g. `index148.htm` → 148).
+pub fn last_page(html: &str, rules: &Rules) -> Option<u32> {
+    let pattern = regex::escape(rules.page_pattern()).replace(r"\{n\}", r"(\d+)");
+    let re = Regex::new(&pattern).ok()?;
+    re.captures_iter(html)
+        .filter_map(|c| c[1].parse().ok())
+        .max()
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct Detail {
     pub author: Option<String>,

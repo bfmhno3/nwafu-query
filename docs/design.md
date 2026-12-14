@@ -74,7 +74,7 @@ preset = "card"             # 可在 source 内覆盖任一 preset 字段
 - jiaowu 详情的标题、`.info`、`#fujian` 都在正文容器内，故需 `strip`；cie 详情 `.info` 中 `作者：`/`来源：` 常为空 → `None`。
 - 置顶条目只出现在第 1 页（cie 前 4 条）。列表中个别 `title` 属性含换行，空白一律折叠。
 - 不存在的列表页：302 → `/403.htm` → 最终 404。
-- 学校列表**并非全程按日期倒序**：index–index2 是最新 ~50 条（2026 年），之后从 2009 年起按日期**升序**排到 index148（2025-12）。按下面的停止规则，M1 对 school 只能收录前部的最新条目，2022–2025 年的条目位于 index130 之后，待 M3 为该来源增加“升序尾部”抓取方式。
+- 学校列表**并非全程按日期倒序**：index–index2 是最新 ~50 条（2026 年），之后从 2009 年起按日期**升序**排到 index148（2025-12）。2022–2025 年的条目位于 index137 之后。故 source 可设 `tail = true`（school 已设）：头部按下述规则抓完后，从 pager 中最大的页号（index148）起**倒序**往前抓，直到某页全部早于 `since`（或全部已在库中）为止；`--max-pages` 对头部与尾部合计。实测默认窗口内 school 共 277 条（2022-12-15 起），再次运行只请求 2 个列表页。
 - 部分学院页（如 `cie.nwafu.edu.cn/dqgz/...`）与站外链接（`rcb.nwafu.edu.cn/zt/`、`lib.nwafu.edu.cn/engine2/`）使用其他模板，M1 实测约 7% 的条目因此 `body = NULL`（抓取时打印“未找到正文”）。
 附件规则固定：详情页内 href 含 `/docs/` 或以 `pdf doc docx xls xlsx ppt pptx zip rar 7z wps` 结尾的链接，去重，名称取 `download` 属性或链接文本。
 
@@ -109,7 +109,7 @@ CREATE TABLE attachments (notice_id INTEGER NOT NULL REFERENCES notices(id) ON D
 CREATE VIRTUAL TABLE notice_fts USING fts5(title, body, files, tokenize = 'trigram case_sensitive 0');
 ```
 
-`notice_fts.rowid = notices.id`，由 nwq-store 在同一事务里维护（`files` = 附件名以换行拼接）。body 为纯文本（去标签、合并空白）。body 每个块级元素占一行。体积（2026-12-14 抽样：三个来源各 `--max-pages 10`，`VACUUM` 后）：449 条通知（含正文 426、附件 630），raw 6,189,056 B，`zstd -19` 1,963,258 B；每条 ≈ 13.8 KB raw / 4.4 KB zstd。四年窗口外推：cie 216 + jiaowu 873 + school 327（school 外推受上述列表排序影响，偏低）≈ 1,420 条 → 约 19.5 MB raw / 6.2 MB zstd；v1 的 40 个来源（按三源均值）≈ 18,900 条 → 约 260 MB raw / 83 MB zstd，低于 100 MB 上限，默认窗口保持 4 年。若压缩后 >100 MB，缩短默认时间窗口。
+`notice_fts.rowid = notices.id`，由 nwq-store 在同一事务里维护（`files` = 附件名以换行拼接）。body 为纯文本（去标签、合并空白）。body 每个块级元素占一行。体积（2026-12-14 抽样：三个来源各 `--max-pages 10`，`VACUUM` 后）：449 条通知（含正文 426、附件 630），raw 6,189,056 B，`zstd -19` 1,963,258 B；每条 ≈ 13.8 KB raw / 4.4 KB zstd。四年窗口外推：cie 216 + jiaowu 873 + school 277（`tail` 全窗口实测）≈ 1,370 条 → 约 18.8 MB raw / 6.0 MB zstd；v1 的 40 个来源（按三源均值）≈ 18,200 条 → 约 251 MB raw / 80 MB zstd，低于 100 MB 上限，默认窗口保持 4 年。若压缩后 >100 MB，缩短默认时间窗口。
 
 ## 6. 检索语言
 

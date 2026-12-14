@@ -20,6 +20,7 @@ struct RulesPatch {
     body: Option<String>,
     info: Option<String>,
     strip: Option<String>,
+    tail: Option<bool>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -52,6 +53,8 @@ pub struct Rules {
     pub(crate) body: Selector,
     pub(crate) info: Selector,
     pub(crate) strip: Option<Selector>,
+    /// The list continues, oldest first, up to the last page: crawl it backwards too.
+    pub(crate) tail: bool,
 }
 
 impl Rules {
@@ -114,6 +117,7 @@ fn build_rules(id: &str, over: &RulesPatch, base: &RulesPatch) -> Result<Rules, 
         body: selector(id, "body", &required("body", &over.body, &base.body)?)?,
         info: selector(id, "info", &required("info", &over.info, &base.info)?)?,
         strip: optional("strip", &over.strip, &base.strip)?,
+        tail: over.tail.or(base.tail).unwrap_or(false),
     })
 }
 

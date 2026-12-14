@@ -181,3 +181,10 @@ fn cie_detail() {
         ]
     );
 }
+
+#[test]
+fn school_last_page() {
+    let (_, r) = spec_parts("school");
+    let html = include_str!("fixtures/school/list.htm");
+    assert_eq!(parse::last_page(html, &r), Some(148));
+}

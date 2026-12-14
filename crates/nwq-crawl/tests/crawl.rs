@@ -84,7 +84,17 @@ async fn run(
     full: bool,
     max_pages: Option<u32>,
 ) -> SourceReport {
-    let cat = Catalog::from_toml(CATALOG).unwrap();
+    run_with(CATALOG, f, store, full, max_pages).await
+}
+
+async fn run_with(
+    catalog: &str,
+    f: &FakeFetcher,
+    store: &Mutex<Store>,
+    full: bool,
+    max_pages: Option<u32>,
+) -> SourceReport {
+    let cat = Catalog::from_toml(catalog).unwrap();
     let sel = cat.select(&[]).unwrap();
     let opts = CrawlOptions {
         full,
@@ -170,4 +180,41 @@ async fn max_pages_limits_list_pages() {
         .filter(|l| l.contains("/index"))
         .collect();
     assert_eq!(lists, [u("index.htm")]);
+}
+
+#[tokio::test]
+async fn tail_pages_walk_backwards_until_out_of_window() {
+    let catalog = format!("{CATALOG}tail = true\n");
+    let head = r#"<p><a href="index3.htm">末页</a></p><ul>
+<li><span>2026-12-10</span><a href="a.htm">A</a></li></ul>"#;
+    let old = r#"<ul><li><span>2010-01-01</span><a href="o.htm">O</a></li></ul>"#;
+    let tail3 = r#"<ul><li><span>2025-06-01</span><a href="x.htm">X</a></li>
+<li><span>2025-12-01</span><a href="y.htm">Y</a></li></ul>"#;
+    let f = FakeFetcher::new(&[
+        ("index.htm", Ok(head)),
+        ("index1.htm", Ok(old)),
+        ("index2.htm", Ok(old)),
+        ("index3.htm", Ok(tail3)),
+        ("a.htm", Ok(A)),
+        ("x.htm", Ok(C)),
+        ("y.htm", Ok(C)),
+    ]);
+    let store = Mutex::new(Store::open_in_memory().unwrap());
+    let r = run_with(&catalog, &f, &store, false, None).await;
+    assert_eq!((r.added, r.failed, r.error), (3, 0, None));
+    let lists: Vec<_> = f
+        .take_log()
+        .into_iter()
+        .filter(|l| l.contains("/index"))
+        .collect();
+    // head stops at the first fully old page; the tail starts at the last page.
+    assert_eq!(
+        lists,
+        [
+            u("index.htm"),
+            u("index1.htm"),
+            u("index3.htm"),
+            u("index2.htm")
+        ]
+    );
 }

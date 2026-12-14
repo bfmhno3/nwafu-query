@@ -78,17 +78,15 @@ pub async fn crawl<F: Fetch>(
                 id: spec.source.id.clone(),
                 ..SourceReport::default()
             };
-            if let Err(e) = crawl_source(
+            let cx = Ctx {
                 fetcher,
                 store,
                 spec,
                 list_hosts,
                 opts,
                 on_event,
-                &mut report,
-            )
-            .await
-            {
+            };
+            if let Err(e) = crawl_source(&cx, &mut report).await {
                 report.error = Some(e.to_string());
             }
             (i, report)
@@ -100,15 +98,51 @@ pub async fn crawl<F: Fetch>(
     Ok(results.into_iter().map(|(_, r)| r).collect())
 }
 
+struct Ctx<'a, F> {
+    fetcher: &'a F,
+    store: &'a Mutex<Store>,
+    spec: &'a SourceSpec,
+    list_hosts: &'a HashSet<String>,
+    opts: &'a CrawlOptions,
+    on_event: &'a dyn Fn(Event<'_>),
+}
+
+/// Head pass from page 0 (newest first); sources with `tail = true` then walk the
+/// archive backwards from the last page until a page falls entirely outside the window.
 async fn crawl_source<F: Fetch>(
-    fetcher: &F,
-    store: &Mutex<Store>,
-    spec: &SourceSpec,
-    list_hosts: &HashSet<String>,
-    opts: &CrawlOptions,
-    on_event: &dyn Fn(Event<'_>),
+    cx: &Ctx<'_, F>,
     report: &mut SourceReport,
 ) -> Result<(), CrawlError> {
+    let mut fetched = 0;
+    let mut last_page = None;
+    walk(cx, report, 0.., &mut fetched, &mut last_page).await?;
+    if cx.spec.rules().tail
+        && let Some(last) = last_page
+    {
+        let pages = (fetched..=last).rev();
+        walk(cx, report, pages, &mut fetched, &mut last_page).await?;
+    }
+    Ok(())
+}
+
+/// Walks list pages in the given order (0-based offsets) until a stop rule fires.
+/// `fetched` counts list pages fetched so far (shared with `--max-pages`);
+/// `last_page` is filled from page 0's pager when the source has a tail.
+async fn walk<F: Fetch>(
+    cx: &Ctx<'_, F>,
+    report: &mut SourceReport,
+    pages: impl Iterator<Item = u32>,
+    fetched: &mut u32,
+    last_page: &mut Option<u32>,
+) -> Result<(), CrawlError> {
+    let Ctx {
+        fetcher,
+        store,
+        spec,
+        list_hosts,
+        opts,
+        on_event,
+    } = *cx;
     let source_id = spec.source.id.as_str();
     let rules = spec.rules();
     let warn = |message: String| {
@@ -118,8 +152,8 @@ async fn crawl_source<F: Fetch>(
         })
     };
 
-    for page in 0.. {
-        if opts.max_pages.is_some_and(|m| page >= m) {
+    for page in pages {
+        if opts.max_pages.is_some_and(|m| *fetched >= m) {
             break;
         }
         let Some(url) = urls::page_url(spec.list_url(), rules.page_pattern(), page) else {
@@ -135,6 +169,10 @@ async fn crawl_source<F: Fetch>(
                 });
             }
         };
+        *fetched += 1;
+        if page == 0 && rules.tail {
+            *last_page = parse::last_page(&html, rules);
+        }
         let items = parse::list(&html, &url, rules);
         on_event(Event::Page {
             source: source_id,
