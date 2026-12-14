@@ -14,7 +14,19 @@ nwq-core = { path = "crates/nwq-core" }
 nwq-store = { path = "crates/nwq-store" }
 nwq-crawl = { path = "crates/nwq-crawl" }
 anyhow = "1"
-clap = { version = "4", features = ["derive"] }
+clap = { version = "4", features = ["derive", "env"] }
+chrono = { version = "0.4", default-features = false, features = ["std", "clock"] }
+directories = "6"
+futures-util = "0.3"
+regex = "1"
+reqwest = { version = "0.13", features = ["gzip"] }
+rusqlite = { version = "0.44", features = ["bundled", "chrono"] }
+scraper = "0.29"
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"
+tokio = { version = "1", features = ["rt", "sync", "time"] }
+toml = "1"
+url = "2"
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
