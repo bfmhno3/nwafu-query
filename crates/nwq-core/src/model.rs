@@ -20,6 +20,14 @@ impl SourceKind {
             SourceKind::College => "college",
         }
     }
+
+    pub fn label(self) -> &'static str {
+        match self {
+            SourceKind::School => "学校",
+            SourceKind::Department => "部门",
+            SourceKind::College => "学院",
+        }
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -47,4 +55,50 @@ pub struct Notice {
     pub origin: Option<String>,
     pub body: Option<String>,
     pub attachments: Vec<Attachment>,
+}
+
+#[derive(Debug, thiserror::Error)]
+#[error("未知类型 {0:?}，应为 school、department、college 或 学校、部门、学院")]
+pub struct KindError(pub String);
+
+impl std::str::FromStr for SourceKind {
+    type Err = KindError;
+
+    fn from_str(s: &str) -> Result<Self, KindError> {
+        if s.eq_ignore_ascii_case("school") || s == "学校" {
+            Ok(SourceKind::School)
+        } else if s.eq_ignore_ascii_case("department") || s == "部门" {
+            Ok(SourceKind::Department)
+        } else if s.eq_ignore_ascii_case("college") || s == "学院" {
+            Ok(SourceKind::College)
+        } else {
+            Err(KindError(s.to_owned()))
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn parses_kind_spellings() {
+        for (s, k) in [
+            ("school", SourceKind::School),
+            ("学校", SourceKind::School),
+            ("department", SourceKind::Department),
+            ("部门", SourceKind::Department),
+            ("college", SourceKind::College),
+            ("College", SourceKind::College),
+            ("学院", SourceKind::College),
+        ] {
+            assert_eq!(s.parse::<SourceKind>().unwrap(), k);
+        }
+        assert!("uni".parse::<SourceKind>().is_err());
+    }
+
+    #[test]
+    fn labels() {
+        assert_eq!(SourceKind::College.label(), "学院");
+    }
 }

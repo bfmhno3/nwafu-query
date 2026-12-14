@@ -2,6 +2,8 @@
 
 mod date;
 mod model;
+mod query;
 
 pub use date::{DateError, PartialDate};
-pub use model::{Attachment, Notice, Source, SourceKind};
+pub use model::{Attachment, KindError, Notice, Source, SourceKind};
+pub use query::{Query, QueryError, Term, TextField};
