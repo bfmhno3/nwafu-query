@@ -1,0 +1,15 @@
+[package]
+name = "nwq-crawl"
+description = "Crawler for NWAFU notice sites"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+nwq-core.workspace = true
+nwq-store.workspace = true
+
+[lints]
+workspace = true

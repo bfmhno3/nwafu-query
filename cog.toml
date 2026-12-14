@@ -1,0 +1,24 @@
+tag_prefix = "v"
+ignore_merge_commits = true
+branch_whitelist = ["main"]
+scopes = ["core", "store", "crawl", "cli", "sources", "index", "deps", "ci", "nix", "version"]
+pre_bump_hooks = [
+  "just check",
+  "cargo set-version --workspace {{version}}",
+  "cargo check --workspace",
+  "git add Cargo.toml Cargo.lock",
+]
+post_bump_hooks = []
+
+[changelog]
+path = "CHANGELOG.md"
+template = "remote"
+remote = "github.com"
+owner = "bfmhno3"
+repository = "nwafu-query"
+
+[git_hooks.commit-msg]
+script = """#!/bin/sh
+set -e
+cog verify --file "$1"
+"""

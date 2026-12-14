@@ -1,0 +1,27 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.0.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/bfmhno3/nwafu-query"
+publish = false
+
+[workspace.dependencies]
+nwq-core = { path = "crates/nwq-core" }
+nwq-store = { path = "crates/nwq-store" }
+nwq-crawl = { path = "crates/nwq-crawl" }
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[profile.release]
+lto = "thin"
+strip = true

@@ -1,0 +1,174 @@
+# nwq 设计文档
+
+## 1. 目标
+
+汇总学校主站、职能部门、全部学院的通知公告到一个索引；提供官网没有的检索能力：布尔、短语、字段、来源/类型、日期区间、正则、附件、JSON 输出。
+
+边界：不抓需要登录的系统（一网通办、教务系统），不抓微信公众号正文。
+
+## 2. 总体架构
+
+```mermaid
+flowchart LR
+  sites[学校/部门/学院网站] -->|nwq crawl| idx[(index.sqlite)]
+  gha[GitHub Actions 每日] -->|nwq crawl + 发布| rel[Release 资产 index.sqlite.zst]
+  rel -->|nwq sync| local[(本地 index.sqlite)]
+  local -->|nwq search/show/open| user[用户]
+```
+
+| crate | 职责 | 计划依赖 |
+|---|---|---|
+| nwq-core | 领域模型 Source/SourceKind/Notice/Attachment；查询语言（手写递归下降解析为 AST）；部分日期解析；无 IO | serde, chrono, thiserror |
+| nwq-store | SQLite schema 与迁移（`PRAGMA user_version`）、upsert、AST→SQL、排序分页、`regexp` 函数 | rusqlite (bundled, functions), regex, thiserror |
+| nwq-crawl | 来源目录 `sources.toml`（`include_str!` 内嵌）、HTTP、列表/详情解析、增量与限速 | tokio, reqwest (rustls), scraper, url, toml, thiserror |
+| nwq | clap CLI、表格/JSON 输出、sync 下载校验、打开浏览器 | clap, anyhow, directories, comfy-table, serde_json, open, zstd, sha2 |
+
+依赖方向 `nwq → nwq-crawl → nwq-store → nwq-core`；库用 thiserror，仅二进制用 anyhow。
+
+## 3. 数据来源
+
+所有已调研站点使用同一套静态 CMS（2026-12-14 核实）：
+
+- 列表 `<栏目>/index.htm`，更早页面 `index1.htm … indexN.htm`（index1 = 第 2 页；编号从最新往回数，新增条目后页面内容会偏移）。详情 `<栏目>/<32位hex>.htm`。
+- 站内搜索 `POST /cms/web/search/index.jsp`，带 token。www.nwafu.edu.cn 无 `robots.txt`（404）。
+- 学校通知公告 `https://www.nwafu.edu.cn/whwm/tzgg/index.htm`（149 页 × 20）：`ul > li > a.item[href]`，含 `.time`（`.day`=年，`.month`=`MM-DD`）、`.title`、`.summary`。许多条目指向站外（gs.nwsuaf.edu.cn、gs.nwafu.edu.cn、mp.weixin.qq.com、cg.nwafu.edu.cn）。
+- 教务处 `https://jiaowu.nwsuaf.edu.cn/tzggB/index.htm`（116 页）、信息工程学院 `https://cie.nwafu.edu.cn/dtytz/tzgg/index.htm`（132）、农学院 `https://nxy.nwafu.edu.cn/xytz/tzgg_xwzx/index.htm`（305）：`<li><span>[YYYY-MM-DD]</span><a href="<uuid>.htm" title="…">…</a></li>`。
+- 其他栏目：研究生院 `https://yjshy.nwsuaf.edu.cn/tzgg/index.htm`、就业 `https://job.nwsuaf.edu.cn/xwgg/tzgg/index.htm`、综合素质教育学院 `https://zhsz.nwafu.edu.cn/tzgg/index.htm`、人工智能与机器人学院 `https://air.nwafu.edu.cn/tzgg/index.htm`、生命科学学院 `https://life.nwafu.edu.cn/tzgg/`、后勤 `https://gs.nwsuaf.edu.cn/tzggB/`、水保学院 `https://iswc.cas.cn/xwdt/tzgg_171981/`（不同 CMS）。
+- 置顶条目不论日期都在列表顶部（学校：2026-09-29 在 12-11 之上；cie：2023-04-20 置顶）。
+- 详情页：`<div class="info">作者：…　　来源：…　　发布日期：YYYY-MM-DD …</div>`；正文在 `.article` 或 `.article2`；附件在「相关附件」列表或正文内联 `../docs/YYYY-MM/<uuid>.<ext>`。
+- 学院目录 `https://www.nwafu.edu.cn/xxdw/xybs/index.htm`；域名混用 `nwafu.edu.cn` / `nwsuaf.edu.cn`；http 重定向到 https。
+
+来源目录 `crates/nwq-crawl/sources.toml`：
+
+```toml
+[preset.span-date]          # jiaowu / cie / nxy 等
+item = "li"                 # 列表条目
+link = "a[href]"            # 标题取 title 属性，缺省取文本
+date = "span"               # 文本中用正则 (\d{4})\D+(\d{1,2})\D+(\d{1,2}) 取日期
+page = "index{n}.htm"       # 第 n+1 页文件名，n 从 1 起，替换 list URL 的最后一段
+body = ".article, .article2"
+info = ".info"              # 作者/来源/发布日期
+
+[preset.card]               # 学校主站
+item = "li"
+link = "a.item"
+date = ".time"              # "2026 09-29" 同样匹配上述正则
+title = ".title"            # 可选；缺省取 link 的 title 属性，再缺省取 link 文本
+page = "index{n}.htm"
+body = ".article, .article2"
+info = ".info"
+
+[[source]]
+id = "school"               # 稳定 ID：小写 ASCII，用于 --src 和 src:
+name = "学校通知公告"
+kind = "school"             # school | department | college
+list = "https://www.nwafu.edu.cn/whwm/tzgg/index.htm"
+preset = "card"             # 可在 source 内覆盖任一 preset 字段
+```
+
+条目缺 link 或 date 则跳过。附件规则固定：详情页内 href 含 `/docs/` 或以 `pdf doc docx xls xlsx ppt pptx zip rar 7z wps` 结尾的链接，去重，名称取 `download` 属性或链接文本。
+
+v1 目录：学校通知公告、教务处、研究生院、后勤、就业、综合素质教育学院 + 学院部所页列出的全部学院（已确认的栏目先行；水保学院 iswc.cas.cn 需单独 preset，`page = "index_{n}.html"`）。
+
+## 4. 增量抓取
+
+- 从 `index.htm` 起逐页；某页全部条目 URL 已在库中 → 停（置顶条目不影响该判定）；`--full` 忽略此规则。
+- 时间窗口：只收录发布日期 ≥ `since`（默认今天往前 4 年），某页全部条目早于 `since` → 停；分页 404 → 停。
+- URL 规范化作为去重键：scheme→https、host 小写、`.nwsuaf.edu.cn`→`.nwafu.edu.cn`、去 fragment（M1 需确认两域名内容一致，unverified）。同一通知出现在多个来源 → 一条 notice，多条 notice_sources。
+- 只对 host 属于 `*.nwafu.edu.cn` / `*.nwsuaf.edu.cn` 或任一来源 list host 的条目抓详情；其他（微信等）只存列表信息，`body = NULL`。
+- 礼貌：UA `nwq/<version> (+https://github.com/bfmhno3/nwafu-query)`；每 host 串行、请求间隔 ≥500 ms；最多 8 个 host 并行；超时 20 s；仅超时/5xx 重试 3 次（1/2/4 s）；4xx 记录并跳过。
+- 单来源失败不影响其他来源；结束时按来源打印 新增/更新/失败；首页解析出 0 条视为模板失效。
+- 退出码：0 全部成功，2 部分来源失败（CI 仍发布索引后再标红），1 致命错误。
+
+## 5. 数据模型
+
+`PRAGMA user_version = 1`（`SCHEMA_VERSION` 常量在 nwq-store）：
+
+```sql
+CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);  -- built_at, nwq_version, since
+CREATE TABLE sources (id TEXT PRIMARY KEY, name TEXT NOT NULL,
+  kind TEXT NOT NULL CHECK (kind IN ('school','department','college')), list_url TEXT NOT NULL);
+CREATE TABLE notices (id INTEGER PRIMARY KEY, url TEXT NOT NULL UNIQUE, title TEXT NOT NULL,
+  published TEXT NOT NULL,  -- YYYY-MM-DD
+  author TEXT, origin TEXT, body TEXT, fetched_at TEXT NOT NULL);
+CREATE INDEX notices_published ON notices(published DESC);
+CREATE TABLE notice_sources (notice_id INTEGER NOT NULL REFERENCES notices(id) ON DELETE CASCADE,
+  source_id TEXT NOT NULL REFERENCES sources(id), PRIMARY KEY (notice_id, source_id));
+CREATE TABLE attachments (notice_id INTEGER NOT NULL REFERENCES notices(id) ON DELETE CASCADE,
+  name TEXT NOT NULL, url TEXT NOT NULL, ext TEXT, PRIMARY KEY (notice_id, url));
+CREATE VIRTUAL TABLE notice_fts USING fts5(title, body, files, tokenize = 'trigram case_sensitive 0');
+```
+
+`notice_fts.rowid = notices.id`，由 nwq-store 在同一事务里维护（`files` = 附件名以换行拼接）。body 为纯文本（去标签、合并空白）。体积在 M1 实测；若压缩后 >100 MB，缩短默认时间窗口。
+
+## 6. 检索语言
+
+```
+query   = or ;
+or      = and { ("OR" | "|") and } ;
+and     = unary { unary } ;              (* 空白分隔即 AND *)
+unary   = [ "-" ] primary ;
+primary = "(" or ")" | field ":" value | value ;
+value   = '"' 任意非引号字符 '"' | "/" 正则（\/ 转义）"/" | word ;
+word    = 连续的非空白且非 ( ) " | 字符 ;
+```
+
+| 字段 | 别名 | 含义 | 例 |
+|---|---|---|---|
+| （无） | | 标题+正文+附件名，子串 | `奖学金` |
+| `title:` | `t:` | 标题 | `t:筑梦` |
+| `body:` | `b:` | 正文 | `body:"线上提交"` |
+| `file:` | `f:` | 附件名 | `file:申请表` |
+| `ext:` | | 附件扩展名 | `ext:xlsx` |
+| `src:` | | 来源 id 或名称子串 | `src:cie`、`src:教务` |
+| `kind:` | | school/department/college 或 学校/部门/学院 | `kind:college` |
+| `after:` `before:` | | 含边界日期：YYYY / YYYY-MM / YYYY-MM-DD（`after:2026-09` = ≥09-01，`before:2026-09` = ≤09-30） | `after:2026-09` |
+| `has:` | | `attachment` | `has:attachment` |
+
+语义：ASCII 不区分大小写；子串匹配；`/re/` 为 Rust regex，默认作用于标题+正文，可加字段前缀。
+
+编译：≥3 字符的文本叶子 → `id IN (SELECT rowid FROM notice_fts WHERE notice_fts MATCH ?)`（列过滤 + 双引号转义，参数绑定）；<3 字符 → 对应列 `LIKE ? ESCAPE '\'`；正则 → 自定义 `regexp(pattern, text)` 函数（编译结果缓存）。
+
+排序：默认 `published DESC, id DESC`；`--sort relevance` 用 `bm25(notice_fts)`，查询中无正向 FTS 叶子时回退日期排序并在 stderr 提示。
+
+## 7. CLI
+
+| 命令 | 参数 | 行为 |
+|---|---|---|
+| `nwq search` / `s` | `<QUERY>...`（拼接为查询串）, `--src <ID>`(可重复), `--kind <KIND>`(可重复), `--since/--until <DATE>`, `-n/--limit <N>`=20, `--sort date\|relevance`, `--format table\|json\|jsonl\|url` | 表格列：ID、日期、来源、标题（按显示宽度截断）、附件数；旗标等价于 AND 对应字段项 |
+| `nwq show <ID>` | | 标题、日期、来源、作者、URL、正文、附件列表 |
+| `nwq open <ID>` | | 系统浏览器打开 URL |
+| `nwq sources` | `--kind` | 来源、类型、条数、最近发布日期 |
+| `nwq sync` | `--url <URL>`（env `NWQ_INDEX_URL`）, `--force` | 读 manifest → schema 不符则提示升级 nwq；sha256 与本地相同则“已是最新”；否则下载到临时文件、校验 sha256、解压、原子替换 |
+| `nwq crawl` | `--src <ID>`(可重复), `--full`, `--since <DATE>`, `--max-pages <N>` | 见第 4 节 |
+| `nwq status` | | 索引路径、schema、构建时间、条数 |
+
+全局 `--db <PATH>`（env `NWQ_DB`），默认 `directories::ProjectDirs::from("", "", "nwq")` 的 data 目录下 `index.sqlite`；`--color auto|always|never`。
+
+示例：
+
+```sh
+nwq s 奖学金 -研究生 after:2026-09
+nwq s 't:推免 OR t:保研' --kind college
+nwq s ext:xlsx 名单 --src cie --format json
+nwq s '/第[一二三]轮/' src:jiaowu
+```
+
+## 8. 索引发布
+
+`.github/workflows/index.yml`（M3）：cron `0 22 * * *`（北京 06:00）+ `workflow_dispatch`；构建 nwq → 下载上一版 `index.sqlite.zst`（首跑 404 忽略）→ `nwq crawl --db index.sqlite` → `zstd -19` → `manifest.json {schema_version, built_at, sha256, size}` → `gh release upload index … --clobber`（固定 prerelease tag `index`）。默认 URL `https://github.com/bfmhno3/nwafu-query/releases/download/index/`。
+
+风险：GitHub 托管 runner 访问校园站点或学生访问 GitHub 可能慢/受限（unverified）。退路：自建 runner/VPS cron；`NWQ_INDEX_URL` 指向国内镜像。
+
+## 9. 工程约定
+
+workspace 结构、just 配方、cocogitto 发版流程、Nix 环境见 [AGENTS.md](../AGENTS.md)，此处不重复。
+
+## 10. 路线图
+
+- **M0** 骨架（已完成）。
+- **M1** crawl + store：school、jiaowu、cie 端到端入库，`crawl`/`status`，fixture 测试，实测索引体积。
+- **M2** 查询语言 + `search/show/open/sources`。
+- **M3** 全量来源目录、`index.yml`、`sync`。
+- **M4** tag 触发多平台二进制发布（Linux/macOS/Windows）+ 安装说明。
+- 之后可选 TUI/Web 前端（复用 nwq-store）。

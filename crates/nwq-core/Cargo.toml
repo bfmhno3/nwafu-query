@@ -1,0 +1,13 @@
+[package]
+name = "nwq-core"
+description = "Domain model and query language for nwq"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true
