@@ -46,8 +46,9 @@ item = "li"                 # 列表条目
 link = "a[href]"            # 标题取 title 属性，缺省取文本
 date = "span"               # 文本中用正则 (\d{4})\D+(\d{1,2})\D+(\d{1,2}) 取日期
 page = "index{n}.htm"       # 第 n+1 页文件名，n 从 1 起，替换 list URL 的最后一段
-body = ".article, .article2"
-info = ".info"              # 作者/来源/发布日期
+body = ".article, .article2, .art-body"   # 列表条目会跨站（学校列表 → gs 详情），两个 preset 的详情选择器相同
+info = ".article_author, .info, .art-meta" # 作者/来源/发布日期
+strip = "h2.t, .info, #fujian"            # 正文中剔除的元素，script/style 总是剔除
 
 [preset.card]               # 学校主站
 item = "li"
@@ -55,8 +56,9 @@ link = "a.item"
 date = ".time"              # "2026 09-29" 同样匹配上述正则
 title = ".title"            # 可选；缺省取 link 的 title 属性，再缺省取 link 文本
 page = "index{n}.htm"
-body = ".article, .article2"
-info = ".info"
+body = ".article, .article2, .art-body"
+info = ".article_author, .info, .art-meta"
+strip = "h2.t, .info, #fujian"
 
 [[source]]
 id = "school"               # 稳定 ID：小写 ASCII，用于 --src 和 src:
@@ -66,17 +68,25 @@ list = "https://www.nwafu.edu.cn/whwm/tzgg/index.htm"
 preset = "card"             # 可在 source 内覆盖任一 preset 字段
 ```
 
-条目缺 link 或 date 则跳过。附件规则固定：详情页内 href 含 `/docs/` 或以 `pdf doc docx xls xlsx ppt pptx zip rar 7z wps` 结尾的链接，去重，名称取 `download` 属性或链接文本。
+条目缺 link 或 date 则跳过。已核实的模板差异（2026-12-14）：
+
+- 学校列表 `a.item` 的 `title=""` 为空，标题取 `.title`；school 详情标题在正文外（`h3#shareTitle`），元信息在 `.article_author`，正文 `div.article`；gs 详情用 `h1#article_title`、`.art-meta`、`#content.art-body`。
+- jiaowu 详情的标题、`.info`、`#fujian` 都在正文容器内，故需 `strip`；cie 详情 `.info` 中 `作者：`/`来源：` 常为空 → `None`。
+- 置顶条目只出现在第 1 页（cie 前 4 条）。列表中个别 `title` 属性含换行，空白一律折叠。
+- 不存在的列表页：302 → `/403.htm` → 最终 404。
+- 学校列表**并非全程按日期倒序**：index–index2 是最新 ~50 条（2026 年），之后从 2009 年起按日期**升序**排到 index148（2025-12）。按下面的停止规则，M1 对 school 只能收录前部的最新条目，2022–2025 年的条目位于 index130 之后，待 M3 为该来源增加“升序尾部”抓取方式。
+- 部分学院页（如 `cie.nwafu.edu.cn/dqgz/...`）与站外链接（`rcb.nwafu.edu.cn/zt/`、`lib.nwafu.edu.cn/engine2/`）使用其他模板，M1 实测约 7% 的条目因此 `body = NULL`（抓取时打印“未找到正文”）。
+附件规则固定：详情页内 href 含 `/docs/` 或以 `pdf doc docx xls xlsx ppt pptx zip rar 7z wps` 结尾的链接，去重，名称取 `download` 属性或链接文本。
 
 v1 目录：学校通知公告、教务处、研究生院、后勤、就业、综合素质教育学院 + 学院部所页列出的全部学院（已确认的栏目先行；水保学院 iswc.cas.cn 需单独 preset，`page = "index_{n}.html"`）。
 
 ## 4. 增量抓取
 
 - 从 `index.htm` 起逐页；某页全部条目 URL 已在库中 → 停（置顶条目不影响该判定）；`--full` 忽略此规则。
-- 时间窗口：只收录发布日期 ≥ `since`（默认今天往前 4 年），某页全部条目早于 `since` → 停；分页 404 → 停。
-- URL 规范化作为去重键：scheme→https、host 小写、`.nwsuaf.edu.cn`→`.nwafu.edu.cn`、去 fragment（M1 需确认两域名内容一致，unverified）。同一通知出现在多个来源 → 一条 notice，多条 notice_sources。
+- 时间窗口：只收录发布日期 ≥ `since`（默认今天往前 4 年），某页全部条目早于 `since` → 停；第 2 页起列表页返回 4xx → 停；第 1 页失败或解析出 0 条 → 该来源报错。
+- URL 规范化作为去重键：scheme→https、host 小写、`.nwsuaf.edu.cn`→`.nwafu.edu.cn`、去 fragment（2026-12-14 核实 www/jiaowu/cie/gs 两域名页面一致）。同一通知出现在多个来源 → 一条 notice，多条 notice_sources。
 - 只对 host 属于 `*.nwafu.edu.cn` / `*.nwsuaf.edu.cn` 或任一来源 list host 的条目抓详情；其他（微信等）只存列表信息，`body = NULL`。
-- 礼貌：UA `nwq/<version> (+https://github.com/bfmhno3/nwafu-query)`；每 host 串行、请求间隔 ≥500 ms；最多 8 个 host 并行；超时 20 s；仅超时/5xx 重试 3 次（1/2/4 s）；4xx 记录并跳过。
+- 礼貌：UA `nwq/<version> (+https://github.com/bfmhno3/nwafu-query)`；每 host 串行、请求间隔 ≥500 ms；最多 8 个 host 并行；超时 20 s；仅超时/5xx 重试 3 次（1/2/4 s）；详情 4xx → 仅保存列表信息并计入“失败”；详情超时/5xx/网络错误 → 不入库、计入“失败”，仅当之后某次运行再次抓到该页（或 `--full`）才会重试；增量运行对库中已有条目只建立与来源的关联，不更新内容。
 - 单来源失败不影响其他来源；结束时按来源打印 新增/更新/失败；首页解析出 0 条视为模板失效。
 - 退出码：0 全部成功，2 部分来源失败（CI 仍发布索引后再标红），1 致命错误。
 
@@ -99,7 +109,7 @@ CREATE TABLE attachments (notice_id INTEGER NOT NULL REFERENCES notices(id) ON D
 CREATE VIRTUAL TABLE notice_fts USING fts5(title, body, files, tokenize = 'trigram case_sensitive 0');
 ```
 
-`notice_fts.rowid = notices.id`，由 nwq-store 在同一事务里维护（`files` = 附件名以换行拼接）。body 为纯文本（去标签、合并空白）。体积在 M1 实测；若压缩后 >100 MB，缩短默认时间窗口。
+`notice_fts.rowid = notices.id`，由 nwq-store 在同一事务里维护（`files` = 附件名以换行拼接）。body 为纯文本（去标签、合并空白）。body 每个块级元素占一行。体积（2026-12-14 抽样：三个来源各 `--max-pages 10`，`VACUUM` 后）：449 条通知（含正文 426、附件 630），raw 6,189,056 B，`zstd -19` 1,963,258 B；每条 ≈ 13.8 KB raw / 4.4 KB zstd。四年窗口外推：cie 216 + jiaowu 873 + school 327（school 外推受上述列表排序影响，偏低）≈ 1,420 条 → 约 19.5 MB raw / 6.2 MB zstd；v1 的 40 个来源（按三源均值）≈ 18,900 条 → 约 260 MB raw / 83 MB zstd，低于 100 MB 上限，默认窗口保持 4 年。若压缩后 >100 MB，缩短默认时间窗口。
 
 ## 6. 检索语言
 
@@ -140,8 +150,8 @@ word    = 连续的非空白且非 ( ) " | 字符 ;
 | `nwq open <ID>` | | 系统浏览器打开 URL |
 | `nwq sources` | `--kind` | 来源、类型、条数、最近发布日期 |
 | `nwq sync` | `--url <URL>`（env `NWQ_INDEX_URL`）, `--force` | 读 manifest → schema 不符则提示升级 nwq；sha256 与本地相同则“已是最新”；否则下载到临时文件、校验 sha256、解压、原子替换 |
-| `nwq crawl` | `--src <ID>`(可重复), `--full`, `--since <DATE>`, `--max-pages <N>` | 见第 4 节 |
-| `nwq status` | | 索引路径、schema、构建时间、条数 |
+| `nwq crawl` | `--src <ID>`(可重复), `--full`, `--since <DATE>`, `--max-pages <N>` | 见第 4 节；每个来源一行 `<id>\t新增 N\t更新 N\t失败 N`（出错时附 `\t错误：…`），进度与警告写 stderr |
+| `nwq status` | | 索引路径与大小、schema、构建时间、nwq 版本、收录起始、来源数、通知数（含正文）、附件数 |
 
 全局 `--db <PATH>`（env `NWQ_DB`），默认 `directories::ProjectDirs::from("", "", "nwq")` 的 data 目录下 `index.sqlite`；`--color auto|always|never`。
 
@@ -167,7 +177,7 @@ workspace 结构、just 配方、cocogitto 发版流程、Nix 环境见 [AGENTS.
 ## 10. 路线图
 
 - **M0** 骨架（已完成）。
-- **M1** crawl + store：school、jiaowu、cie 端到端入库，`crawl`/`status`，fixture 测试，实测索引体积。
+- **M1**（已完成）crawl + store：school、jiaowu、cie 端到端入库，`crawl`/`status`，fixture 测试，实测索引体积。
 - **M2** 查询语言 + `search/show/open/sources`。
 - **M3** 全量来源目录、`index.yml`、`sync`。
 - **M4** tag 触发多平台二进制发布（Linux/macOS/Windows）+ 安装说明。

@@ -6,6 +6,13 @@
 
 pre-alpha，功能按 [docs/design.md](docs/design.md) 的路线图推进。
 
+## 当前可用
+
+```sh
+nwq crawl --src cie --max-pages 1   # 抓取信息工程学院第 1 页到本地索引
+nwq status                          # 查看索引状态
+```
+
 ## 计划中的用法（规划中）
 
 ```sh
