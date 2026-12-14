@@ -1,6 +1,7 @@
 //! Source catalog, HTTP fetching, list/detail page parsing, incremental crawling.
 
 pub mod catalog;
+pub mod crawl;
 pub mod fetch;
 pub mod parse;
 pub mod urls;
