@@ -9,6 +9,9 @@ publish.workspace = true
 
 [dependencies]
 nwq-core.workspace = true
+chrono.workspace = true
+rusqlite.workspace = true
+thiserror.workspace = true
 
 [lints]
 workspace = true
