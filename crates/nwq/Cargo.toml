@@ -9,7 +9,10 @@ publish.workspace = true
 
 [dependencies]
 anyhow.workspace = true
+chrono.workspace = true
 clap.workspace = true
+directories.workspace = true
+tokio.workspace = true
 nwq-core.workspace = true
 nwq-store.workspace = true
 nwq-crawl.workspace = true
