@@ -11,6 +11,7 @@ publish.workspace = true
 nwq-core.workspace = true
 chrono.workspace = true
 rusqlite.workspace = true
+regex.workspace = true
 thiserror.workspace = true
 
 [lints]

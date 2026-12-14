@@ -5,6 +5,10 @@ use std::path::Path;
 use nwq_core::{Attachment, Notice, Source};
 use rusqlite::{Connection, OptionalExtension, Transaction, params};
 
+mod search;
+
+pub use search::{Hit, Record, SearchOptions, SearchResult, Sort, SourceRef, SourceStat};
+
 pub const SCHEMA_VERSION: u32 = 1;
 
 #[derive(Debug, thiserror::Error)]
@@ -13,6 +17,8 @@ pub enum StoreError {
     Sqlite(#[from] rusqlite::Error),
     #[error("索引 schema 版本 {found} 高于本程序支持的 {supported}，请升级 nwq")]
     SchemaTooNew { found: u32, supported: u32 },
+    #[error("无效的正则表达式：{0}")]
+    Regex(#[from] regex::Error),
 }
 
 pub type Result<T> = std::result::Result<T, StoreError>;
@@ -98,7 +104,7 @@ fn insert_fts(tx: &Transaction<'_>, id: i64, notice: &Notice) -> Result<()> {
     Ok(())
 }
 
-fn load_attachments(conn: &Connection, id: i64) -> Result<Vec<Attachment>> {
+pub(crate) fn load_attachments(conn: &Connection, id: i64) -> Result<Vec<Attachment>> {
     let mut stmt = conn
         .prepare_cached("SELECT name,url,ext FROM attachments WHERE notice_id=?1 ORDER BY rowid")?;
     let rows = stmt.query_map([id], |r| {
@@ -114,6 +120,7 @@ fn load_attachments(conn: &Connection, id: i64) -> Result<Vec<Attachment>> {
 impl Store {
     fn init(mut conn: Connection) -> Result<Store> {
         conn.pragma_update(None, "foreign_keys", true)?;
+        search::register_regexp(&conn)?;
         migrate(&mut conn)?;
         Ok(Store { conn })
     }
