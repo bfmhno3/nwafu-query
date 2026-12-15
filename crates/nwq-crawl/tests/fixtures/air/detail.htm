@@ -1,0 +1,357 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>人工智能与机器人学院 - 西北农林科技大学</title>
+<script>
+        //window.location.replace('https://air.nwafu.edu.cn');
+</script>
+<script type="text/javascript"> 
+	var browser={
+	    versions:function(){
+	        var u = navigator.userAgent, app = navigator.appVersion;
+	        return {//移动终端浏览器版本信息
+	            trident: u.indexOf('Trident') > -1, //IE内核
+	            presto: u.indexOf('Presto') > -1, //opera内核
+	            webKit: u.indexOf('AppleWebKit') > -1, //苹果、谷歌内核
+	            gecko: u.indexOf('Gecko') > -1 && u.indexOf('KHTML') == -1, //火狐内核
+	            mobile: !!u.match(/AppleWebKit.*Mobile.*/)||u.indexOf('iPad') > -1, //是否为移动终端
+	            ios: !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/), //ios终端
+	            android: u.indexOf('Android') > -1 || u.indexOf('Linux') > -1, //android终端或者uc浏览器
+	            harmony: u.indexOf('ArkWeb') > -1 && (u.indexOf('Mobile') > -1 || u.indexOf('iPad') == -1), //鸿蒙系统（排除平板）
+	            iPhone: u.indexOf('iPhone') > -1, //是否为iPhone或者QQHD浏览器
+	            iPad: u.indexOf('iPad') > -1, //是否iPad
+	            webApp: u.indexOf('Safari') == -1 //是否web应该程序，没有头部与底部
+	        };
+	    }(),
+	}
+	
+	// 判断是否为移动设备（包括鸿蒙）
+	if(browser.versions.android || browser.versions.iPhone || browser.versions.harmony){
+		var url = document.location.href ;
+		var ext = url.substr(url.lastIndexOf("."),url.length) ;
+		if(ext != null && (ext == '.htm' || ext == '.html')){
+			url = url.substr(0,url.lastIndexOf(".")) ;
+			url = url + "_mobile" + ext ;
+		}else{
+			url = url + "index_mobile.htm" ;
+		}
+		document.location = url ;
+	}
+</script>
+    <link rel="shortcut icon" href="https://www.nwafu.edu.cn/images/favicon.ico" type="image/x-icon"> 
+    <meta name="Keywords" content="">
+    <meta name="Description" content="">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no">
+
+    <link rel="stylesheet" href="/pub/rgznxy/css/style.css">
+    <link rel="stylesheet" href="/pub/rgznxy/css/animate.min.css">
+    <link rel="stylesheet" href="/pub/rgznxy/css/swiper-bundle.min.css">
+
+
+<script type="text/javascript" src="https://nic.nwafu.edu.cn/js/jquery-3.0.0.js"></script>
+<script src="/pub/rgznxy/js/jquery.SuperSlide.2.1.3.js"></script>
+<script src="/pub/rgznxy/js/common.js"></script>
+<script src="/pub/rgznxy/js/swiper-bundle.min.js"></script>
+<script src="/pub/rgznxy/js/v2026/screen_fixed.js"></script>
+    </head>
+
+<body>
+    <!--搜索框-->
+    <div id="searchbox">
+        <div class="searchbox_">
+            <form name="dataForm" class="search" action="/cms/web/search/index.jsp" target="_blank" method="post" accept-charset="utf-8" onsubmit="document.charset='utf-8';">
+                <input name="siteID" value="3" type="hidden">
+                <input class="notxt" value="" name="query" type="text" id="keywords" placeholder="请输入关键词">
+                <input class="notxt1" name="Submit" type="submit" value="搜索" />
+            </form>
+        </div>
+    </div>
+    <!--搜索框 end-->
+
+    
+    <!--sortbanner begin-->
+    <div id="sortbanner"></div>
+    <!--sortbanner end-->
+
+    <!--top-->
+    <div id="top">
+        <div class="wrap">
+            <div class="box">
+                <div id="logo" class="wow fadeInDown"  ></div>
+                <div class="right">
+                    <div id="searchbtn"><img src="/pub/rgznxy/images/search.png" alt=""></div>
+                </div>
+            </div>
+        </div>
+        
+        <!--nav-->
+
+	<div class="navBar wow slideInUp">
+        <ul class="nav clearfix">
+            <li id="m1" class="m">
+                <h3><a  href="/">网站首页</a></h3>
+            </li>
+
+
+<li class="m" id="nav1"><h3><a href="../xygk/index.htm" title="学院概况">学院概况</a></h3>
+        <ul class="sub">
+                <li><a href="../xygk/xyjj/index.htm">学院简介</a></li>
+                <li><a href="../xygk/xrld/index.htm">现任领导</a></li>
+                <li><a href="../xygk/lxwm/index.htm">联系我们</a></li>
+        </ul>
+</li>
+<li class="m" id="nav2"><h3><a href="../szdw/index.htm" title="师资队伍">师资队伍</a></h3>
+        <ul class="sub">
+                <li><a href="../szdw/dwgk/index.htm">队伍概况</a></li>
+                <li><a href="../szdw/zgjzc/index.htm">正高级职称</a></li>
+                <li><a href="../szdw/fgjzc/index.htm">副高级职称</a></li>
+                <li><a href="../szdw/zjzc/index.htm">中级职称</a></li>
+        </ul>
+</li>
+<li class="m" id="nav3"><h3><a href="../rcpy/index.htm" title="人才培养">人才培养</a></h3>
+        <ul class="sub">
+                <li><a href="../rcpy/bksjy/index.htm">本科生教育</a></li>
+        </ul>
+</li>
+<li class="m" id="nav4"><h3><a href="../xkjs/index.htm" title="学科建设">学科建设</a></h3>
+</li>
+<li class="m" id="nav5"><h3><a href="../kxyj/index.htm" title="科学研究">科学研究</a></h3>
+</li>
+<li class="m" id="nav6"><h3><a href="../djgz/index.htm" title="党建工作">党建工作</a></h3>
+</li>
+<li class="m" id="nav7"><h3><a href="../xsgz/index.htm" title="学生工作">学生工作</a></h3>
+        <ul class="sub">
+                <li><a href="../xsgz/xgdw/index.htm">学生风采</a></li>
+                <li><a href="../xsgz/xgdt/index.htm">学工动态</a></li>
+        </ul>
+</li>
+<li class="m" id="nav8"><h3><a href="../rcyj/index.htm" title="人才引进">人才引进</a></h3>
+</li>
+<li class="m" id="nav9"><h3><a href="../xzzx/index.htm" title="下载专区">下载专区</a></h3>
+</li>
+        </ul>
+</div>
+<div class="content" style="height:0px"><!-- 内容 --></div>
+
+<script type="text/javascript">
+    jQuery(".nav").slide({ 
+            type:"menu", //效果类型
+            titCell:".m", // 鼠标触发对象
+            targetCell:".sub", // 效果对象，必须被titCell包含
+            effect:"slideDown",//下拉效果
+            delayTime:300, // 效果时间
+            triggerTime:0, //鼠标延迟触发时间
+            returnDefault:true  //返回默认状态
+        });
+</script> 
+
+<script>
+    $(function(){
+        $('#searchbtn').click(function(){
+            $('#searchbox').toggle(300);
+            $('#top').toggleClass('show');
+        });
+    });
+</script>
+
+        <!--nav end-->
+
+    </div>
+    <!--top end-->
+
+    <div style="clear: both;"></div>
+
+ <div id="sortmain">
+        <div class="box">
+<!--menu开始-->
+
+
+<dl id="swmenu">
+        <dt><span>通知公告</span></dt>
+
+    	<dd><ul>
+
+   
+
+</ul>
+</dd>
+</dl>
+
+
+<script type="text/javascript">
+                    jQuery("#swmenu").slide({
+                        titCell:"li", //鼠标触发对象
+                        targetCell:"dl", //与titCell一一对应，第n个titCell控制第n个targetCell的显示隐藏
+                        effect:"slideDown", //targetCell下拉效果
+                        delayTime:300 , //效果时间
+                        triggerTime:50, //鼠标延迟触发时间（默认150）
+                        defaultPlay:false,//默认是否执行效果（默认true）
+                        returnDefault:true //鼠标从.sideMen移走后返回默认状态（默认false）
+                        });
+                </script>
+<!--menu结束-->
+
+
+            <!--sortcontent-->
+            <dl id="sortcontent">
+                <dt><div id="navbar">当前位置：             <a href="../index.htm">首页</a>»
+    通知公告
+</div><span>通知公告</span></dt>
+                <dd>
+                    <div class="article">
+                        <h2 class="t">信息工程学院2027年招收优秀应届本科毕业生免试攻读研究生工作的通知</h2>
+                        <div class="info">作者：　　来源：　　发布日期：2026-09-15　　</div>
+	<style type="text/css" id="articleDivCss">.gpCmsArticle00{}.gpCmsArticle00 .gpCmsImg{text-align: center; text-indent: 0 }.gpCmsArticle00 .gpCmsImg img{border-bottom-style: none; border-right-style: none; border-top-style: none; border-left-style: none }.gpCmsArticle00 .gpCmsCreditLine{font-family: "微软雅黑"; text-align: center; text-indent: 0; margin-top: -5px }.gpCmsArticle00 table td p{text-indent: 0; margin-bottom: 0; text-align: left }.gpCmsArticle00 .gpCmsVideo{text-align: center; text-indent: 0 }.gpCmsArticle00 .gpCmsVideo video{border-bottom-style: none; border-right-style: none; border-top-style: none; border-left-style: none }.gpCmsArticle00 p{line-height: 180%; text-indent: 2em; font-size: 16px; margin-bottom: 10px; text-align: justify; word-break: break-all; margin-top: 0 }.gpCmsArticle00 a{color: rgb(30, 80, 162); text-decoration: none }.gpCmsArticle00 a:hover{color: rgb(186, 38, 54) }.gpCmsArticle00 table{border-collapse: collapse; border: 1px solid rgb(204, 204, 204) }.gpCmsArticle00 table th{text-indent: 0px; margin: 0px; font-size: 1px }.gpCmsArticle00 table td{border: 1px solid rgb(204, 204, 204); text-indent: 0px; margin: 0px; font-size: 16px }.gpCmsArticle00 table td img{border-bottom-style: none; border-right-style: none; margin: 5px; border-top-style: none; border-left-style: none }.gpCmsArticle00 .gpTableWrap{overflow-x: auto }</style><div id="articleDiv" class="gpCmsArticle00" style=""> 
+ <p>根据我校《关于做好2027年招收优秀应届本科毕业生免试攻读研究生工作的通知》《西北农林科技大学推荐优秀应届本科毕业生免试攻读研究生实施办法》(校研发〔2024〕236号)等文件精神，结合我院实际，为进一步做好2027年招收优秀应届本科毕业生免试攻读研究生，保证本次复试工作的顺利进行，现将有关事宜安排如下：</p> 
+ <p>一、组织领导</p> 
+ <p>1.推免生复试工作小组</p> 
+ <p>组长：王西军 &nbsp;方鹏飞</p> 
+ <p>副组长：黄铝文 &nbsp;崔卫芳</p> 
+ <p>成员：学科点负责人、招生导师</p> 
+ <p>负责和实施推免生招收的复试工作。</p> 
+ <p>2.推免工作监督小组</p> 
+ <p>组长：谭东明</p> 
+ <p>成员：王美丽 &nbsp;尹秀珍 &nbsp;张钰婷 &nbsp;王淑珍</p> 
+ <p>负责监督招生复试工作各个环节，受理有关申诉事宜。</p> 
+ <p>申诉电话：029-87092352</p> 
+ <p>二、招收类别</p> 
+ <p>学术学位硕士生及全日制专业学位硕士生。</p> 
+ <p>学术学位硕士：计算机科学与技术（081200）</p> 
+ <p>全日制专业学位硕士：计算机技术（085404）、人工智能（085410）、农业工程与信息技术（095136）</p> 
+ <p>三、招收的基本条件</p> 
+ <p>取得本科毕业学校推荐资格、符合我校2027年招生专业目录基本要求及《西北农林科技大学推荐优秀应届本科毕业生免试攻读硕士研究生复试录取工作暂行办法》（校研发〔2018〕258号）第四章基本条件的学生。</p> 
+ <p>四、申请及招收程序</p> 
+ <p>1.考生登陆“中国研究生招生信息网”（网址：http://yz.chsi.com.cn/）注册后，填写基本信息（含自行上传本人照片），网上支付报名费后选择报名志愿，若咨询请联系029-87092322。9月21日9:00正式开通推免生报名，请大家及时报名。 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p> 
+ <p>2.学院查看推免生相关信息，对审核通过者发送复试通知。</p> 
+ <p>3.考生查看复试通知，同意复试者，学院下载接受复试通知学生名单，并组织复试。</p> 
+ <p>4.学院对复试通过者及时在网上办理待录取手续。</p> 
+ <p>五、复试、录取</p> 
+ <p>1.资格审查</p> 
+ <p>时间：以具体通知为准。</p> 
+ <p>资格审查材料：①2027年招收推荐免试研究生拟攻读硕士学位申请表（见附件1） ；②思想政治考核表（见附件2）；③思想政治品德考核成绩证明模版（见附件3，需所在学院教学办公室签字盖院章）④大学期间成绩单原件（需所在学校教务部门盖章或学院教学办公室签字盖院章，若成绩单上无学分成绩，请在左下角用黑色签字笔写上）；⑤全国英语四六级证书或成绩单（国家成绩单未下发的考生，须持教务处加盖红章或学院教学办公室签字盖院章成绩单）及复印件1份；⑥已经公开发表的学术论文、科研成果或获奖证书、科创项目证明材料（限具有该材料的考生）；⑦有效身份证件及复印件1份；⑧与申请学科相关的1位教授（或相当职称）的“专家推荐信”（见附件4）。凡未进行资格审查或资格审查未通过的考生一律不予录取。截止9月22日18:30前未收到复试通知者，考生可自行联系其他院校，以免耽误个人推免录取。</p> 
+ <p>2. 心理测试</p> 
+ <p>时间待定，请留意QQ群通知。</p> 
+ <p>3. 科研潜质考核</p> 
+ <p>科研潜质考核成绩满分为100分，由外语水平（15分）、科研能力与成果（40分）、综合素质（30分）及科研规划（15分）四部分组成。</p> 
+ <p>考核时间：以具体通知为准</p> 
+ <p>考核形式：线下考核</p> 
+ <p>具体安排：详见具体通知</p> 
+ <p>4.录取办法：总成绩=思想政治品德考核成绩×10%+学业成绩×40%+科研潜质考核成绩×50%。按复试总成绩由高到低进行排序，择优录取。</p> 
+ <p>5.录取说明：</p> 
+ <p>（1）进入录取范围考生如遇导师招满的情况下可再调整招收导师。</p> 
+ <p>（2）学院对参加复试的推免生按录取成绩由高到低进行排序并择优录取，各专业将保证留出一定名额招收公开招考考生。</p> 
+ <p>（3）所有招收的推免生（含外校推免生）报考、录取以及备案等相关工作均须通过“推免服务系统”进行。</p> 
+ <p>（4）具备下列情况之一者，均不得录取：</p> 
+ <p>政审不合格；失去诚信者；未获得推免生资格者；体检不合格；心理测试不合格者；在复试中作弊、违反考试纪律、破坏录取工作正常进行者。</p> 
+ <p>6.复试工作结束后，学院在本单位网站公示拟招收推免生名单，公示期结束后将拟招收推免生名单报研究生院审核。</p> 
+ <p>六、其他要求</p> 
+ <p>1.学院只招收在中国研究生招生网上提交报名申请的推免生。</p> 
+ <p>2.入学前未取得学士学位证书和本科毕业证书，或受到处分的推免生，取消录取资格。</p> 
+ <p>3.对在申请推免生过程中弄虚作假者，一经发现，取消推免生资格，对已录取者，取消录取资格和学籍，并由学校按学生管理规定进行相应的纪律处分。</p> 
+ <p>4.报名学生请尽快加入学院招收工作群（QQ群号：639161909），重要通知后续会在群内发布。验证信息请备注“姓名+本科学校”。</p> 
+ <p>附件：</p> 
+ <p>1.2027年招收推荐免试研究生拟攻读研究生申请表；</p> 
+ <p>2.2027年招收推免生思想政治考核表；</p> 
+ <p>3.思想政治品德考核成绩证明；</p> 
+ <p>4.专家推荐信</p> 
+ <p>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;信息工程学院 &nbsp;</p> 
+ <p>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;2026年9月15日</p> 
+</div> 
+
+<div id='fujian'>
+<span>相关附件：</span>
+<ul>
+<li><img src="/pub/xxgcxy/images/attach.gif" alt=""><a href="../docs/2026-09/c0620c6caeff453188fced42f3287ad3.doc" target="_blank">附件12027年招收推荐免试研究生拟攻读研究生申请表.doc</a></li>
+<li><img src="/pub/xxgcxy/images/attach.gif" alt=""><a href="../docs/2026-09/9b8a59d9fdbb443eb160eb54aa5afe8c.docx" target="_blank">附件2 2027年招收推免生思想政治考核表.docx</a></li>
+<li><img src="/pub/xxgcxy/images/attach.gif" alt=""><a href="../docs/2026-09/a76dea9c6d554d9d92893a84f6b5d568.docx" target="_blank">附件3思想政治品德考核证明.docx</a></li>
+<li><img src="/pub/xxgcxy/images/attach.gif" alt=""><a href="../docs/2026-09/23dd65ec475b48deb98c4551ea43670e.docx" target="_blank">附件4专家推荐信.docx</a></li>
+</ul>
+</div>
+
+<!--编辑和终审 begin-->
+<div style="width:100%;line-height:30px;text-align:right;">
+</div>
+<!--编辑和终审 end-->
+                    </div>
+
+
+                    <div style="clear: both;"></div>
+                </dd>
+            </dl>
+
+            <div style="clear: both;"></div>
+            <!--sortcontent end-->
+        </div>
+    </div>
+
+
+<div style="clear: both;"></div>
+
+    <!--footer begin-->
+    <div id="footer" class="wow slideInUp">
+        <div class="box">
+            <div class="foot" id="foot1">
+                <span>版权所有</span>
+<p>版权所有：人工智能与机器人学院</p>
+<p>网站负责人：何建强　　管理员：侯猛</p>
+<p>技术维护：杨凌贝塔网络</p>
+            </div>
+            <div class="foot" id="foot2">
+                <span>联系我们</span>
+<p>地址：中国·陕西·杨凌西农路22号</p>
+<p>邮编：712100</p>
+<p>电话：029-87092217</p>
+            </div>
+            <div class="foot" id="foot3">
+                <span>友情链接</span>
+   
+<a href="http://animal.nwsuaf.edu.cn/ " target="_blank">动物组学数据库</a>
+<a href="https://www.nwafu.edu.cn" target="_blank">西北农林科技大学</a>
+<a href="https://www.nwafu.edu.cn/xxsw/yxzd/index.htm" target="_blank">学院系部</a>
+<a href="https://fwoa.nwafu.edu.cn/wui/main.jsp" target="_blank">电子政务</a>
+<a href="https://newehall.nwafu.edu.cn/" target="_blank">本科教务管理系统</a>
+<a href="http://cwbgpt.nwsuaf.edu.cn/caslogin.aspx" target="_blank">财务综合服务平台</a>
+<a href="https://zcgl.nwafu.edu.cn/zcgl/userlogin/sso_jinzhi?gid_=d2dLTW9FK3RBdnJkMmQ2ZWJSd2FsYVFpMkIyaXduUk96Q0FYU3o3dnJ5U1NTTkFjU1pvZzFzY2cyaWE5WTR4MllxUUJUcWZ0V2xpZzZjZUNaRzdFblE9PQ&amp_sec_version_=1&EMAP_LANG=zh&THEME=" target="_blank">国有资产管理系统</a>
+<a href="https://cg.nwafu.edu.cn/sfw_cms/e?page=cms.index" target="_blank">采购服务系统</a>
+            </div>
+            <div class="foot" id="foot4">
+                <span>关注我们</span>
+<div id="wx">公众号</div>
+            </div>
+        </div>
+    </div>
+    <!--footer end-->
+
+
+
+
+
+    <script src="/pub/rgznxy/js/wow.min.js"></script>
+    <script>
+        if (!(/msie [6|7|8|9]/i.test(navigator.userAgent))){
+            new WOW().init();
+        };
+    </script><script type='text/javascript' src='../g_style/g_article.js'></script><link rel='stylesheet' href='/publish/gPublic/all.css'><script src='/cms/web/writeLog.jsp?siteID=7ee9670de4e543429624adab06e7fbd4&channelID=c89635c7a9254cf483e9b8778fbef35a&contentID=adf1f8d16f1b478686b17acc59af1de1' async='async'></script><style type="text/css">
+    .divPlayerImgResponsive{max-width: 480px;overflow: hidden;position: relative;margin: 15px auto;}
+    .divPlayerResponsive2{text-align:center;max-width: 480px;overflow: hidden;position: relative;margin: 15px auto;}
+    .divPlayerResponsive2 video{width:100%;height: auto;}
+    .article i.iconfont{font-style: normal;}
+</style>
+<script type="text/javascript">
+    //2025-09-18 20:04:23
+    if (typeof jQuery == 'undefined') {
+        var myScript= document.createElement("script");
+        myScript.type = "text/javascript";
+        myScript.src="/publish/gpowersoft/js/jquery-3.5.1.min.js";
+        document.head.appendChild(myScript);
+    }
+</script>
+<script src="/publish/gpowersoft/js/videojs-ie8.min.js"></script>
+<script src="/publish/gpowersoft/js/video.js"></script>
+<script src="/publish/gpowersoft/js/videojs-flash.min.js"></script>
+<script src="/publish/gpowersoft/js/share-video-player.js"></script>
+<link href="/publish/gpowersoft/css/video-js-default.css" rel="stylesheet" type="text/css"/>
+<meta name="author" content="" /><meta name="description" content="" /><meta name="keywords" content="" /><meta name="author" content="" /><meta name="description" content="" /><meta name="keywords" content="" /><meta name="author" content="" /><meta name="description" content="" /><meta name="keywords" content="" /><meta name="ColumnName" content="通知公告" /><meta name="ColumnDescription" content="" /><meta name="ColumnKeywords" content="" /><meta name="ColumnType" content="通知公告" /><meta name="author" content="null" /><meta name="description" content="null" /><meta name="keywords" content="null" /><meta name="ArticleTitle" content="信息工程学院2027年招收优秀应届本科毕业生免试攻读研究生工作的通知" /><meta name="PubDate" content="2026-09-15 18:06:00" /><meta name="ContentSource" content="null" /><meta name="Image" content="null" /><meta name="Url" content="null" /><link rel='shortcut icon' href=''><script type='text/javascript' src='/publish/gPublic/all.js'></script></head><style>.selectTdClass{background-color:#edf5fa !important}.gpTable{ border-collapse:collapse;border:1px solid #000 }.gpTable td,.gpTable th{border:1px solid #000;  padding: 2px 3px;}.gpTable caption{border:1px dashed #DDD;border-bottom:0;padding:3px;text-align:center;}.gpTable th{border-top:1px solid #BBB;background-color:#F7F7F7;}.gpTable tr.firstRow th{border-top-width:2px;}.ue-table-interlace-color-single{ background-color: #fcfcfc; } .ue-table-interlace-color-double{ background-color: #f7faff; }td p{margin:0;padding:0;} th p{margin:0;padding:0;}blockquote {padding: 0 0 0 15px;margin: 0 0 18px;border-left: 5px solid #EEE;}</style>
+</body></html>

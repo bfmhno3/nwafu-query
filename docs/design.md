@@ -85,7 +85,15 @@ preset = "card"             # 可在 source 内覆盖任一 preset 字段
 - 标题取自链接文本时，剔除其首/尾的列表日期（dyxy 的 `<a><span>日期</span>标题</a>`）。
 - 详情元信息标签识别 `作者 来源 发布日期 发布时间 时间 浏览次数 点击次数 字号`（iswc 用 `时间：`）。
 
-v1 目录：学校通知公告、教务处、研究生院、后勤、就业、综合素质教育学院 + 学院部所页列出的全部学院（已确认的栏目先行；水保学院 iswc.cas.cn 需单独 preset，`page = "index_{n}.html"`）。
+目录（37 个来源，`sources.toml` 顺序）：
+
+- school：学校通知公告。
+- department（学校职能部门，面向学生的）：教务处 jiaowu、研究生院 yjshy、后勤管理服务处 gs、就业指导中心 job、学生工作部（学生处）xuegong、校团委 54youth、国际合作与交流处 gjc、本科招生网 zhshw。
+- college（学院及教学单位）：农学院 nxy、植物保护学院 ppc、园艺学院 yyxy、动物科技学院 dkxy、草业与草原学院 cga、动物医学院 dyxy、林学院 cf、风景园林艺术学院 ylxy、资源环境学院 zhxy、水土保持科学与工程学院 iswc（`iswc.cas.cn`，`page = "index_{n}.html"`）、水利与建筑工程学院 sjxy、机械与电子工程学院 cmee、信息工程学院 cie、人工智能与机器人学院 air、食品科学与工程学院 food、葡萄酒学院 wine、生命科学学院 life、理学院 lxy、化学与药学院 hxyyxy、经济管理学院 cem、人文社会发展学院 ch、马克思主义学院 iipe、语言文化学院 fld、国际学院 is、梅西学院 mc、体育部 tyb、继续教育学院 cjxy、综合素质教育学院 zhsz。
+
+除 span-date、card 外新增两个预设：`sort`（`.sort_rightcont` 模板：列表 `li > span.date`，详情 `h1` + `h2` 元信息 + `.cont`，`.Annex` 附件在正文外）与 `tw`（Tailwind 模板：`#list-content > div` 内 `h3 a` + `span`，详情 `#article_title` / `#article_meta` / `#content` / `#attachment`）；其余站点在预设上用 source 字段覆盖选择器。
+
+不收录图书馆：`lib.nwafu.edu.cn` 是 JS 渲染的门户，没有静态列表页可抓。正文只有 PDF iframe、图片或附件的通知（cf、lxy、is、xuegong 等）`body = NULL`，附件仍入库。
 
 ## 4. 增量抓取
 
@@ -116,7 +124,7 @@ CREATE TABLE attachments (notice_id INTEGER NOT NULL REFERENCES notices(id) ON D
 CREATE VIRTUAL TABLE notice_fts USING fts5(title, body, files, tokenize = 'trigram case_sensitive 0');
 ```
 
-`notice_fts.rowid = notices.id`，由 nwq-store 在同一事务里维护（`files` = 附件名以换行拼接）。body 为纯文本（去标签、合并空白）。body 每个块级元素占一行。体积（2026-12-14 抽样：三个来源各 `--max-pages 10`，`VACUUM` 后）：449 条通知（含正文 426、附件 630），raw 6,189,056 B，`zstd -19` 1,963,258 B；每条 ≈ 13.8 KB raw / 4.4 KB zstd。四年窗口外推：cie 216 + jiaowu 873 + school 277（`tail` 全窗口实测）≈ 1,370 条 → 约 18.8 MB raw / 6.0 MB zstd；v1 的 40 个来源（按三源均值）≈ 18,200 条 → 约 251 MB raw / 80 MB zstd，低于 100 MB 上限，默认窗口保持 4 年。若压缩后 >100 MB，缩短默认时间窗口。
+`notice_fts.rowid = notices.id`，由 nwq-store 在同一事务里维护（`files` = 附件名以换行拼接）。body 为纯文本（去标签、合并空白）。body 每个块级元素占一行。体积（2026-12-14 抽样：三个来源各 `--max-pages 10`，`VACUUM` 后）：449 条通知（含正文 426、附件 630），raw 6,189,056 B，`zstd -19` 1,963,258 B；每条 ≈ 13.8 KB raw / 4.4 KB zstd。四年窗口外推：cie 216 + jiaowu 873 + school 277（`tail` 全窗口实测）≈ 1,370 条 → 约 18.8 MB raw / 6.0 MB zstd；目录全部 37 个来源（按三源均值 ≈ 457 条/源）≈ 16,900 条 → 约 233 MB raw / 74 MB zstd，低于 100 MB 上限，默认窗口保持 4 年。若压缩后 >100 MB，缩短默认时间窗口。
 
 ## 6. 检索语言
 

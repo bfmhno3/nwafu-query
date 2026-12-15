@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>西北农林科技大学本科招生网</title>
+<script type="text/javascript"> 
+	var browser={
+	    versions:function(){
+	        var u = navigator.userAgent, app = navigator.appVersion;
+	        return {//移动终端浏览器版本信息
+	            trident: u.indexOf('Trident') > -1, //IE内核
+	            presto: u.indexOf('Presto') > -1, //opera内核
+	            webKit: u.indexOf('AppleWebKit') > -1, //苹果、谷歌内核
+	            gecko: u.indexOf('Gecko') > -1 && u.indexOf('KHTML') == -1, //火狐内核
+	            mobile: !!u.match(/AppleWebKit.*Mobile.*/)||u.indexOf('iPad') > -1, //是否为移动终端
+	            ios: !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/), //ios终端
+	            android: u.indexOf('Android') > -1 || u.indexOf('Linux') > -1, //android终端或者uc浏览器
+	            harmony: u.indexOf('ArkWeb') > -1 && (u.indexOf('Mobile') > -1 || u.indexOf('iPad') == -1), //鸿蒙系统（排除平板）
+	            iPhone: u.indexOf('iPhone') > -1, //是否为iPhone或者QQHD浏览器
+	            iPad: u.indexOf('iPad') > -1, //是否iPad
+	            webApp: u.indexOf('Safari') == -1 //是否web应该程序，没有头部与底部
+	        };
+	    }(),
+	}
+	
+	// 判断是否为移动设备（包括鸿蒙）
+	if(browser.versions.android || browser.versions.iPhone || browser.versions.harmony){
+		var url = document.location.href ;
+		var ext = url.substr(url.lastIndexOf("."),url.length) ;
+		if(ext != null && (ext == '.htm' || ext == '.html')){
+			url = url.substr(0,url.lastIndexOf(".")) ;
+			url = url + "_mobile" + ext ;
+		}else{
+			url = url + "index_mobile.htm" ;
+		}
+		document.location = url ;
+	}
+</script>
+    <link rel="stylesheet" href="/pub/nwzsw/css/v2025/style.css">
+    <script type="text/javascript" src="/pub/nwzsw/js/jquery-3.7.1.min.js"></script>
+    <script src="/pub/nwzsw/js/v2025/jquery.SuperSlide.2.1.3.js"></script>
+</head>
+<body>
+    <!--top begin-->
+    <div id="top">
+        <div class="box">
+            <div id="logo"></div>
+            <form id="searchbox" name="dataForm" class="search" action="/cms/web/search/index.jsp" target="_blank" method="post" accept-charset="utf-8" onsubmit="document.charset='utf-8';">
+<input name="siteID" value="125" type = "hidden">
+                <input class="notxt" value="" name="query" type="text" id="ipt" >
+                <input id="sbt" class="notxt1" name="Submit" type="submit" value="　　" />
+            </form>
+        </div>
+    </div>
+    <!--top end-->
+
+    <!--navbox begin-->
+    <div id="navbox">
+        <div class="box">
+           <!--nav-->
+
+    <div class="navBar wow fadeInUp">
+        <ul class="nav clearfix">
+           <li class="m"><h3><a href="/" title="网站首页">网站首页</a></h3></li>
+
+
+<li class="m" id="nav1"><h3><a href="https://www.nwafu.edu.cn/xxgk/xxjj/index.htm" title="学校概况">学校概况</a></h3>
+</li>
+<li class="m" id="nav2"><h3><a href="https://jiaowu.nwafu.edu.cn/" title="人才培养">人才培养</a></h3>
+</li>
+<li class="m" id="nav3"><h3><a href="https://gjc.nwafu.edu.cn/" title="国际交流">国际交流</a></h3>
+</li>
+<li class="m" id="nav4"><h3><a href="https://job.nwafu.edu.cn/" title="毕业去向">毕业去向</a></h3>
+</li>
+<li class="m" id="nav5"><h3><a href="../index.htm" title="招生指南">招生指南</a></h3>
+        <ul class="sub">
+                <li><a href="index.htm">招生公告</a></li>
+                <li><a href="../zszc/index.htm">招生政策</a></li>
+                <li><a href="../bkzn/index.htm">报考指南</a></li>
+        </ul>
+</li>
+<li class="m" id="nav6"><h3><a href="../../lxwm/index.htm" title="联系我们">联系我们</a></h3>
+        <ul class="sub">
+                <li><a href="../../lxwm/bkzb/index.htm">本科招办</a></li>
+                <li><a href="../../lxwm/zsxz/index.htm">咨询服务小组</a></li>
+        </ul>
+</li>
+        </ul>
+</div>
+<div class="content" style="height:0px"><!-- 内容 --></div>
+
+<script type="text/javascript">
+    jQuery(".nav").slide({ 
+            type:"menu", //效果类型
+            titCell:".m", // 鼠标触发对象
+            targetCell:".sub", // 效果对象，必须被titCell包含
+            effect:"slideDown",//下拉效果
+            delayTime:300, // 效果时间
+            triggerTime:0, //鼠标延迟触发时间
+            returnDefault:true  //返回默认状态
+        });
+</script> 
+
+        <!--nav end--> 
+        </div>
+    </div>
+    
+
+
+    <div id="sortbanner"></div>
+
+<div id="sortmain">
+<div class="box">
+    <!--menu开始-->
+
+<div class="menu">
+            <div class="menu_t"><span>招生指南</span></div>
+
+    	
+      
+		       <h3 class="selected"><a href="index.htm"  title="招生公告">招生公告</a></h3>
+               <ul></ul>
+		       <h3><a href="../zszc/index.htm"  title="招生政策">招生政策</a></h3>
+               <ul></ul>
+		       <h3><a href="../bkzn/index.htm"  title="报考指南">报考指南</a></h3>
+               <ul></ul>
+            
+
+
+</div>
+
+
+
+
+<script type="text/javascript">
+                    jQuery(".menu").slide({
+                        titCell:"h3", //鼠标触发对象
+                        targetCell:"ul", //与titCell一一对应，第n个titCell控制第n个targetCell的显示隐藏
+                        effect:"slideDown", //targetCell下拉效果
+                        delayTime:300 , //效果时间
+                        triggerTime:50, //鼠标延迟触发时间（默认150）
+                        defaultPlay:false,//默认是否执行效果（默认true）
+                        returnDefault:true //鼠标从.sideMen移走后返回默认状态（默认false）
+                        });
+</script>    <!--menu结束-->
+    
+    
+      <dl id="sort">
+          <dt><span>您现在的位置：             <a href="../../index.htm">首页</a>»
+             <a href="../index.htm">招生指南</a>»
+    招生公告
+</span></dt>
+          <dd>
+              
+    <ul class="list">
+<li><span>[2026-12-02]</span><a href="048ffed3536f4b66a8fe6b3825ebe6d1.htm" title="西北农林科技大学本科招生咨询电话变更的公告">西北农林科技大学本科招生咨询电话变更的公告</a></li>
+<li><span>[2026-11-24]</span><a href="650b14a29417490e887691fdd1e7e510.htm" title="西北农林科技大学2026级本科新生入学资格复查结果公示">西北农林科技大学2026级本科新生入学资格复查结果公示</a></li>
+<li><span>[2026-07-07]</span><a href="97ed8138bbac4e4884edef140b1489fc.htm" title="&nbsp;关于公布2026年第二学士学位招生递补录取结果的通知">&nbsp;关于公布2026年第二学士学位招生递补录取结果的通知</a></li>
+<li><span>[2026-07-03]</span><a href="49074718f643419eade9424ae8e12d6b.htm" title="关于公布2026年强基计划招生录取标准的通知">关于公布2026年强基计划招生录取标准的通知</a></li>
+<li><span>[2026-06-28]</span><a href="86d0d56e470940989b90584c11c6e76a.htm" title="2026年强基计划招生校考通知">2026年强基计划招生校考通知</a></li>
+<li><span>[2026-06-27]</span><a href="../02a4268053f74ea99610399d9870c565.htm" title="关于公布2026年强基计划招生校考入围分数线的通知">关于公布2026年强基计划招生校考入围分数线的通知</a></li>
+<li><span>[2026-06-16]</span><a href="f4fdefda25cf459da1ac4a7b4c2f9c7d.htm" title="2026年强基计划招生校考确认提醒">2026年强基计划招生校考确认提醒</a></li>
+<li><span>[2026-06-05]</span><a href="7df6e3d7b7974577aafe6bd9ea94811e.htm" title="关于公布2026年第二学士学位招生录取结果的通知">关于公布2026年第二学士学位招生录取结果的通知</a></li>
+<li><span>[2026-05-28]</span><a href="c86befa824ec44ce86df678f0a044d99.htm" title="关于公布2026年第二学士学位招生资格审核结果的通知">关于公布2026年第二学士学位招生资格审核结果的通知</a></li>
+<li><span>[2026-05-20]</span><a href="4cbe1de002484ed5a42d00b2999958b1.htm" title="2026年招收台湾高中毕业生最终录取考生名单公示">2026年招收台湾高中毕业生最终录取考生名单公示</a></li>
+<li><span>[2026-05-08]</span><a href="0be7a75c7d7341b09f1dcce1fe3e8a52.htm" title="西北农林科技大学2026年招收台湾高中毕业生考核通知">西北农林科技大学2026年招收台湾高中毕业生考核通知</a></li>
+<li><span>[2026-04-20]</span><a href="0fcd5b6984554c4f80b047f44a54038d.htm" title="2026年招收台湾高中毕业生资格初审通过考生名单公示">2026年招收台湾高中毕业生资格初审通过考生名单公示</a></li>
+<li><span>[2025-11-06]</span><a href="3a2dfa3966bf471a98f561de8269baee.htm" title="西北农林科技大学2025级本科新生入学资格复查结果公示">西北农林科技大学2025级本科新生入学资格复查结果公示</a></li>
+<li><span>[2025-07-31]</span><a href="https://mp.weixin.qq.com/s/QetbetYwalMDE4GTibxmIg" title="2025年7月31日本科招生录取进程">2025年7月31日本科招生录取进程</a></li>
+<li><span>[2025-07-02]</span><a href="dd89269b965e4ea6905a3d9dd6748831.htm" title="关于公布2025年强基计划招生录取标准的通知">关于公布2025年强基计划招生录取标准的通知</a></li>
+<li><span>[2025-06-26]</span><a href="32d3e8523c804bfb8c6e12f5a5b19193.htm" title="关于公布2025年强基计划招生校考入围分数线的通知">关于公布2025年强基计划招生校考入围分数线的通知</a></li>
+<li><span>[2025-06-23]</span><a href="14f2ef9248fc4179853575e9305a10e4.htm" title="2025年强基计划招生校考通知">2025年强基计划招生校考通知</a></li>
+<li><span>[2025-06-11]</span><a href="566d544a968c4f40b04b803d73a1379d.htm" title="关于公布2025年第二学士学位招生录取结果的通知">关于公布2025年第二学士学位招生录取结果的通知</a></li>
+<li><span>[2025-05-30]</span><a href="56fb2a8a16654edf8f5083d54b1ca713.htm" title="关于2025年第二学士学位招生资格审核结果查询及考核有关事项的通知">关于2025年第二学士学位招生资格审核结果查询及考核有关事项的通知</a></li>
+<li><span>[2025-05-30]</span><a href="e2bf704704cd48f29d272cf221e8e86f.htm" title="2025年高校专项计划招生报名审核通过考生名单公示">2025年高校专项计划招生报名审核通过考生名单公示</a></li>
+    </ul>
+    
+                    <!--page-->
+<div class="page">
+        <ul>
+                            <li>共252条新闻，分13页，当前第<font color=red>1</font>页  </li>
+                            <li><a href="index.htm">最前页</a>  </li>
+                            <li><a href="index.htm">上一页</a>  </li>
+                            <li><a href="index1.htm">下一页</a>  </li>
+                            <li><a href="index12.htm">最后页</a></li>
+         </ul>
+</div>
+                    <!--page end-->
+
+      <div style="clear: both;"></div>
+    
+          </dd>
+      </dl>
+    
+    
+      <div style="clear: both;"></div>
+</div>
+    </div>
+    
+    <!--sort end-->
+
+
+
+
+
+
+<!--footer begin-->
+    <div id="footer">
+        <div class="box">
+            <div id="foot1" class="foot">
+                <span>联系我们</span>
+                <div id="wx2">招办公众号</div>
+                <div id="wx3">招办小程序</div>
+            </div>
+            <div id="foot2" class="foot">
+                <span>院系导航</span>
+                <ul style="width:300px;">
+<li><a href="http://nxy.nwsuaf.edu.cn/" target="_blank">农学院(农业科学院)</a> </li>
+<li><a href="http://dkxy.nwafu.edu.cn/" target="_blank">动物科技学院</a> </li>
+<li><a href="http://cf.nwafu.edu.cn/" target="_blank">林学院(林业科学研究院)</a> </li>
+<li><a href="https://iswc.cas.cn/" target="_blank">水土保持科学与工程学院（水土保持研究所）</a></li>
+<li><a href="http://cie.nwafu.edu.cn/" target="_blank">信息工程学院</a> </li>
+<li><a href="http://sm.nwafu.edu.cn/" target="_blank">生命科学学院</a> </li>
+<li><a href="http://cem.nwafu.edu.cn/" target="_blank">经济管理学院</a> </li>
+<li><a href="http://fld.nwsuaf.edu.cn/" target="_blank">语言文化学院</a> </li>
+<li><a href="http://tyb.nwsuaf.edu.cn/" target="_blank" class="fpx16">体育部</a></li>
+<li><a href="https://mc.nwafu.edu.cn/" target="_blank" class="fpx16">梅西学院</a></li>
+                </ul>
+
+                <ul style="width:300px;">
+<li><a href="http://ppc.nwafu.edu.cn/" target="_blank">植物保护学院</a> </li>
+<li><a href=" http://cga.nwsuaf.edu.cn/" target="_blank">草业与草原学院</a> </li>
+<li><a href="http://ylxy.nwafu.edu.cn/" target="_blank">风景园林艺术学院</a> </li>
+<li><a href="http://sjxy.nwafu.edu.cn/" target="_blank" title="水利与建筑工程学院(水利水电科学研究院)">水利与建筑工程学院(水利水电科学研究院)</a> </li>
+<li><a href="http://food.nwafu.edu.cn/" target="_blank">食品科学与工程学院</a> </li>
+<li><a href="http://lxy.nwafu.edu.cn/" target="_blank">理学院</a> </li>
+<li><a href="http://ch.nwafu.edu.cn/" target="_blank">人文社会发展学院</a> </li>
+<li><a href="http://cxsy.nwsuaf.edu.cn/" target="_blank">未来农业学院</a> </li>
+<li><a href="http://cjxy.nwsuaf.edu.cn/" target="_blank" class="fpx16">成人教育(继续教育)学院</a></li>
+                </ul>
+                <ul style="width:210px;">
+ <li><a href="http://yyxy.nwafu.edu.cn/" target="_blank">园艺学院</a> </li>
+<li><a href="http://dyxy.nwafu.edu.cn/" target="_blank">动物医学院</a> </li>
+<li><a href="http://zhxy.nwafu.edu.cn/" target="_blank">资源环境学院</a> </li>
+<li><a href="http://cmee.nwafu.edu.cn/" target="_blank">机械与电子工程学院</a> </li>
+<li><a href="http://wine.nwafu.edu.cn/" target="_blank">葡萄酒学院</a> </li>
+<li><a href="http://hxyyxy.nwafu.edu.cn/" target="_blank">化学与药学院</a> </li>
+<li><a href="http://iipe.nwsuaf.edu.cn/" target="_blank" class="fpx16">马克思主义学院</a></li>                   
+<li><a href="http://is.nwsuaf.edu.cn/" target="_blank" class="fpx16">国际学院</a></li>                   
+<li><a href="https://zhsz.nwafu.edu.cn/index.htm" target="_blank" class="fpx16">综合素质教育学院</a></li>
+                </ul>
+            </div>
+            <div id="foot3" class="foot">
+                <span>友情链接</span>
+                <ul>
+                    <li><a href="https://gaokao.chsi.com.cn/" target="_blank">阳光高考信息平台</a></li>
+                    <li><a href="https://hudong.moe.gov.cn/qggxmd/" target="_blank">高等院校库</a></li>
+                    <li><a href="https://www.sneea.cn/" target="_blank">陕西省招生考试网</a></li>
+                    <li><a href="https://yz.chsi.com.cn/" target="_blank">研究生招生网</a></li>
+
+                </ul>
+            </div>
+            <div style="clear: both;"></div>
+            <div id="cprt">
+                <p>地址：陕西杨凌农业高新技术产业示范区西农路22号　　邮编：712100　　咨询电话：029-87090985　　电子邮件：zhaoshb@nwafu.edu.cn</p>
+            </div>
+        </div>
+    </div>
+    <!--footer end-->
+
+<!--招生答疑PC版-->
+<script id="eda_bar_script" src="https://answer.eol.cn/school/pc/school894.js"></script><!--LirK1QUcsJvudHD8c+Tgv9QYqQpH8Xyph/i1TKakI3jj74uOgi1SG9Du4ruKvmu7L9YWheXlYe5DvGhdzy9IbKPCDdH0/2Fj0QUWrKuj9aLVnTRHwb6jm4ZShZXp+PAhV2aM42eZ0Q5js26Ts0lzig==--><script type='text/javascript' src='../../g_style/g_list.js'></script><script type='text/javascript' src='../../g_style/7940_g_channel_index.js'></script><script src='/cms/web/writeLog.jsp?siteID=125&channelID=7940' async='async'></script>
+<meta name="author" content="" /><meta name="description" content="" /><meta name="keywords" content="" /><meta name="author" content="" /><meta name="description" content="" /><meta name="keywords" content="" /><meta name="ColumnName" content="招生公告" /><meta name="ColumnDescription" content="" /><meta name="ColumnKeywords" content="" /><meta name="ColumnType" content="招生公告" /><link rel='shortcut icon' href=''><script type='text/javascript' src='/publish/gPublic/all.js'></script></head><style>.selectTdClass{background-color:#edf5fa !important}.gpTable{ border-collapse:collapse;border:1px solid #000 }.gpTable td,.gpTable th{border:1px solid #000;  padding: 2px 3px;}.gpTable caption{border:1px dashed #DDD;border-bottom:0;padding:3px;text-align:center;}.gpTable th{border-top:1px solid #BBB;background-color:#F7F7F7;}.gpTable tr.firstRow th{border-top-width:2px;}.ue-table-interlace-color-single{ background-color: #fcfcfc; } .ue-table-interlace-color-double{ background-color: #f7faff; }td p{margin:0;padding:0;} th p{margin:0;padding:0;}blockquote {padding: 0 0 0 15px;margin: 0 0 18px;border-left: 5px solid #EEE;}</style>
+</body></html>

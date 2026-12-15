@@ -1,0 +1,413 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>西北农林科技大学继续教育学院</title>
+<script type="text/javascript"> 
+	var browser={
+	    versions:function(){
+	        var u = navigator.userAgent, app = navigator.appVersion;
+	        return {//移动终端浏览器版本信息
+	            trident: u.indexOf('Trident') > -1, //IE内核
+	            presto: u.indexOf('Presto') > -1, //opera内核
+	            webKit: u.indexOf('AppleWebKit') > -1, //苹果、谷歌内核
+	            gecko: u.indexOf('Gecko') > -1 && u.indexOf('KHTML') == -1, //火狐内核
+	            mobile: !!u.match(/AppleWebKit.*Mobile.*/)||u.indexOf('iPad') > -1, //是否为移动终端
+	            ios: !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/), //ios终端
+	            android: u.indexOf('Android') > -1 || u.indexOf('Linux') > -1, //android终端或者uc浏览器
+	            iPhone: u.indexOf('iPhone') > -1, //是否为iPhone或者QQHD浏览器
+	            iPad: u.indexOf('iPad') > -1, //是否iPad
+	            webApp: u.indexOf('Safari') == -1 //是否web应该程序，没有头部与底部
+	        };
+	    }(),
+	}
+	if(browser.versions.android || browser.versions.iPhone){
+		var url = document.location.href ;
+		var ext = url.substr(url.lastIndexOf("."),url.length) ;
+		if(ext != null && (ext == '.htm' || ext == '.html')){
+			url = url.substr(0,url.lastIndexOf(".")) ;
+			url = url + "_mobile" + ext ;
+		}else{
+			url = url + "index_mobile.htm" ;
+		}
+		document.location = url ;
+	}
+</script>
+    <link rel="stylesheet" href="/pub/cjxy/css/v2023bt/style.css">
+    <script type="text/javascript" src="https://nic.nwafu.edu.cn/js/jquery.min.js"></script>
+    <script src="/pub/cjxy/js/v2023bt/jquery.SuperSlide.2.1.3.js"></script>
+</head>
+<body>
+    <!--top begin-->
+    <div id="top">
+        <div class="box">
+            <div class="part1">
+                <div id="logo"></div>
+                <div id="biaoyu"></div>
+                <div id="kstd"><a href="#" target="_blank">快速通道</a><a href="https://www.nwafu.edu.cn" target="_blank">学校首页</a><a href="javascript:void();"   onclick="document.forms[0].submit();">站内搜索</a></div>
+                <div id="phone"></div>
+            </div>
+            <div style="clear: both;"></div>
+
+<form style="display:none;"  name="dataForm" action="/cms/web/search/index.jsp" target="_blank" method="post" accept-charset="utf-8" onsubmit="document.charset='utf-8';">
+					 <input name="siteID" value="88" type = "hidden" >
+					 <input name="query" type="text"  value="" >
+</form>
+
+ <!--nav begin-->
+
+<div class="navBar wow fadeInUp">
+    <ul class="nav clearfix">
+        <li class="m"><h3><a href="/" title="网站首页">网站首页</a></h3></li>
+<li class="m"><h3><a href="../xygk/index.htm" title="学院概况">学院概况</a></h3>
+
+<!--sub-->
+
+                	<ul  class="sub">
+					<li><a href="../xygk/xyjj/index.htm">学院简介</a></li>
+					<li><a href="../xygk/jgsz/index.htm">机构设置</a></li>
+					<li><a href="../xygk/xrld/index.htm">现任领导</a></li>
+					<li><a href="../xygk/lsyg/index.htm">历史沿革</a></li>
+                	</ul>
+
+<!--sub-->
+
+</li>
+<li class="m"><h3><a href="../pxjy/index.htm" title="培训教育">培训教育</a></h3>
+
+<!--sub-->
+
+                	<ul  class="sub">
+					<li><a href="../pxjy/pxgk/index.htm">培训概况</a></li>
+					<li><a href="../pxjy/zxpx/index.htm">专项培训</a></li>
+					<li><a href="../pxjy/jppxxm/index.htm">精品培训</a></li>
+                	</ul>
+
+<!--sub-->
+
+</li>
+<li class="m"><h3><a href="../crxljy/index.htm" title="学历继续教育">学历继续教育</a></h3>
+
+<!--sub-->
+
+                	<ul  class="sub">
+					<li><a href="../crxljy/zysz/index.htm">专业设置</a></li>
+					<li><a href="../crxljy/zsks/index.htm">招生考试</a></li>
+					<li><a href="../crxljy/jxgl/index.htm">教学管理</a></li>
+					<li><a href="../crxljy/glgdc/index.htm">管理规定</a></li>
+                	</ul>
+
+<!--sub-->
+
+</li>
+<li class="m"><h3><a href="../djgz/index.htm" title="党群工作">党群工作</a></h3>
+
+<!--sub-->
+
+                	<ul  class="sub">
+					<li><a href="../djgz/zzjg/index.htm">组织机构</a></li>
+					<li><a href="../djgz/llxx/index.htm">理论学习</a></li>
+					<li><a href="../djgz/gkgz/index.htm">工会工作</a></li>
+                	</ul>
+
+<!--sub-->
+
+</li>
+<li class="m"><h3><a href="../skjs/index.htm" title="四库建设">四库建设</a></h3>
+
+<!--sub-->
+
+                	<ul  class="sub">
+					<li><a href="../skjs/ztk/index.htm">课程库</a></li>
+					<li><a href="../skjs/szk/gdxljxjy/index.htm">师资库</a></li>
+					<li><a href="../skjs/jck/index.htm">教材库</a></li>
+					<li><a href="../skjs/xcjxxxk/index.htm">现场教学基地库</a></li>
+                	</ul>
+
+<!--sub-->
+
+</li>
+<li class="m"><h3><a href="../xstd/index.htm" title="学员天地">学员天地</a></h3>
+
+<!--sub-->
+
+                	<ul  class="sub">
+					<li><a href="../xstd/pxjb2/index.htm">培训简报</a></li>
+					<li><a href="../xstd/dzxc/index.htm">电子相册</a></li>
+					<li><a href="../xstd/xygy/index.htm">学员风采</a></li>
+                	</ul>
+
+<!--sub-->
+
+</li>
+<li class="m"><h3><a href="../jxhj/index.htm" title="教学环境">教学环境</a></h3>
+
+
+</li>
+<li class="m"><h3><a href="../xxfw/index.htm" title="联系我们">联系我们</a></h3>
+
+
+</li>
+
+    </ul>
+</div>
+
+
+<script type="text/javascript">
+jQuery(".nav").slide({ 
+        type:"menu", //效果类型
+        titCell:".m", // 鼠标触发对象
+        targetCell:".sub", // 效果对象，必须被titCell包含
+        effect:"slideDown",//下拉效果
+        delayTime:300, // 效果时间
+        triggerTime:0, //鼠标延迟触发时间
+        returnDefault:true  //返回默认状态
+    });
+</script> 
+
+    <!--nav end-->
+
+            
+        </div>
+    </div>
+    
+        <div style="clear: both;"></div>
+
+        <!--sortbanner-->
+        <div id="sortbanner">
+        
+        </div>
+        <!--banner end-->
+    
+        <div style="clear: both;"></div>
+
+<div id="sortmain">
+        <div class="box">
+<!--menu开始-->
+
+<style>
+                .menu_t{width: 284px; height: 93px; line-height: 93px; background: #32456b; color: white; 
+	background: rgba(49, 138, 58, 0.8);margin-top: -93px;
+	filter:progid:DXImageTransform.Microsoft.gradient(startColorstr=#88000000,endColorstr=#88000000);
+-ms-filter: "progid:DXImageTransform.Microsoft.gradient(startColorstr=#88000000, endColorstr=#88000000)";}
+                .menu_t span{font-size: 32px; display: block; background: url(../../images/v2022/linedt.png) no-repeat left bottom; height: 78px; margin-left: 45px;}
+                .menu{  border:1px solid #ddd;  width: 284px; float: left; display: inline-block;}
+                .menu h3{ height:60px; line-height:60px; border-top:1px solid #e3e3e3; background:#fff; cursor:pointer;display: block;}
+                .menu h3 a{color:#333; display: block; height: 60px; line-height: 60px !important;font:normal 18px "Microsoft YaHei";padding-left: 40px;overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;}
+                .menu h3 a:hover{background: #177020; color: white;}
+                .menu h3.on a{background: #177020; color: white;}
+                .menu h3.selected a{background: #177020; color: white;}
+                .menu ul{color:#999; display:none; /* 默认都隐藏 */ }
+                .menu ul li{height: 60px; line-height: 60px; padding: 0;}
+                .menu ul li+li{border-top:1px dashed #ccc;}
+                .menu ul li a{display: block; color:#333; padding-left: 60px;}
+                .menu ul li a.selected{background: #177020; color: white;}
+                .menu ul li a:hover{background: #177020; color:white;}
+                .menu ul li:hover{border-top:1px solid #177020;}
+                .menu ul li:hover
+        
+                </style>
+<div class="menu">
+        <div class="menu_t"><span>通知公告</span></div>
+
+    	
+
+   
+
+
+</div>
+
+
+
+
+<script type="text/javascript">
+                    jQuery(".menu").slide({
+                        titCell:"h3", //鼠标触发对象
+                        targetCell:"ul", //与titCell一一对应，第n个titCell控制第n个targetCell的显示隐藏
+                        effect:"slideDown", //targetCell下拉效果
+                        delayTime:300 , //效果时间
+                        triggerTime:50, //鼠标延迟触发时间（默认150）
+                        defaultPlay:false,//默认是否执行效果（默认true）
+                        returnDefault:true //鼠标从.sideMen移走后返回默认状态（默认false）
+                        });
+                </script>
+<!--menu结束-->
+
+            <!--sortcontent-->
+            <dl id="sortcontent">
+                <dt><div id="navbar">当前位置：             <a href="../index.htm">首页</a>&raquo;
+    通知公告
+</div><span>通知公告</span></dt>
+                <dd>
+                    <ul class="list">
+<li><span>[2026-10-09]</span><a href="https://cg.nwafu.edu.cn/provider/#/publish/20MV0MZIWQ9IZPIP" title="西北农林科技大学乡村产业振兴带头人“头雁”培育成果展（202609210006-GZJ2610）结果公告">西北农林科技大学乡村产业振兴带头人“头雁”培育成果展（202609210006-GZJ2610）结果公告</a></li>
+<li><span>[2026-10-08]</span><a href="../docs/2026-10/e1774bac3a0c484892ea01e8113386a3.pdf" title="2026年高等学历继续教育本科学生学业水平测试报名的通知">2026年高等学历继续教育本科学生学业水平测试报名的通知</a></li>
+<li><span>[2026-09-14]</span><a href="9d494a181c224f78bb994f6f37efa463.htm" title="关于西北农林科技大学高等学历继续教育2027届毕业生图像信息采集工作的通知">关于西北农林科技大学高等学历继续教育2027届毕业生图像信息采集工作的通知</a></li>
+<li><span>[2026-07-03]</span><a href="1ee63dd7c63f4da894d75555d910a380.htm" title="关于“头雁”传薪育英才·赓续初心助振兴产教融合挂岗社会实践活动入选学生名单及资料领取事宜的通知">关于“头雁”传薪育英才·赓续初心助振兴产教融合挂岗社会实践活动入选学生名单及资料领取事宜的通知</a></li>
+<li><span>[2026-06-29]</span><a href="704f538891194353b30cac65809e15a7.htm" title="西北农林科技大学继续教育学院关于遴选在校生开展暑假“头雁传薪育英才·赓续初心助振兴”产教融合挂岗社会实践活动的通知">西北农林科技大学继续教育学院关于遴选在校生开展暑假“头雁传薪育英才·赓续初心助振兴”产教融合挂岗社会实践活动的通知</a></li>
+<li><span>[2026-06-26]</span><a href="935730bc092f4074a2a63ff24c324ba5.htm" title="西北农林科技大学高等学历继续教育网络课程建设开发项目成交公告">西北农林科技大学高等学历继续教育网络课程建设开发项目成交公告</a></li>
+<li><span>[2026-06-25]</span><a href="9db172bcdaa142019992fc3e9e857e4b.htm" title="关于2026年下半年全国计算机等级考试报名的通知">关于2026年下半年全国计算机等级考试报名的通知</a></li>
+<li><span>[2026-06-17]</span><a href="../docs/2026-06/e8e3057fe8f949da8128ba2a2054add3.pdf" title="采购成交结果公示">采购成交结果公示</a></li>
+<li><span>[2026-06-10]</span><a href="../docs/2026-06/877f0524a1bc4e7b8c25c2d99bd77430.pdf" title="西北农林科技大学高等学历继续教育网络课程建设开发项目磋商公告">西北农林科技大学高等学历继续教育网络课程建设开发项目磋商公告</a></li>
+<li><span>[2026-06-09]</span><a href="../docs/2026-06/231d3620154f49879fcb30165de10c9c.pdf" title="成人教育（继续教育）学院2026年宣传服务采购项目单一谈判公示">成人教育（继续教育）学院2026年宣传服务采购项目单一谈判公示</a></li>
+<li><span>[2026-05-18]</span><a href="../docs/2026-05/acc6eebb4bad4b21b11e372f4264052e.docx" title="关于学历继续教育招生宣传工作及学费标准的说明">关于学历继续教育招生宣传工作及学费标准的说明</a></li>
+<li><span>[2026-04-16]</span><a href="../docs/2026-04/5536ef4840e3436c9b2cde3ae086071f.pdf" title="公示">公示</a></li>
+<li><span>[2026-03-23]</span><a href="ebf0a976a3b74decb313866e54c2a097.htm" title="关于2026年职称申报人员及材料的公示">关于2026年职称申报人员及材料的公示</a></li>
+<li><span>[2026-02-03]</span><a href="../docs/2026-02/c1afb3589ff44e048c7c3d3b63f8fb16.pdf" title="关于2025届高等学历继续教育本科毕业生申请授予学士学位有关事项的通知">关于2025届高等学历继续教育本科毕业生申请授予学士学位有关事项的通知</a></li>
+<li><span>[2026-01-19]</span><a href="9c1ca705c8e54971976d4065efd5107c.htm" title="关于“青年学子访‘头雁’·薪火相传助振兴”寒假主题社会实践活动入选学生名单及资料领取事宜的通知">关于“青年学子访‘头雁’·薪火相传助振兴”寒假主题社会实践活动入选学生名单及资料领取事宜的通知</a></li>
+<li><span>[2026-01-04]</span><a href="4d6f11294b7a4c6b9404d1d96404d1f6.htm" title="关于开展无人机驾驶培训项目报名的通知">关于开展无人机驾驶培训项目报名的通知</a></li>
+<li><span>[2025-12-30]</span><a href="../docs/2025-12/da44f0551b814645b2d060d816530a53.pdf" title="关于2026年上半年全国计算机等级考试报名的通知">关于2026年上半年全国计算机等级考试报名的通知</a></li>
+<li><span>[2025-11-14]</span><a href="b25f7005477f445a8307a19b61fd6aae.htm" title="采购成交结果公示">采购成交结果公示</a></li>
+<li><span>[2025-11-05]</span><a href="68e3632fd9fd49b4aab409bfcf658dca.htm" title="保险采购项目公开招标公告">保险采购项目公开招标公告</a></li>
+<li><span>[2025-11-05]</span><a href="4ec8f7925d0942e5b625d24f3f8a103c.htm" title="中共西北农林科技大学第四届委员会第七轮巡视第二巡视组结束工作公告">中共西北农林科技大学第四届委员会第七轮巡视第二巡视组结束工作公告</a></li>
+                    </ul>
+
+                    <!--page-->
+<div class="page">
+        <ul>
+
+                            <li>共310条新闻，分16页，当前第<font color=red>1</font>页  </li>
+                            <li><a href="index.htm">最前页</a>  </li>
+                            <li><a href="index.htm">上一页</a>  </li>
+                            <li><a href="index1.htm">下一页</a>  </li>
+                            <li><a href="index15.htm">最后页</a></li>
+         </ul>
+</div>
+                    <!--page end-->
+
+                    <div style="clear: both;"></div>
+                </dd>
+            </dl>
+
+            <div style="clear: both;"></div>
+            <!--sortcontent end-->
+        </div>
+    </div>
+
+
+
+<!--footer begin-->
+    <div id="footer">
+        <div class="box">
+            <div id="foot1" class="foot">
+                <div class="up">
+                    <a href="../ywgk/index.htm" class="a1">院务公开</a>
+                    <a href="https://gpcms2.nwafu.edu.cn/cms/web/leaveMessage/form.jsp?typeID=bf2ae5d2fe4b4b34bd2ae7b827c81dcb" target="_blank" class="a2">书记信箱</a>
+                    <a href="https://gpcms2.nwafu.edu.cn/cms/web/leaveMessage/form.jsp?typeID=7ce831cd581346a8b989af7ffa96fa0c" target="_blank" class="a3">院长信箱</a>
+                </div>
+                <div style="clear: both;"></div>
+                <p>　　版权所有</p>
+                <p>　　西北农林科技大学继续教育学院</p>
+            </div>
+
+            <div id="foot2" class="foot">
+                <span>联系我们</span>
+
+                <p>地址：陕西省杨凌区西北农林科技大学南校区</p>
+                <p>邮编：712100</p>
+                <p>负责人：陈辉娟　　    网管员：段玉琴</p>
+            </div>
+
+            <div id="foot3" class="foot">
+                <span>官方新媒体</span>
+                <div class="wx" id="wx1">微信公众号</div>
+                <div class="wx" id="wx2">微信视频号</div>
+                <div class="wx" id="wx3">西农继教平台</div>
+            </div>
+        </div>
+    </div>
+    <!--footer end-->
+
+
+
+
+    <script>
+        $(function(){
+            $("#xwdt> dt > span").hover(function(){
+                    var i = $(this).index();//1或者2、3、4、5
+
+                    $("#xwdt > dt > span").removeClass("onhover");
+                    $(this).addClass("onhover");
+
+                    $("#xwdt > dd > ul").hide();
+                    $("#xwdt > dd > ul").eq(i-1).show();
+                
+
+                    if(i==1){
+                        $("#xwdt > dt > a").attr("href","../xydt/index.htm");
+                    }else if(i==2){
+                        $("#xwdt > dt > a").attr("href","../mtwy/index.htm");
+                    }
+
+            },function(){});
+
+            $("#tzgg > dt > span").hover(function(){
+                    var i = $(this).index();//1或者2、3、4、5
+
+                    $("#tzgg > dt > span").removeClass("onhover");
+                    $(this).addClass("onhover");
+
+                    $("#tzgg > dd > ul").hide();
+                    $("#tzgg > dd > ul").eq(i-1).show();
+                
+
+                    if(i==1){
+                        $("#tzgg > dt > a").attr("href","index.htm");
+                    }else if(i==2){
+                        $("#tzgg > dt > a").attr("href","../pxyg/index.htm");
+                    }
+
+            },function(){});
+
+            $("#snzc > dt > span").hover(function(){
+                    var i = $(this).index();//1或者2、3、4、5
+
+                    $("#snzc > dt > span").removeClass("onhover");
+                    $(this).addClass("onhover");
+
+                    $("#snzc > dd > ul").hide();
+                    $("#snzc > dd > ul").eq(i-1).show();
+                
+
+                    if(i==1){
+                        $("#snzc > dt > a").attr("href","../snzc/index.htm");
+                    }else if(i==2){
+                        $("#snzc > dt > a").attr("href","../sndt/index.htm");
+                    }
+
+            },function(){});
+        });
+    </script>
+
+
+
+
+<script type="text/javascript">
+	jQuery.ajax({
+		url: '/wm/api/visit/write/channel',
+		type: 'get',
+		data: {
+			siteID: 'feb2c2a3a0d74399905538033e43c54e',
+			channelID:'3872',
+			channelName:encodeURIComponent("通知公告")
+		}
+	})
+</script>																																																								
+
+<script type="text/javascript">
+	jQuery.ajax({
+		url: '/wm/api/visit/write/site',
+		type: 'get',
+		data: {
+			siteID: 'feb2c2a3a0d74399905538033e43c54e'
+		}
+	})
+</script>
+
+<script type='text/javascript' src='../g_style/g_list.js'></script><script type='text/javascript' src='../g_style/3872_g_channel_index.js'></script><script src='/cms/web/writeLog.jsp?siteID=88&channelID=3872' async='async'></script>
+<meta name="author" content="" /><meta name="description" content="" /><meta name="keywords" content="" /><meta name="author" content="" /><meta name="description" content="" /><meta name="keywords" content="" /><meta name="ColumnName" content="通知公告" /><meta name="ColumnDescription" content="" /><meta name="ColumnKeywords" content="" /><meta name="ColumnType" content="通知公告" /><link rel='shortcut icon' href=''><script type='text/javascript' src='/publish/gPublic/all.js'></script></head><style>.selectTdClass{background-color:#edf5fa !important}.gpTable{ border-collapse:collapse;border:1px solid #000 }.gpTable td,.gpTable th{border:1px solid #000;  padding: 2px 3px;}.gpTable caption{border:1px dashed #DDD;border-bottom:0;padding:3px;text-align:center;}.gpTable th{border-top:1px solid #BBB;background-color:#F7F7F7;}.gpTable tr.firstRow th{border-top-width:2px;}.ue-table-interlace-color-single{ background-color: #fcfcfc; } .ue-table-interlace-color-double{ background-color: #f7faff; }td p{margin:0;padding:0;} th p{margin:0;padding:0;}blockquote {padding: 0 0 0 15px;margin: 0 0 18px;border-left: 5px solid #EEE;}</style>
+</body></html>

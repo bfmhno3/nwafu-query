@@ -211,7 +211,13 @@ mod tests {
     fn builtin_ids() {
         let c = Catalog::builtin().unwrap();
         let ids: Vec<_> = c.specs().iter().map(|s| s.source.id.as_str()).collect();
-        assert_eq!(ids, ["school", "jiaowu", "cie"]);
+        const IDS: [&str; 37] = [
+            "school", "jiaowu", "yjshy", "gs", "job", "xuegong", "54youth", "gjc", "zhshw", "nxy",
+            "ppc", "yyxy", "dkxy", "cga", "dyxy", "cf", "ylxy", "zhxy", "iswc", "sjxy", "cmee",
+            "cie", "air", "food", "wine", "life", "lxy", "hxyyxy", "cem", "ch", "iipe", "fld",
+            "is", "mc", "tyb", "cjxy", "zhsz",
+        ];
+        assert_eq!(ids, IDS);
     }
 
     const PRESET: &str = r#"

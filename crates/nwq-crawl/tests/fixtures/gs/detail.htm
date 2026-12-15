@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>西北农林科技大学后勤管理服务处</title>
+  <script type="module" crossorigin src="/pub/hqc//images/main-CMJj-uk3.js"></script>
+  <link rel="stylesheet" crossorigin href="/pub/hqc//images/index-B2IJsI2J.css">
+</head>
+<body>
+  <!-- 引入头部 -->
+  <header>
+  <!-- 头部 -->
+  <div
+    class="brand-header relative md:h-[189px] border-b border-[#E2ECEC] overflow-hidden"
+    style="background-image: linear-gradient(112deg, #ffffff 0%, #ffffff 55%, #EAF7F4 100%);"
+  >
+    <!-- 西农建筑背景图 -->
+    <img
+      src="/pub/hqc/images/bg-header-nwafu.png"
+      alt=""
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-[0.28] select-none"
+    />
+
+    <!-- 装饰光晕 -->
+    <div
+      class="pointer-events-none absolute -right-[120px] -top-[80px] w-[520px] h-[280px] hidden md:block"
+      style="background: radial-gradient(closest-side, rgba(97,215,191,0.18), rgba(97,215,191,0) 70%);"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="pointer-events-none absolute right-[40px] -bottom-[40px] w-[200px] h-[200px] hidden md:block"
+      style="background: radial-gradient(closest-side, rgba(46,149,158,0.12), rgba(46,149,158,0) 70%);"
+      aria-hidden="true"
+    ></div>
+
+    <div class="container mx-auto px-4 lg:px-6 relative z-10 md:h-full">
+      <div
+        class="flex flex-col md:flex-row md:h-full items-center justify-between gap-4 md:gap-8 py-5 md:py-0"
+      >
+        <!-- 左：校徽 + 分隔线 + 单位名 -->
+        <a href="/" class="flex items-center gap-3 md:gap-5 group">
+          <img
+            src="/pub/hqc/images/logo-2025.svg"
+            alt="西北农林科技大学"
+            class="h-12 md:h-[58px] w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+          />
+          <span
+            class="w-px h-9 md:h-11 bg-[#143E43]/15"
+            aria-hidden="true"
+          ></span>
+          <h1
+            class="font-source-han font-black text-[#143E43] text-2xl md:text-[32px] tracking-[2px] leading-[1.1] whitespace-nowrap"
+           style="color: #24787f;">
+            后勤管理服务处
+          </h1>
+        </a>
+
+        <!-- 右：办学标语 -->
+        <div
+          class="hidden md:block  text-[#143E43]/90 text-lg md:text-[22px] text-left leading-[1.55] whitespace-nowrap brand-slogan" style="color: #24787f;"
+        >
+          <p>以人为本</p>
+          <p class="pl-[2em]">构建高效和谐后勤服务保障体系</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="relative">
+    <!-- 移动端顶部条 -->
+    <div
+      class="lg:hidden flex items-center justify-between px-4 py-3 shadow-[0px_2px_6px_rgba(20,62,67,0.15)]"
+      style="background-image: linear-gradient(90deg, #2E959E 0%, #2A8E97 50%, #1F6B72 100%);"
+    >
+      <button
+        id="mobile-menu-toggle"
+        class="p-2 rounded-md text-white hover:bg-white/15 focus:outline-none transition-colors"
+        aria-label="打开菜单"
+      >
+        <svg
+          class="w-6 h-6"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M4 6h16M4 12h16M4 18h16"
+          ></path>
+        </svg>
+      </button>
+
+      <div class="flex-1 max-w-[250px] ml-3">
+        <form id="search_form_mobile" name="dataForm" action="/cms/web/search/index.jsp" target="_blank" method="post" class="relative">
+          <input name="siteID" value="25B" type="hidden" maxlength="50" />
+          <input type="hidden" name="searchScope" value="1" />
+          <input
+            type="text"
+            placeholder="搜索关键词"
+            name="query"
+            class="w-full px-5 py-1 pr-10 rounded-full text-sm h-[33px] bg-white/15 text-white placeholder:text-white/60 focus:outline-none focus:bg-white/25 transition"
+          />
+          <button
+            type="submit"
+            class="absolute right-3 top-1/2 -translate-y-1/2 text-white/80 hover:text-white"
+            aria-label="搜索"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-4 w-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+            </svg>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- 桌面端主导航 -->
+    <div
+      class="hidden lg:block sticky top-0 z-40 shadow-[0px_2px_6px_rgba(20,62,67,0.15)]"
+      style="background-image: linear-gradient(90deg, #2E959E 0%, #2A8E97 50%, #1F6B72 100%);"
+    >
+      <nav
+        id="nav"
+        class="container mx-auto flex flex-row items-stretch justify-between"
+      >
+        <a
+          href="/"
+          class="main-nav-item main-nav-item--active group relative flex-1 text-center text-white text-base font-medium tracking-[2px] leading-6 px-4 py-[13px] border-r border-white/10 transition-colors duration-200 hover:bg-black/20 whitespace-nowrap"
+        >
+          网站首页
+          <span class="main-nav-underline"></span>
+        </a>
+
+
+
+        <div class="nav-dropdown relative h-full main-nav-item group relative flex-1 text-center text-white text-base font-medium tracking-[2px] leading-6 px-4 py-[13px] border-r border-white/10 transition-colors duration-200 hover:bg-black/20 whitespace-nowrap">
+        <a
+          href="../hqgkB/czxjjB/index.htm"
+          
+        >
+          机构概况
+          <span class="main-nav-underline"></span>
+        </a>
+
+        <div class="dropdown-content hidden absolute top-full left-0 min-w-[160px] bg-white shadow-lg rounded-b-lg overflow-hidden z-50" style="margin-top: 0.75rem;
+    min-width: 230px;">
+        <a href="../hqgkB/czxjjB/index.htm" class="border-b border-white/10 block px-4 py-3 text-gray-700 hover:bg-primary hover:text-white transition-colors text-base" style="background-image: linear-gradient(90deg, #2E959E 0%, #2A8E97 50%, #1F6B72 100%);"> 部门简介</a>
+
+        <a href="../hqgkB/jgszB/index.htm" class="border-b border-white/10  block px-4 py-3 text-gray-700 hover:bg-primary hover:text-white transition-colors  text-base" style="background-image: linear-gradient(90deg, #2E959E 0%, #2A8E97 50%, #1F6B72 100%);">机构设置</a>
+
+        <a href="../hqgkB/ldbzB/index.htm" class="border-b border-white/10  block px-4 py-3 text-gray-700 hover:bg-primary hover:text-white  transition-colors text-base" style="background-image: linear-gradient(90deg, #2E959E 0%, #2A8E97 50%, #1F6B72 100%);">现任领导</a>
+
+        <a href="../hqgkB/lxwm2/index.htm" class="border-b border-white/10  block px-4 py-3 text-gray-700 hover:bg-primary hover:text-white  transition-colors text-base" style="background-image: linear-gradient(90deg, #2E959E 0%, #2A8E97 50%, #1F6B72 100%);">联系我们</a>
+
+        <a href="../hqgkB/ryzs/index.htm" class="border-b border-white/10  block px-4 py-3 text-gray-700 hover:bg-primary hover:text-white  transition-colors text-base" style="background-image: linear-gradient(90deg, #2E959E 0%, #2A8E97 50%, #1F6B72 100%);">荣誉展示</a>
+
+       
+      </div>
+    </div>
+
+     <div class="nav-dropdown relative h-full main-nav-item group relative flex-1 text-center text-white text-base font-medium tracking-[2px] leading-6 px-4 py-[13px] border-r border-white/10 transition-colors duration-200 hover:bg-black/20 whitespace-nowrap">
+        <a
+          href="../fwznB/fwzn/index.htm"
+          
+        >
+          服务指南
+          <span class="main-nav-underline"></span>
+        </a>
+
+        <div class="dropdown-content hidden absolute top-full left-0 min-w-[160px] bg-white shadow-lg rounded-b-lg overflow-hidden z-50" style="margin-top: 0.75rem;
+    min-width: 230px;">
+
+        <a href="https://hqehall.nwafu.edu.cn/default/index.html#/" target="_blank" class="border-b border-white/10  block px-4 py-3 text-gray-700 hover:bg-primary hover:text-white transition-colors  text-base" style="background-image: linear-gradient(90deg, #2E959E 0%, #2A8E97 50%, #1F6B72 100%);">智慧后勤</a>
+
+        <a href="../fwznB/fwzn/index.htm" class="border-b border-white/10 block px-4 py-3 text-gray-700 hover:bg-primary hover:text-white transition-colors text-base" style="background-image: linear-gradient(90deg, #2E959E 0%, #2A8E97 50%, #1F6B72 100%);">服务指南</a>
+
+
+        <a href="https://repair.nwafu.edu.cn/mgr/repaire/public/cas/xinong/pc_user" target="_blank"  class="border-b border-white/10  block px-4 py-3 text-gray-700 hover:bg-primary hover:text-white  transition-colors text-base" style="background-image: linear-gradient(90deg, #2E959E 0%, #2A8E97 50%, #1F6B72 100%);">综合报修</a>
+
+        
+       
+      </div>
+    </div>
+
+     <div class="nav-dropdown relative h-full main-nav-item group relative flex-1 text-center text-white text-base font-medium tracking-[2px] leading-6 px-4 py-[13px] border-r border-white/10 transition-colors duration-200 hover:bg-black/20 whitespace-nowrap">
+        <a
+          href="../djgzBB/zzjg/index.htm"
+          
+        >
+          党群工作
+          <span class="main-nav-underline"></span>
+        </a>
+
+        <div class="dropdown-content hidden absolute top-full left-0 min-w-[160px] bg-white shadow-lg rounded-b-lg overflow-hidden z-50" style="margin-top: 0.75rem;
+    min-width: 230px;">
+        <a href="../djgzBB/zzjg/index.htm" class="border-b border-white/10 block px-4 py-3 text-gray-700 hover:bg-primary hover:text-white transition-colors text-base" style="background-image: linear-gradient(90deg, #2E959E 0%, #2A8E97 50%, #1F6B72 100%);">组织机构</a>
+
+        <a href="../djgzBB/fczs2/index.htm" class="border-b border-white/10  block px-4 py-3 text-gray-700 hover:bg-primary hover:text-white transition-colors  text-base" style="background-image: linear-gradient(90deg, #2E959E 0%, #2A8E97 50%, #1F6B72 100%);">支部风采</a>
+
+       
+
+       
+      </div>
+    </div>
+
+
+     <div class="nav-dropdown relative h-full main-nav-item group relative flex-1 text-center text-white text-base font-medium tracking-[2px] leading-6 px-4 py-[13px] border-r border-white/10 transition-colors duration-200 hover:bg-black/20 whitespace-nowrap">
+        <a
+          href="../zcfgB/sbjfgB/index.htm"
+          
+        >
+          规章制度
+          <span class="main-nav-underline"></span>
+        </a>
+
+        <div class="dropdown-content hidden absolute top-full left-0 min-w-[160px] bg-white shadow-lg rounded-b-lg overflow-hidden z-50" style="margin-top: 0.75rem;
+    min-width: 230px;">
+        <a href="../zcfgB/sbjfgB/index.htm" class="border-b border-white/10 block px-4 py-3 text-gray-700 hover:bg-primary hover:text-white transition-colors text-base" style="background-image: linear-gradient(90deg, #2E959E 0%, #2A8E97 50%, #1F6B72 100%);">国家法规</a>
+
+        <a href="../zcfgB/xxgzzdB/index.htm" class="border-b border-white/10  block px-4 py-3 text-gray-700 hover:bg-primary hover:text-white transition-colors  text-base" style="background-image: linear-gradient(90deg, #2E959E 0%, #2A8E97 50%, #1F6B72 100%);">学校制度</a>
+        
+        <a href="../zcfgB/hqzd/index.htm" class="border-b border-white/10  block px-4 py-3 text-gray-700 hover:bg-primary hover:text-white transition-colors  text-base" style="background-image: linear-gradient(90deg, #2E959E 0%, #2A8E97 50%, #1F6B72 100%);">后勤制度</a>
+
+       
+
+       
+      </div>
+    </div>
+
+     <div class="nav-dropdown relative h-full main-nav-item group relative flex-1 text-center text-white text-base font-medium tracking-[2px] leading-6 px-4 py-[13px] border-r border-white/10 transition-colors duration-200 hover:bg-black/20 whitespace-nowrap">
+        <a
+          href=""
+          
+        >
+          内部事务
+          <span class="main-nav-underline"></span>
+        </a>
+
+        <div class="dropdown-content hidden absolute top-full left-0 min-w-[160px] bg-white shadow-lg rounded-b-lg overflow-hidden z-50" style="margin-top: 0.75rem;
+    min-width: 230px;">
+
+        <a href="http://hqwzcg.nwafu.edu.cn/external" target="_blank"  class="border-b border-white/10  block px-4 py-3 text-gray-700 hover:bg-primary hover:text-white transition-colors  text-base" style="background-image: linear-gradient(90deg, #2E959E 0%, #2A8E97 50%, #1F6B72 100%);">采购管理系统</a>
+
+        <a href="https://jhwyg.nwafu.edu.cn/xn/preparationList/tabIndex" target="_blank" class="border-b border-white/10  block px-4 py-3 text-gray-700 hover:bg-primary hover:text-white  transition-colors text-base" style="background-image: linear-gradient(90deg, #2E959E 0%, #2A8E97 50%, #1F6B72 100%);">人力资源系统</a>
+        <a href="https://jhwyg.nwafu.edu.cn/xn/leave/index" target="_blank"  class="border-b border-white/10 block px-4 py-3 text-gray-700 hover:bg-primary hover:text-white transition-colors text-base" style="background-image: linear-gradient(90deg, #2E959E 0%, #2A8E97 50%, #1F6B72 100%);">请销假管理</a>
+
+
+
+        
+      </div>
+    </div>
+
+        <a
+          href="https://www.nwafu.edu.cn"
+          target="_blank"
+          rel="noopener"
+          class="main-nav-item group relative flex-1 text-center text-white text-base font-medium tracking-[2px] leading-6 px-4 py-[13px] border-r border-white/10 transition-colors duration-200 hover:bg-black/20 whitespace-nowrap"
+        >
+          学校首页
+          <span class="main-nav-underline"></span>
+        </a>
+
+        <!-- 桌面端导航搜索入口 -->
+        <button
+          id="search-btn"
+          class="shrink-0 w-[60px] grid place-items-center text-white/85 hover:text-white hover:bg-black/20 transition-colors"
+          aria-label="搜索"
+        >
+          <svg
+            class="w-[22px] h-[22px]"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+          </svg>
+        </button>
+      </nav>
+    </div>
+
+    <!-- 移动端侧边栏遮罩 -->
+    <div
+      id="mobile-menu-overlay"
+      class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden transition-opacity duration-300"
+    ></div>
+
+    <!-- 移动端侧边栏 -->
+    <div
+      id="mobile-menu"
+      class="fixed top-0 right-0 h-screen w-2/3 z-50 transform translate-x-full transition-transform duration-300 ease-in-out lg:hidden shadow-2xl"
+      style="background-image: linear-gradient(180deg, #2E959E 0%, #1F6B72 60%, #143E43 100%);"
+    >
+      <!-- 顶部关闭按钮区域 -->
+      <div
+        class="flex items-center justify-between p-6 border-b border-white/15"
+      >
+        <h2 class="text-white text-xl font-bold tracking-[2px] font-source-han">菜单</h2>
+        <button
+          id="mobile-menu-close"
+          class="text-white hover:bg-white/15 rounded-full p-2 transition-colors"
+          aria-label="关闭菜单"
+        >
+          <svg
+            class="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"
+            ></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- 移动导航菜单 -->
+      <nav
+        id="nav-mobile"
+        class="flex flex-col p-4 space-y-2 overflow-y-auto h-[calc(100vh-88px)]"
+      >
+        <a
+          href="/"
+          class="text-white text-lg px-6 py-4 block rounded-lg hover:bg-white/15 transition-all border-b border-white/10 active:bg-white/25 tracking-wide"
+        >
+          网站首页
+        </a>
+        <a
+          href="../hqgkB/czxjjB/index.htm"
+          class="text-white text-lg px-6 py-4 block rounded-lg hover:bg-white/15 transition-all border-b border-white/10 active:bg-white/25 tracking-wide"
+        >
+          机构概况
+        </a>
+        <a
+          href="../fwznB/fwzn/index.htm"
+          class="text-white text-lg px-6 py-4 block rounded-lg hover:bg-white/15 transition-all border-b border-white/10 active:bg-white/25 tracking-wide"
+        >
+          服务指南
+        </a>
+        <a
+          href="../djgzBB/zzjg/index.htm"
+          class="text-white text-lg px-6 py-4 block rounded-lg hover:bg-white/15 transition-all border-b border-white/10 active:bg-white/25 tracking-wide"
+        >
+          党群工作
+        </a>
+        <a
+          href="#"
+          class="text-white text-lg px-6 py-4 block rounded-lg hover:bg-white/15 transition-all border-b border-white/10 active:bg-white/25 tracking-wide"
+        >
+          规章制度
+        </a>
+        <a
+          href="../nbsw/index.htm"
+          class="text-white text-lg px-6 py-4 block rounded-lg hover:bg-white/15 transition-all border-b border-white/10 active:bg-white/25 tracking-wide"
+        >
+          内部事务
+        </a>
+        <a
+          href="https://www.nwafu.edu.cn"
+          target="_blank"
+          rel="noopener"
+          class="text-white text-lg px-6 py-4 block rounded-lg hover:bg-white/15 transition-all border-b border-white/10 active:bg-white/25 tracking-wide"
+        >
+          学校首页
+        </a>
+      </nav>
+    </div>
+  </nav>
+
+  <!-- 搜索模态框 -->
+  <div
+    id="search-modal"
+    class="fixed inset-0 bg-black/60 z-[100] hidden transition-opacity duration-300 opacity-0"
+  >
+    <div class="flex items-start justify-center min-h-screen pt-20 px-4">
+      <div
+        id="search-modal-content"
+        class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl transform transition-all duration-300 scale-95 opacity-0"
+      >
+        <!-- 搜索框头部 -->
+        <div class="p-6 ">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-xl font-semibold text-gray-800">搜索</h3>
+            <button
+              id="search-modal-close"
+              class="text-gray-400 hover:text-gray-600 transition-colors p-2 rounded-full hover:bg-gray-100"
+            >
+              <svg
+                class="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M6 18L18 6M6 6l12 12"
+                ></path>
+              </svg>
+            </button>
+          </div>
+
+          <!-- 搜索输入框 -->
+          <div class="relative">
+            <form id=search_form name="dataForm" action="/cms/web/search/index.jsp" target="_blank" method="post" >
+            <input name="siteID" value="25B" type = "hidden" maxlength=50>
+            <input type="hidden" name="searchScope" value="1" /> 
+            <input
+              type="text"
+              id="search-input"
+              placeholder="请输入搜索关键词..."
+              name="query"
+              class="w-full px-5 py-4 pr-12 rounded-xl border-2 border-gray-200 focus:border-primary focus:outline-none transition-colors text-base"
+              autofocus
+            />
+            <button
+              id="search-submit-btn"
+              class="absolute right-3 top-1/2 transform -translate-y-1/2 text-primary hover:text-primary/80 transition-colors"
+            >
+              <svg
+                class="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                ></path>
+              </svg>
+            </button>
+            </form>
+          </div>
+        </div>
+
+        
+      </div>
+    </div>
+  </div>
+</header><style>
+      :root {
+        --teal: #2e959e;
+        --teal-dark: #1f6b72;
+        --teal-deep: #143e43;
+        --mint: #61d7bf;
+        --mint-soft: #b8ecdc;
+        --ink: #143437;
+        --ink-2: #3d5c5f;
+        --ink-3: #7a9598;
+        --line: #e2ecec;
+        --line-2: #d0dede;
+        --warn: #e07a5f;
+      }
+
+      /* 文章卡片整体 */
+      .art-card { position: relative; }
+      .art-card::before {
+        content: "";
+        position: absolute; top: 0; left: 24px; right: 24px;
+        height: 4px;
+        background: linear-gradient(90deg, var(--teal), var(--mint));
+        border-radius: 0 0 4px 4px;
+        pointer-events: none;
+      }
+
+      /* 面包屑药丸 */
+      .art-tag {
+        display: inline-flex; align-items: center;
+        height: 29px; padding: 0 12px;
+        background: linear-gradient(150deg, var(--teal) 0%, var(--teal-dark) 100%);
+        color: rgba(255,255,255,.85);
+        font-size: 13px; line-height: 1; border-radius: 3px;
+      }
+      .art-tag .sep { opacity: .4; margin: 0 8px; }
+      .art-tag .cur { color: var(--mint); }
+      .art-tag a { transition: color .2s; }
+      .art-tag a:hover { color: #fff; }
+
+      /* 顶部操作按钮 */
+      .head-actions button,
+      .head-actions a {
+        display: inline-flex; align-items: center;
+        height: 29px; padding: 0 10px;
+        border: 1px solid var(--teal); border-radius: 4px;
+        font-size: 12px; cursor: pointer;
+        background: transparent;
+        transition: background .2s;
+      }
+      .head-actions button:hover,
+      .head-actions a:hover { background: #eaf7f4; }
+      .head-actions .grad {
+        background: linear-gradient(90deg, var(--teal), #2a8e97, var(--teal-dark));
+        -webkit-background-clip: text; background-clip: text;
+        color: transparent; font-weight: 500;
+      }
+
+      /* 标题 */
+      .art-title {
+        font-family: "Noto Serif SC", "Source Han Serif SC VF", serif;
+        font-weight: 700; font-size: 32px;
+        color: var(--teal-deep); letter-spacing: 1px;
+        line-height: 1.5; text-align: center;
+        text-wrap: pretty;
+      }
+
+      /* 元信息条 */
+      .art-meta {
+        display: flex; flex-wrap: wrap; align-items: center;
+        gap: 8px 24px; padding: 14px 24px;
+        background: linear-gradient(90deg, #eaf7f4, #f4f8f8);
+        border-left: 3px solid var(--teal);
+        border-radius: 0 6px 6px 0;
+        font-size: 13px; color: var(--ink-3);
+      }
+      .art-meta .item { display: inline-flex; align-items: center; gap: 8px; }
+      .art-meta .lbl {
+        color: var(--ink-3); font-size: 11px;
+        text-transform: uppercase; letter-spacing: 1.5px;
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+      }
+      .art-meta .val { color: var(--ink); font-weight: 500; }
+      .art-meta .font-tools { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--ink-3); }
+      .art-meta .font-tools button {
+        border: 1px solid var(--line-2); background: #fff; color: var(--ink-3);
+        padding: 3px 9px; border-radius: 3px; cursor: pointer;
+        font: inherit; font-size: 11px; transition: .2s;
+      }
+      .art-meta .font-tools button:hover,
+      .art-meta .font-tools button.on {
+        background: var(--teal); color: #fff; border-color: var(--teal);
+      }
+
+      /* 正文 */
+      .art-body { font-size: 16px; line-height: 2; color: var(--ink-2); text-align: justify; }
+      /*.art-body p { margin-bottom: 1.4em; text-indent: 2em; }*/
+      .art-body p.no-indent { text-indent: 0; }
+      .art-body figure { margin: 28px 0; text-align: center; text-indent: 0; }
+      .art-body figure img {
+        width: 100%; max-width: 875px; margin: 0 auto;
+        border-radius: 10px; display: block;
+      }
+      .art-body figcaption {
+        font-size: 12px; color: var(--ink-3);
+        margin-top: 10px; letter-spacing: .5px; text-indent: 0;
+      }
+
+      /* 字号切换 */
+      .art-body.size-sm { font-size: 14px; line-height: 1.95; }
+      .art-body.size-md { font-size: 16px; line-height: 2; }
+      .art-body.size-lg { font-size: 18px; line-height: 2.1; }
+
+      /* 上一篇 / 下一篇 */
+      .pn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 32px; }
+      @media (max-width: 768px) { .pn-row { grid-template-columns: 1fr; } }
+      .pn-card {
+        background: linear-gradient(134deg, #fff, #f4f8f8);
+        border: 1px solid var(--line); border-radius: 8px;
+        padding: 18px 22px; font-size: 13px; transition: .2s;
+      }
+      .pn-card:hover { border-color: var(--teal); box-shadow: 0 6px 18px -10px rgba(46,149,158,.3); }
+      .pn-card .lbl {
+        font-size: 11px; color: var(--ink-3);
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        letter-spacing: 1.5px; margin-bottom: 6px; text-transform: uppercase;
+      }
+      .pn-card .ttl {
+        color: var(--ink); font-weight: 500; line-height: 1.5;
+        display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden;
+      }
+      .pn-card.next { text-align: right; }
+      .pn-card:hover .ttl { color: var(--teal); }
+
+      /* 右下悬浮工具栏 */
+      .floor-bar {
+        position: fixed; right: 20px; bottom: 60px;
+        display: flex; flex-direction: column; gap: 1px;
+        background: #fff; border: 1px solid var(--line);
+        border-radius: 10px; overflow: hidden;
+        box-shadow: 0 8px 24px -12px rgba(20,62,67,.2); z-index: 30;
+      }
+      .floor-bar button {
+        border: 0; width: 46px; height: 46px;
+        background: #fff; color: var(--ink-3); cursor: pointer;
+        display: grid; place-items: center; gap: 2px;
+        transition: .2s; font: inherit; font-size: 10px; line-height: 1.1; padding: 0;
+      }
+      .floor-bar button:hover { background: var(--teal); color: #fff; }
+      .floor-bar button + button { border-top: 1px solid var(--line); }
+
+#content img {
+    display: inline;
+}
+
+.gpCmsVideo video{
+    display: inline;
+
+}
+    </style>
+ <!-- 栏目 Banner（仅背景图） -->
+    <section
+      class="page-banner relative h-[240px] overflow-hidden bg-cover bg-center"
+      style="background-image: url('/pub/hqc/images/list.jpg');"
+      aria-hidden="true"
+    ></section>
+
+    <!-- 主体内容 -->
+    <main class="container mx-auto px-4 py-8 lg:py-10 max-w-[1200px]">
+      <article
+        class="art-card bg-white border border-[#E2ECEC] rounded-[12px] px-5 sm:px-10 lg:px-16 pt-12 lg:pt-14 pb-10 lg:pb-12 overflow-hidden"
+      >
+        <!-- 顶部：面包屑 + 操作按钮 -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-7">
+          <nav class="art-tag" aria-label="面包屑导航">
+            🏠              <a href="../index.htm">首页</a>&raquo;
+    后勤公告
+
+
+            <!--<span class="sep">/</span>
+            <a href="#">新闻中心</a>
+            <span class="sep">/</span>
+            <a href="/list/">新闻动态</a>-->
+            <span class="sep">»</span>
+            <span class="cur">正文</span>
+          </nav>
+
+          <div class="head-actions flex items-center gap-2">
+            <a href="index.htm"><span class="grad" style="font-size: 14px;">‹ 返回列表</span></a>
+            <button type="button" onclick="window.print()"><span class="grad" style="font-size: 14px;">🖨 打印本文</span></button>
+            <button type="button" id="shareBtn"><span class="grad"  style="font-size: 14px;">📤 分享</span></button>
+          </div>
+        </div>
+
+        <!-- 文章标题 -->
+        <h1 id="article_title" class="art-title">北校部分区域停水公告</h1>
+
+        <!-- 文章元信息条 -->
+        <div class="art-meta mt-8 mb-9">
+          <span class="item"><span class="lbl" style="font-size: 15px;">发布日期：</span><span class="val" id="published_at">2026-12-11</span></span>
+          
+<span class="item"><span class="lbl"  style="font-size: 15px;">浏览次数：</span><span class="val" id="gpViewCount"></span></span>
+
+          <span class="font-tools" style="font-size: 14px;">
+            字号：
+            <button data-size="sm" style="font-size: 14px;">小</button>
+            <button data-size="md" class="on" style="font-size: 14px;">中</button>
+            <button data-size="lg" style="font-size: 14px;">大</button>
+          </span>
+        </div>
+
+        <!-- 文章正文 -->
+        <div id="content" class="art-body size-md px-1 sm:px-4 lg:px-10">
+    <style type="text/css" id="articleDivCss">.gpCmsArticle00{}.gpCmsArticle00 .gpCmsImg{text-align: center; text-indent: 0 }.gpCmsArticle00 .gpCmsImg img{border-bottom-style: none; border-right-style: none; border-top-style: none; border-left-style: none }.gpCmsArticle00 .gpCmsCreditLine{font-family: "微软雅黑"; text-align: center; text-indent: 0; margin-top: -5px }.gpCmsArticle00 table td p{text-indent: 0; margin-bottom: 0; text-align: left }.gpCmsArticle00 .gpCmsVideo{text-align: center; text-indent: 0 }.gpCmsArticle00 .gpCmsVideo video{border-bottom-style: none; border-right-style: none; border-top-style: none; border-left-style: none }.gpCmsArticle00 p{line-height: 180%; text-indent: 2em; font-size: 16px; margin-bottom: 10px; text-align: justify; word-break: break-all; margin-top: 0 }.gpCmsArticle00 a{color: rgb(30, 80, 162); text-decoration: none }.gpCmsArticle00 a:hover{color: rgb(186, 38, 54) }.gpCmsArticle00 table{border-collapse: collapse; border: 1px solid rgb(204, 204, 204) }.gpCmsArticle00 table th{text-indent: 0px; margin: 0px; font-size: 1px }.gpCmsArticle00 table td{border: 1px solid rgb(204, 204, 204); text-indent: 0px; margin: 0px; font-size: 16px }.gpCmsArticle00 table td img{border-bottom-style: none; border-right-style: none; margin: 5px; border-top-style: none; border-left-style: none }.gpCmsArticle00 .gpTableWrap{overflow-x: auto }</style><div id="articleDiv" class="gpCmsArticle00"> 
+ <p style="text-indent: 0em;">北校区各用水户：</p> 
+ <p>因供水管网改造，定于12月12日23:00—13日08:00对西南区2-5号研究生公寓、西南住宅区、动物科技学院、新西二院、外教公寓、马克思主义学院、信息工程学院、创新学院、出版社、图书馆、水工厅、篮球馆、小球馆、老亦乐园、通信运输服务中心周边、西南区换热站等区域停水。</p> 
+ <p>请各用水户提前做好储水工作，并关好水龙头。停水给您带来不便，敬请谅解！</p> 
+ <p>联系电话：87090491</p> 
+ <p style="text-align: right;">后勤管理服务处</p> 
+ <p style="text-align: right;">2026年12月11日</p> 
+</div> 
+
+
+ <div id="attachment">
+
+</div>
+          <p class="no-indent" style="text-align:right; color:var(--ink-3); font-size:13px; margin-top:36px;">
+          </p>
+        </div>
+
+      
+      </article>
+    </main>
+ <script>
+      // 返回顶部
+      document.getElementById('toTop').onclick = () =>
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // 字号切换
+      (function () {
+        const body = document.getElementById('content');
+        const btns = document.querySelectorAll('.font-tools button');
+        btns.forEach((b) => {
+          b.addEventListener('click', () => {
+            const size = b.getAttribute('data-size');
+            body.classList.remove('size-sm', 'size-md', 'size-lg');
+            body.classList.add('size-' + size);
+            btns.forEach((x) => x.classList.toggle('on', x === b));
+          });
+        });
+      })();
+
+      // 复制链接（简易）
+      document.getElementById('shareBtn').addEventListener('click', () => {
+        const url = window.location.href;
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(url).then(() => alert('链接已复制：' + url));
+        } else {
+          alert('请手动复制链接：' + url);
+        }
+      });
+    </script>
+
+
+<style>
+.md\:col-span-8 {
+    grid-column: span 8 / span 8;
+}
+
+
+
+.md\:pl-8 {
+    padding-left: 4.5rem;
+}
+</style>
+<!-- 右侧浮动工具栏 -->
+<aside
+  class="floor-bar fixed right-5 bottom-16 z-30 hidden md:flex flex-col bg-white border border-line rounded-[10px] overflow-hidden shadow-[0_8px_24px_-12px_rgba(20,62,67,0.2)]"
+  aria-label="快捷工具栏"
+>
+  <a
+    href="https://repair.nwafu.edu.cn/mgr/repaire/public/cas/xinong/pc_user"
+    target="_blank"
+    class="floor-bar-btn floor-bar-btn--primary w-[46px] h-[46px] flex flex-col items-center justify-center gap-0.5 bg-primary text-white transition-colors hover:bg-primary-deep"
+    aria-label="在线报修"
+  >
+    <img
+      src="/pub/hqc/images/sidebar-repair.svg"
+      alt=""
+      aria-hidden="true"
+      class="w-[18px] h-[18px] brightness-0 invert"
+    />
+    <span class="text-[10px] leading-[11px] text-[#F4F8F8]">报修</span>
+  </a>
+
+  <!-- 扫码按钮：弹窗移至 aside 外部 -->
+  <button
+    type="button"
+    id="floorBarQrBtn"
+    class="floor-bar-btn w-[46px] h-[46px] flex flex-col items-center justify-center gap-0.5 bg-white text-ink-muted border-t border-line transition-colors hover:bg-primary hover:text-white"
+    aria-label="扫码关注"
+  >
+    <img
+      src="/pub/hqc/images/sidebar-qr.svg"
+      alt=""
+      aria-hidden="true"
+      class="w-[18px] h-[18px] floor-bar-icon"
+    />
+    <span class="text-[10px] leading-[11px]">扫码</span>
+  </button>
+
+  <button
+    type="button"
+    id="toTop"
+    class="floor-bar-btn group w-[46px] h-[46px] flex flex-col items-center justify-center gap-0.5 bg-white text-ink-muted border-t border-line transition-colors hover:bg-primary hover:text-white"
+    aria-label="返回顶部"
+  >
+    <img
+      src="/pub/hqc/images/sidebar-top.svg"
+      alt=""
+      aria-hidden="true"
+      class="w-[18px] h-[18px] floor-bar-icon"
+    />
+    <span class="text-[10px] leading-[11px]">顶部</span>
+  </button>
+</aside>
+
+<!-- ★ 弹窗移到 aside 外部，fixed 定位不受 overflow-hidden 裁剪 ★ -->
+<div
+  id="qrPopup"
+  style="
+    position: fixed;
+    z-index: 9999;
+    background: #fff;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(4px);
+    transition: opacity 0.2s, visibility 0.2s, transform 0.2s;
+    pointer-events: none;
+  "
+>
+  <img
+    src="https://gs.nwafu.edu.cn/pub/hqc/images/footer-qrcode.png"
+    alt="扫码关注"
+    style="display: block; width: auto; height: auto;"
+  />
+</div>
+
+<script>
+  (function () {
+    var popup = document.getElementById('qrPopup');
+    var btn = document.getElementById('floorBarQrBtn');
+    var hideTimer = null;
+
+    function position() {
+      var br = btn.getBoundingClientRect();
+      var pw = popup.offsetWidth;
+      var ph = popup.offsetHeight;
+      var left = br.left - pw - 12;
+      var top  = br.top + (br.height - ph) / 2;
+      if (left < 8) left = 8;
+      if (top  < 8) top  = 8;
+      if (top + ph > window.innerHeight - 8) top = window.innerHeight - ph - 8;
+      popup.style.left = left + 'px';
+      popup.style.top  = top  + 'px';
+    }
+
+    function show() {
+      clearTimeout(hideTimer);
+      position();
+      popup.style.opacity = '1';
+      popup.style.visibility = 'visible';
+      popup.style.transform = 'translateY(0)';
+      popup.style.pointerEvents = 'auto';
+    }
+
+    function hide() {
+      hideTimer = setTimeout(function () {
+        popup.style.opacity = '0';
+        popup.style.visibility = 'hidden';
+        popup.style.transform = 'translateY(4px)';
+        popup.style.pointerEvents = 'none';
+      }, 150);
+    }
+
+    btn.addEventListener('mouseenter', show);
+    btn.addEventListener('mouseleave', hide);
+    popup.addEventListener('mouseenter', function () { clearTimeout(hideTimer); });
+    popup.addEventListener('mouseleave', hide);
+    window.addEventListener('resize', function () {
+      if (popup.style.visibility === 'visible') position();
+    });
+    window.addEventListener('scroll', function () {
+      if (popup.style.visibility === 'visible') position();
+    });
+  })();
+</script>
+
+
+  <!-- 引入页脚 -->
+  <!-- 页脚 -->
+<footer class="relative bg-[#0e646c] text-white/55 overflow-hidden">
+  <div
+    class="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center opacity-20 select-none"
+    aria-hidden="true"
+  >
+    <img
+      src="/pub/hqc/images/bg-footer-buildings.png"
+      alt=""
+      class="w-[654px] max-w-full h-auto object-contain"
+    />
+  </div>
+
+  <div class="container mx-auto px-4 lg:px-6 relative z-10 py-10 lg:py-12">
+    <div
+      class="grid grid-cols-2 md:grid-cols-12 gap-8 md:gap-8 lg:gap-10 items-start"
+    >
+     
+
+      <!-- 联系我们 -->
+      <div class="col-span-4 md:col-span-8 md:pl-8">
+        <h6
+          class="font-source-han font-bold text-white text-base tracking-[2px] leading-6 mb-5"
+        >
+          联系我们
+        </h6>
+        <div class="space-y-1.5 text-sm leading-[1.85] text-white/55 font-yahei">
+          <!--<p>
+            日常服务保障有关事项，请登录后勤官网【<a
+              href="https://gs.nwafu.edu.cn/fwznB/index.htm"
+              target="_blank"
+              rel="noopener"
+              class="underline underline-offset-2 hover:text-[#61D7BF] transition-colors"
+              >服务指南</a
+            >】查询办理
+          </p>-->
+          <p>
+            线上报修服务，请登录【<a
+              href="https://repair.nwafu.edu.cn/mgr/repaire/public/cas/xinong/pc_user"
+              target="_blank"
+              rel="noopener"
+              class="underline underline-offset-2 hover:text-[#61D7BF] transition-colors"
+              >后勤综合报修管理系统</a
+            >】
+          </p>
+          <p>
+            线下报修服务，请拨打电话:
+          </p>
+          <p class="pl-7" style="padding-left: 6.2rem;">
+           通信类: <span class="text-white/70">87098996</span>
+          </p>
+          <p class="pl-7" style="padding-left: 6.2rem;">
+           供暖类: <span class="text-white/70">87082221</span>
+          </p>
+          <p class="pl-7" style="padding-left: 6.2rem;">
+           水电和其他类: <span class="text-white/70">87081111</span>
+          </p>
+          
+          <p>
+            服务监督电话：<span class="text-white/70">87080573</span>
+          </p>
+        </div>
+      </div>
+       <!-- 关注我们 -->
+     
+
+      <!-- 友情链接 -->
+      <div class="md:col-span-2 flex flex-col items-center">
+        <h6
+          class="font-source-han font-bold text-white text-base tracking-[2px] leading-6 mb-5"
+        >
+          关注我们
+        </h6>
+        <div class="bg-white rounded-md p-1.5 w-[92px] h-[92px] shadow-sm">
+          <img
+            src="/pub/hqc/images/footer-qrcode.png"
+            alt="微信公众号二维码"
+            class="w-full h-full object-cover rounded-sm"
+          />
+        </div>
+        <p class="mt-3 text-sm text-white/50 leading-[19px]">微信公众号</p>
+        
+      </div>
+
+      <!-- 版权信息 -->
+      <div class="col-span-2 md:col-span-4 ">
+        <h6
+          class="font-source-han font-bold text-white text-base tracking-[2px] leading-6 mb-5"
+        >
+          友情链接
+        </h6>
+        <ul class="space-y-3 text-sm text-white/55 font-yahei">
+          
+          <li>
+            <a
+              href="https://www.chinacacm.org/" target="_blank"
+              class="inline-block transition-colors hover:text-[#61D7BF] hover:translate-x-0.5"
+              >中国教育后勤协会</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.sxhqxh.com/" target="_blank"
+              class="inline-block transition-colors hover:text-[#61D7BF] hover:translate-x-0.5"
+              >陕西省教育后勤协会</a
+            >
+          </li>
+         
+        </ul>
+        <div class="text-sm text-white/55 font-yahei leading-6 space-y-1.5 text-sm leading-[1.85] text-white/55 font-yahei  pt-6">
+          <p>© 2026　后勤管理服务处</p>
+          <p>地址：南校区紫荆路南段东侧</p>
+          <!--<p>网站负责人：黄英锋</p>
+          <p>管理员：艾孜买提·艾尔肯</p>-->
+          <p>联系电话：<span class="text-white/70">87081069</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+</body>
+<script>
+      // 返回顶部
+      document.getElementById('toTop').onclick = () =>
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // 字号切换
+      (function () {
+        const body = document.getElementById('content');
+        const btns = document.querySelectorAll('.font-tools button');
+        btns.forEach((b) => {
+          b.addEventListener('click', () => {
+            const size = b.getAttribute('data-size');
+            body.classList.remove('size-sm', 'size-md', 'size-lg');
+            body.classList.add('size-' + size);
+            btns.forEach((x) => x.classList.toggle('on', x === b));
+          });
+        });
+      })();
+
+      // 复制链接（简易）
+      document.getElementById('shareBtn').addEventListener('click', () => {
+        const url = window.location.href;
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(url).then(() => alert('链接已复制：' + url));
+        } else {
+          alert('请手动复制链接：' + url);
+        }
+      });
+    </script>
+
+</html><script type='text/javascript' src='../g_style/g_list.js'></script><script type='text/javascript' src='../g_style/682B_g_channel_index.js'></script><script src='/cms/web/writeLog.jsp?siteID=25B&channelID=682B' async='async'></script>
+<meta name="author" content="" /><meta name="description" content="" /><meta name="keywords" content="" /><meta name="author" content="" /><meta name="description" content="" /><meta name="keywords" content="" /><meta name="ColumnName" content="后勤公告" /><meta name="ColumnDescription" content="" /><meta name="ColumnKeywords" content="" /><meta name="ColumnType" content="后勤公告" /><link rel='shortcut icon' href=''><script type='text/javascript' src='/publish/gPublic/all.js'></script></head><style>.selectTdClass{background-color:#edf5fa !important}.gpTable{ border-collapse:collapse;border:1px solid #000 }.gpTable td,.gpTable th{border:1px solid #000;  padding: 2px 3px;}.gpTable caption{border:1px dashed #DDD;border-bottom:0;padding:3px;text-align:center;}.gpTable th{border-top:1px solid #BBB;background-color:#F7F7F7;}.gpTable tr.firstRow th{border-top-width:2px;}.ue-table-interlace-color-single{ background-color: #fcfcfc; } .ue-table-interlace-color-double{ background-color: #f7faff; }td p{margin:0;padding:0;} th p{margin:0;padding:0;}blockquote {padding: 0 0 0 15px;margin: 0 0 18px;border-left: 5px solid #EEE;}</style>
+</body></html><!--57kZscx3Hf4NyVGUQ2MB+DvL71lnVZo5SwlhuYf8qIFOlMM1mLHAZKBPhuJT0pjha8IkF5yidl4zm6WI7rbmNmFhZXt99D4Yuo/NMzVRnEBFyekRl7DBLn0K7CttDGN1ejMbsY1HsRRFK/cmqWeAvNlKF1ZBI6qjv0yp3l19Ezc=--><script type='text/javascript' src='../g_style/g_article.js'></script><link rel='stylesheet' href='/publish/gPublic/all.css'><script src='/cms/web/writeLog.jsp?siteID=25B&channelID=682B&contentID=ef2ca480c36a4e0bb3bd3e0241af76b0' async='async'></script><style type="text/css">
+    .divPlayerImgResponsive{max-width: 480px;overflow: hidden;position: relative;margin: 15px auto;}
+    .divPlayerResponsive2{text-align:center;max-width: 480px;overflow: hidden;position: relative;margin: 15px auto;}
+    .divPlayerResponsive2 video{width:100%;height: auto;}
+    .article i.iconfont{font-style: normal;}
+</style>
+<script type="text/javascript">
+    //2025-09-18 20:04:23
+    if (typeof jQuery == 'undefined') {
+        var myScript= document.createElement("script");
+        myScript.type = "text/javascript";
+        myScript.src="/publish/gpowersoft/js/jquery-3.5.1.min.js";
+        document.head.appendChild(myScript);
+    }
+</script>
+<script src="/publish/gpowersoft/js/videojs-ie8.min.js"></script>
+<script src="/publish/gpowersoft/js/video.js"></script>
+<script src="/publish/gpowersoft/js/videojs-flash.min.js"></script>
+<script src="/publish/gpowersoft/js/share-video-player.js"></script>
+<link href="/publish/gpowersoft/css/video-js-default.css" rel="stylesheet" type="text/css"/>
+<meta name="author" content="" /><meta name="description" content="" /><meta name="keywords" content="" /><meta name="author" content="" /><meta name="description" content="" /><meta name="keywords" content="" /><meta name="author" content="" /><meta name="description" content="" /><meta name="keywords" content="" /><meta name="ColumnName" content="后勤公告" /><meta name="ColumnDescription" content="" /><meta name="ColumnKeywords" content="" /><meta name="ColumnType" content="后勤公告" /><meta name="author" content="null" /><meta name="description" content="null" /><meta name="keywords" content="null" /><meta name="ArticleTitle" content="北校部分区域停水公告" /><meta name="PubDate" content="2026-12-11 08:54:00" /><meta name="ContentSource" content="null" /><meta name="Image" content="null" /><meta name="Url" content="null" /><link rel='shortcut icon' href=''><script type='text/javascript' src='/publish/gPublic/all.js'></script></head><style>.selectTdClass{background-color:#edf5fa !important}.gpTable{ border-collapse:collapse;border:1px solid #000 }.gpTable td,.gpTable th{border:1px solid #000;  padding: 2px 3px;}.gpTable caption{border:1px dashed #DDD;border-bottom:0;padding:3px;text-align:center;}.gpTable th{border-top:1px solid #BBB;background-color:#F7F7F7;}.gpTable tr.firstRow th{border-top-width:2px;}.ue-table-interlace-color-single{ background-color: #fcfcfc; } .ue-table-interlace-color-double{ background-color: #f7faff; }td p{margin:0;padding:0;} th p{margin:0;padding:0;}blockquote {padding: 0 0 0 15px;margin: 0 0 18px;border-left: 5px solid #EEE;}</style>
+</body></html>

@@ -1,0 +1,825 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>西北农林科技大学机械与电子工程学院</title>
+    <script type="module" crossorigin src="/pub/jxydzgcxy/images/main-B08eOaNx.js"></script>
+    <link rel="stylesheet" crossorigin href="/pub/jxydzgcxy/images/index-CNDWISQG.css">
+  </head>
+
+  <body>
+    
+    <header>
+  <div
+    class="relative bg-primary md:h-[165px]"
+  >
+    <div class="relative z-10">
+      <div
+        class="container mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center md:h-[165px]"
+      >
+        <div
+          class="flex items-center justify-center w-full space-x-4 md:w-auto mb-0 md:mb-0"
+        >
+          <img
+            src="/pub/jxydzgcxy/images/logo-2025.png"
+            srcset="/pub/jxydzgcxy/images/logo-2025@2x.png 2x, /pub/jxydzgcxy/images/logo-2025@3x.png 3x"
+            alt="logo"
+            class="max-h-[58px] md:max-h-[58px]"
+          />
+        </div>
+        <div class="w-full md:w-auto hidden md:block">
+          <div
+            class="flex justify-end items-center space-x-4 mr-2 text-base text-white mb-4"
+          >
+            <a href="#" id="english">English</a>
+            <a href="https://www.nwafu.edu.cn" id="nwafu-homepage">学校首页</a>
+            <button id="search-btn" class="cursor-pointer hover:opacity-80 transition-opacity">
+              <img src="/pub/jxydzgcxy/images/search.svg" class="w-4 ml-2" alt="搜索" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="relative">
+    
+    <div
+      class="lg:hidden flex items-center justify-between px-4 py-3 border-b border-white/20"
+    >
+      <button
+        id="mobile-menu-toggle"
+        class="p-2 rounded-md hover:bg-white/20 focus:outline-none transition-colors"
+      >
+        <svg
+          class="w-6 h-6"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M4 6h16M4 12h16M4 18h16"
+          ></path>
+        </svg>
+      </button>
+
+      <div>
+        <div class="relative flex-1 max-w-[250px]">
+          <form id=search_form name="dataForm" action="/cms/web/search/index.jsp" target="_blank" method="post" >
+          <input name="siteID" value="86" type = "hidden" maxlength=50>
+          <input type="hidden" name="searchScope" value="1" /> 
+          <input
+            type="text"
+            placeholder="搜索关键词"
+            name="query" 
+            class="w-full px-6 py-1 rounded-full text-sm h-[33px] bg-primary/10 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary"
+          />
+          <button
+            class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-300"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-5 w-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+              />
+            </svg>
+          </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="hidden lg:block bg-primary shadow-md">
+      <nav
+        id="nav"
+        class="container mx-auto text-white text-bold font-yahei text-lg flex flex-row items-center justify-center gap-6"
+      >
+    <a
+    href="/"
+    class="px-6 py-3 block cursor-pointer transition-all duration-300 whitespace-nowrap hover:bg-secondary hover:text-white hover:scale-105 relative overflow-hidden group"
+>
+    <span class="relative z-10">首页</span>
+    <span class="absolute inset-0 bg-secondary scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
+</a>
+<a
+  href="../../xygk/index.htm"
+  class="px-8 py-3 block cursor-pointer transition-all duration-300 whitespace-nowrap hover:bg-secondary hover:text-white hover:scale-105 relative overflow-hidden group"
+>
+  <span class="relative z-10">学院概况</span>
+  <span
+    class="absolute inset-0 bg-secondary scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"
+  ></span>
+</a>
+<a
+  href="../../szdw/index.htm"
+  class="px-8 py-3 block cursor-pointer transition-all duration-300 whitespace-nowrap hover:bg-secondary hover:text-white hover:scale-105 relative overflow-hidden group"
+>
+  <span class="relative z-10">师资队伍</span>
+  <span
+    class="absolute inset-0 bg-secondary scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"
+  ></span>
+</a>
+<a
+  href="../../xkjs/index.htm"
+  class="px-8 py-3 block cursor-pointer transition-all duration-300 whitespace-nowrap hover:bg-secondary hover:text-white hover:scale-105 relative overflow-hidden group"
+>
+  <span class="relative z-10">学科建设</span>
+  <span
+    class="absolute inset-0 bg-secondary scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"
+  ></span>
+</a>
+<a
+  href="../../bkjy/index.htm"
+  class="px-8 py-3 block cursor-pointer transition-all duration-300 whitespace-nowrap hover:bg-secondary hover:text-white hover:scale-105 relative overflow-hidden group"
+>
+  <span class="relative z-10">本科生教育</span>
+  <span
+    class="absolute inset-0 bg-secondary scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"
+  ></span>
+</a>
+<a
+  href="../../yjsjy/index.htm"
+  class="px-8 py-3 block cursor-pointer transition-all duration-300 whitespace-nowrap hover:bg-secondary hover:text-white hover:scale-105 relative overflow-hidden group"
+>
+  <span class="relative z-10">研究生教育</span>
+  <span
+    class="absolute inset-0 bg-secondary scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"
+  ></span>
+</a>
+<a
+  href="../../kxyj/index.htm"
+  class="px-8 py-3 block cursor-pointer transition-all duration-300 whitespace-nowrap hover:bg-secondary hover:text-white hover:scale-105 relative overflow-hidden group"
+>
+  <span class="relative z-10">科学研究</span>
+  <span
+    class="absolute inset-0 bg-secondary scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"
+  ></span>
+</a>
+<a
+  href="../../djgz/index.htm"
+  class="px-8 py-3 block cursor-pointer transition-all duration-300 whitespace-nowrap hover:bg-secondary hover:text-white hover:scale-105 relative overflow-hidden group"
+>
+  <span class="relative z-10">党建工作</span>
+  <span
+    class="absolute inset-0 bg-secondary scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"
+  ></span>
+</a>
+<a
+  href="../../xsgz/index.htm"
+  class="px-8 py-3 block cursor-pointer transition-all duration-300 whitespace-nowrap hover:bg-secondary hover:text-white hover:scale-105 relative overflow-hidden group"
+>
+  <span class="relative z-10">学生工作</span>
+  <span
+    class="absolute inset-0 bg-secondary scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"
+  ></span>
+</a>
+<a
+  href="../../xyfc/index.htm"
+  class="px-8 py-3 block cursor-pointer transition-all duration-300 whitespace-nowrap hover:bg-secondary hover:text-white hover:scale-105 relative overflow-hidden group"
+>
+  <span class="relative z-10">校友之家</span>
+  <span
+    class="absolute inset-0 bg-secondary scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"
+  ></span>
+</a>
+
+</nav>
+    </div>
+
+    
+    <div
+      id="mobile-menu-overlay"
+      class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden transition-opacity duration-300"
+    ></div>
+
+    
+    <div
+      id="mobile-menu"
+      class="fixed top-0 right-0 h-screen w-2/3 bg-gradient-to-b from-[#2569AF] to-[#044B93] z-50 transform translate-x-full transition-transform duration-300 ease-in-out lg:hidden shadow-2xl"
+    >
+      
+      <div
+        class="flex items-center justify-between p-6 border-b border-white/20"
+      >
+        <h2 class="text-white text-xl font-bold">菜单</h2>
+        <button
+          id="mobile-menu-close"
+          class="text-white hover:bg-white/20 rounded-full p-2 transition-colors"
+        >
+          <svg
+            class="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"
+            ></path>
+          </svg>
+        </button>
+      </div>
+
+      
+      <nav
+        id="nav-mobile"
+        class="flex flex-col p-4 space-y-2 overflow-y-auto h-[calc(100vh-88px)]"
+      >
+    <a
+    href="/"
+    class="text-white text-lg px-6 py-4 block rounded-lg hover:bg-white/20 transition-all border-b border-white/10 active:bg-white/30"
+>
+    首页
+</a>
+<a
+    href="../../xygk/index.htm"
+    class="text-white text-lg px-6 py-4 block rounded-lg hover:bg-white/20 transition-all border-b border-white/10 active:bg-white/30"
+>
+    学院概况
+</a>
+<a
+    href="../../szdw/index.htm"
+    class="text-white text-lg px-6 py-4 block rounded-lg hover:bg-white/20 transition-all border-b border-white/10 active:bg-white/30"
+>
+    师资队伍
+</a>
+<a
+    href="../../xkjs/index.htm"
+    class="text-white text-lg px-6 py-4 block rounded-lg hover:bg-white/20 transition-all border-b border-white/10 active:bg-white/30"
+>
+    学科建设
+</a>
+<a
+    href="../../bkjy/index.htm"
+    class="text-white text-lg px-6 py-4 block rounded-lg hover:bg-white/20 transition-all border-b border-white/10 active:bg-white/30"
+>
+    本科生教育
+</a>
+<a
+    href="../../yjsjy/index.htm"
+    class="text-white text-lg px-6 py-4 block rounded-lg hover:bg-white/20 transition-all border-b border-white/10 active:bg-white/30"
+>
+    研究生教育
+</a>
+<a
+    href="../../kxyj/index.htm"
+    class="text-white text-lg px-6 py-4 block rounded-lg hover:bg-white/20 transition-all border-b border-white/10 active:bg-white/30"
+>
+    科学研究
+</a>
+<a
+    href="../../djgz/index.htm"
+    class="text-white text-lg px-6 py-4 block rounded-lg hover:bg-white/20 transition-all border-b border-white/10 active:bg-white/30"
+>
+    党建工作
+</a>
+<a
+    href="../../xsgz/index.htm"
+    class="text-white text-lg px-6 py-4 block rounded-lg hover:bg-white/20 transition-all border-b border-white/10 active:bg-white/30"
+>
+    学生工作
+</a>
+<a
+    href="../../xyfc/index.htm"
+    class="text-white text-lg px-6 py-4 block rounded-lg hover:bg-white/20 transition-all border-b border-white/10 active:bg-white/30"
+>
+    校友之家
+</a>
+
+</nav>
+    </div>
+  </nav>
+
+  
+  <div
+    id="search-modal"
+    class="fixed inset-0 bg-black/60 z-[100] hidden transition-opacity duration-300 opacity-0"
+  >
+    <div class="flex items-start justify-center min-h-screen pt-20 px-4">
+      <div
+        id="search-modal-content"
+        class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl transform transition-all duration-300 scale-95 opacity-0"
+      >
+        
+        <div class="p-6 ">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-xl font-semibold text-gray-800">搜索</h3>
+            <button
+              id="search-modal-close"
+              class="text-gray-400 hover:text-gray-600 transition-colors p-2 rounded-full hover:bg-gray-100"
+            >
+              <svg
+                class="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M6 18L18 6M6 6l12 12"
+                ></path>
+              </svg>
+            </button>
+          </div>
+
+          
+          <div class="relative">
+            <form id=search_form name="dataForm" action="/cms/web/search/index.jsp" target="_blank" method="post" >
+
+            <input name="siteID" value="86" type = "hidden" maxlength=50>
+            <input type="hidden" name="searchScope" value="1" /> 
+            <input
+              type="text"
+              id="search-input"
+              placeholder="请输入搜索关键词..."
+              name="query" 
+              class="w-full px-5 py-4 pr-12 rounded-xl border-2 border-gray-200 focus:border-primary focus:outline-none transition-colors text-base"
+              autofocus
+            />
+            
+
+
+            <button
+              id="search-submit-btn"
+              class="absolute right-3 top-1/2 transform -translate-y-1/2 text-primary hover:text-primary/80 transition-colors"
+            >
+              <svg
+                class="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                ></path>
+              </svg>
+            </button>
+            </form>
+          </div>
+        </div>
+
+        
+      </div>
+    </div>
+  </div>
+</header>
+
+
+    <main class="bg-main bg-cover bg-center">
+      <div
+        class="bg-list bg-cover bg-center h-96 flex items-center"  style="background-image:url(/pub/jxydzgcxy/images/bg-list.jpg) ";
+      ></div>
+      <div class="container mx-auto px-4 pb-8 max-w-8xl">
+        <div class="flex flex-col lg:flex-row gap-8">
+          
+          <aside class="w-full -mt-19 lg:w-64 flex-shrink-0">
+            <div class="bg-white overflow-hidden">
+  
+  <div
+    id="sidebarMenuTitle"
+    class="bg-primary text-white px-4 py-6 font-bold text-xl text-center"
+  >
+    新闻中心
+
+</div>
+  
+  <nav id="sidebarMenu">
+    <ul class="bg-[#e9ecef] text-lg">
+    <li>
+    <a
+      href="../xsyd/index.htm"
+      class="group border-b border-[#dee2e6] flex items-center gap-12 px-6 py-4 text-gray-900 hover:bg-primary hover:text-white transition-all duration-300"
+    >
+      <svg
+        class="w-4 h-4 transition-colors duration-300 fill-primary/20 group-hover:fill-white"
+        viewBox="0 0 20 20"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M2.29648 2.84648C2.17345 2.88885 2.0667 2.96857 1.99114 3.07452C1.91559 3.18047 1.87498 3.30736 1.875 3.43749C1.875 6.29296 2.44844 8.57656 3.58008 10.2254C4.94727 12.2176 7.10391 13.2902 10 13.4234V16.5625C10 16.6849 10.036 16.8046 10.1034 16.9067C10.1708 17.0088 10.2667 17.089 10.3792 17.1371C10.4917 17.1852 10.6159 17.1992 10.7363 17.1774C10.8568 17.1556 10.9681 17.099 11.0566 17.0144L17.9316 10.4519C17.9927 10.3936 18.0414 10.3235 18.0746 10.2458C18.1078 10.1681 18.1249 10.0845 18.1249 9.99999C18.1249 9.91551 18.1078 9.8319 18.0746 9.75422C18.0414 9.67654 17.9927 9.6064 17.9316 9.54804L11.0566 2.98554C10.9681 2.90102 10.8568 2.84434 10.7363 2.82254C10.6159 2.80074 10.4917 2.81478 10.3792 2.86291C10.2667 2.91104 10.1708 2.99114 10.1034 3.09328C10.036 3.19543 10 3.31511 10 3.43749V6.55351C8.24219 6.50038 6.91406 6.21562 5.85664 5.66913C4.71406 5.07851 3.88555 4.19609 2.99258 3.05195C2.91247 2.94937 2.80234 2.87436 2.67755 2.83739C2.55276 2.80041 2.41954 2.80332 2.29648 2.8457V2.84648Z"
+        />
+      </svg>
+
+      <span>学生园地</span>
+    </a>
+  </li>
+    <li>
+    <a
+      href="index.htm"
+      class="group border-b border-[#dee2e6] flex items-center gap-12 px-6 py-4 text-gray-900 hover:bg-primary hover:text-white transition-all duration-300"
+    >
+      <svg
+        class="w-4 h-4 transition-colors duration-300 fill-primary/20 group-hover:fill-white"
+        viewBox="0 0 20 20"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M2.29648 2.84648C2.17345 2.88885 2.0667 2.96857 1.99114 3.07452C1.91559 3.18047 1.87498 3.30736 1.875 3.43749C1.875 6.29296 2.44844 8.57656 3.58008 10.2254C4.94727 12.2176 7.10391 13.2902 10 13.4234V16.5625C10 16.6849 10.036 16.8046 10.1034 16.9067C10.1708 17.0088 10.2667 17.089 10.3792 17.1371C10.4917 17.1852 10.6159 17.1992 10.7363 17.1774C10.8568 17.1556 10.9681 17.099 11.0566 17.0144L17.9316 10.4519C17.9927 10.3936 18.0414 10.3235 18.0746 10.2458C18.1078 10.1681 18.1249 10.0845 18.1249 9.99999C18.1249 9.91551 18.1078 9.8319 18.0746 9.75422C18.0414 9.67654 17.9927 9.6064 17.9316 9.54804L11.0566 2.98554C10.9681 2.90102 10.8568 2.84434 10.7363 2.82254C10.6159 2.80074 10.4917 2.81478 10.3792 2.86291C10.2667 2.91104 10.1708 2.99114 10.1034 3.09328C10.036 3.19543 10 3.31511 10 3.43749V6.55351C8.24219 6.50038 6.91406 6.21562 5.85664 5.66913C4.71406 5.07851 3.88555 4.19609 2.99258 3.05195C2.91247 2.94937 2.80234 2.87436 2.67755 2.83739C2.55276 2.80041 2.41954 2.80332 2.29648 2.8457V2.84648Z"
+        />
+      </svg>
+
+      <span>学院通知</span>
+    </a>
+  </li>
+    <li>
+    <a
+      href="../gs/index.htm"
+      class="group border-b border-[#dee2e6] flex items-center gap-12 px-6 py-4 text-gray-900 hover:bg-primary hover:text-white transition-all duration-300"
+    >
+      <svg
+        class="w-4 h-4 transition-colors duration-300 fill-primary/20 group-hover:fill-white"
+        viewBox="0 0 20 20"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M2.29648 2.84648C2.17345 2.88885 2.0667 2.96857 1.99114 3.07452C1.91559 3.18047 1.87498 3.30736 1.875 3.43749C1.875 6.29296 2.44844 8.57656 3.58008 10.2254C4.94727 12.2176 7.10391 13.2902 10 13.4234V16.5625C10 16.6849 10.036 16.8046 10.1034 16.9067C10.1708 17.0088 10.2667 17.089 10.3792 17.1371C10.4917 17.1852 10.6159 17.1992 10.7363 17.1774C10.8568 17.1556 10.9681 17.099 11.0566 17.0144L17.9316 10.4519C17.9927 10.3936 18.0414 10.3235 18.0746 10.2458C18.1078 10.1681 18.1249 10.0845 18.1249 9.99999C18.1249 9.91551 18.1078 9.8319 18.0746 9.75422C18.0414 9.67654 17.9927 9.6064 17.9316 9.54804L11.0566 2.98554C10.9681 2.90102 10.8568 2.84434 10.7363 2.82254C10.6159 2.80074 10.4917 2.81478 10.3792 2.86291C10.2667 2.91104 10.1708 2.99114 10.1034 3.09328C10.036 3.19543 10 3.31511 10 3.43749V6.55351C8.24219 6.50038 6.91406 6.21562 5.85664 5.66913C4.71406 5.07851 3.88555 4.19609 2.99258 3.05195C2.91247 2.94937 2.80234 2.87436 2.67755 2.83739C2.55276 2.80041 2.41954 2.80332 2.29648 2.8457V2.84648Z"
+        />
+      </svg>
+
+      <span>公示栏</span>
+    </a>
+  </li>
+    <li>
+    <a
+      href="../zsjy/index.htm"
+      class="group border-b border-[#dee2e6] flex items-center gap-12 px-6 py-4 text-gray-900 hover:bg-primary hover:text-white transition-all duration-300"
+    >
+      <svg
+        class="w-4 h-4 transition-colors duration-300 fill-primary/20 group-hover:fill-white"
+        viewBox="0 0 20 20"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M2.29648 2.84648C2.17345 2.88885 2.0667 2.96857 1.99114 3.07452C1.91559 3.18047 1.87498 3.30736 1.875 3.43749C1.875 6.29296 2.44844 8.57656 3.58008 10.2254C4.94727 12.2176 7.10391 13.2902 10 13.4234V16.5625C10 16.6849 10.036 16.8046 10.1034 16.9067C10.1708 17.0088 10.2667 17.089 10.3792 17.1371C10.4917 17.1852 10.6159 17.1992 10.7363 17.1774C10.8568 17.1556 10.9681 17.099 11.0566 17.0144L17.9316 10.4519C17.9927 10.3936 18.0414 10.3235 18.0746 10.2458C18.1078 10.1681 18.1249 10.0845 18.1249 9.99999C18.1249 9.91551 18.1078 9.8319 18.0746 9.75422C18.0414 9.67654 17.9927 9.6064 17.9316 9.54804L11.0566 2.98554C10.9681 2.90102 10.8568 2.84434 10.7363 2.82254C10.6159 2.80074 10.4917 2.81478 10.3792 2.86291C10.2667 2.91104 10.1708 2.99114 10.1034 3.09328C10.036 3.19543 10 3.31511 10 3.43749V6.55351C8.24219 6.50038 6.91406 6.21562 5.85664 5.66913C4.71406 5.07851 3.88555 4.19609 2.99258 3.05195C2.91247 2.94937 2.80234 2.87436 2.67755 2.83739C2.55276 2.80041 2.41954 2.80332 2.29648 2.8457V2.84648Z"
+        />
+      </svg>
+
+      <span>招生就业</span>
+    </a>
+  </li>
+    <li>
+    <a
+      href="../kydt/index.htm"
+      class="group border-b border-[#dee2e6] flex items-center gap-12 px-6 py-4 text-gray-900 hover:bg-primary hover:text-white transition-all duration-300"
+    >
+      <svg
+        class="w-4 h-4 transition-colors duration-300 fill-primary/20 group-hover:fill-white"
+        viewBox="0 0 20 20"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M2.29648 2.84648C2.17345 2.88885 2.0667 2.96857 1.99114 3.07452C1.91559 3.18047 1.87498 3.30736 1.875 3.43749C1.875 6.29296 2.44844 8.57656 3.58008 10.2254C4.94727 12.2176 7.10391 13.2902 10 13.4234V16.5625C10 16.6849 10.036 16.8046 10.1034 16.9067C10.1708 17.0088 10.2667 17.089 10.3792 17.1371C10.4917 17.1852 10.6159 17.1992 10.7363 17.1774C10.8568 17.1556 10.9681 17.099 11.0566 17.0144L17.9316 10.4519C17.9927 10.3936 18.0414 10.3235 18.0746 10.2458C18.1078 10.1681 18.1249 10.0845 18.1249 9.99999C18.1249 9.91551 18.1078 9.8319 18.0746 9.75422C18.0414 9.67654 17.9927 9.6064 17.9316 9.54804L11.0566 2.98554C10.9681 2.90102 10.8568 2.84434 10.7363 2.82254C10.6159 2.80074 10.4917 2.81478 10.3792 2.86291C10.2667 2.91104 10.1708 2.99114 10.1034 3.09328C10.036 3.19543 10 3.31511 10 3.43749V6.55351C8.24219 6.50038 6.91406 6.21562 5.85664 5.66913C4.71406 5.07851 3.88555 4.19609 2.99258 3.05195C2.91247 2.94937 2.80234 2.87436 2.67755 2.83739C2.55276 2.80041 2.41954 2.80332 2.29648 2.8457V2.84648Z"
+        />
+      </svg>
+
+      <span>科研动态</span>
+    </a>
+  </li>
+    <li>
+    <a
+      href="../djdt/index.htm"
+      class="group border-b border-[#dee2e6] flex items-center gap-12 px-6 py-4 text-gray-900 hover:bg-primary hover:text-white transition-all duration-300"
+    >
+      <svg
+        class="w-4 h-4 transition-colors duration-300 fill-primary/20 group-hover:fill-white"
+        viewBox="0 0 20 20"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M2.29648 2.84648C2.17345 2.88885 2.0667 2.96857 1.99114 3.07452C1.91559 3.18047 1.87498 3.30736 1.875 3.43749C1.875 6.29296 2.44844 8.57656 3.58008 10.2254C4.94727 12.2176 7.10391 13.2902 10 13.4234V16.5625C10 16.6849 10.036 16.8046 10.1034 16.9067C10.1708 17.0088 10.2667 17.089 10.3792 17.1371C10.4917 17.1852 10.6159 17.1992 10.7363 17.1774C10.8568 17.1556 10.9681 17.099 11.0566 17.0144L17.9316 10.4519C17.9927 10.3936 18.0414 10.3235 18.0746 10.2458C18.1078 10.1681 18.1249 10.0845 18.1249 9.99999C18.1249 9.91551 18.1078 9.8319 18.0746 9.75422C18.0414 9.67654 17.9927 9.6064 17.9316 9.54804L11.0566 2.98554C10.9681 2.90102 10.8568 2.84434 10.7363 2.82254C10.6159 2.80074 10.4917 2.81478 10.3792 2.86291C10.2667 2.91104 10.1708 2.99114 10.1034 3.09328C10.036 3.19543 10 3.31511 10 3.43749V6.55351C8.24219 6.50038 6.91406 6.21562 5.85664 5.66913C4.71406 5.07851 3.88555 4.19609 2.99258 3.05195C2.91247 2.94937 2.80234 2.87436 2.67755 2.83739C2.55276 2.80041 2.41954 2.80332 2.29648 2.8457V2.84648Z"
+        />
+      </svg>
+
+      <span>党建动态</span>
+    </a>
+  </li>
+    <li>
+    <a
+      href="../xydt/index.htm"
+      class="group border-b border-[#dee2e6] flex items-center gap-12 px-6 py-4 text-gray-900 hover:bg-primary hover:text-white transition-all duration-300"
+    >
+      <svg
+        class="w-4 h-4 transition-colors duration-300 fill-primary/20 group-hover:fill-white"
+        viewBox="0 0 20 20"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M2.29648 2.84648C2.17345 2.88885 2.0667 2.96857 1.99114 3.07452C1.91559 3.18047 1.87498 3.30736 1.875 3.43749C1.875 6.29296 2.44844 8.57656 3.58008 10.2254C4.94727 12.2176 7.10391 13.2902 10 13.4234V16.5625C10 16.6849 10.036 16.8046 10.1034 16.9067C10.1708 17.0088 10.2667 17.089 10.3792 17.1371C10.4917 17.1852 10.6159 17.1992 10.7363 17.1774C10.8568 17.1556 10.9681 17.099 11.0566 17.0144L17.9316 10.4519C17.9927 10.3936 18.0414 10.3235 18.0746 10.2458C18.1078 10.1681 18.1249 10.0845 18.1249 9.99999C18.1249 9.91551 18.1078 9.8319 18.0746 9.75422C18.0414 9.67654 17.9927 9.6064 17.9316 9.54804L11.0566 2.98554C10.9681 2.90102 10.8568 2.84434 10.7363 2.82254C10.6159 2.80074 10.4917 2.81478 10.3792 2.86291C10.2667 2.91104 10.1708 2.99114 10.1034 3.09328C10.036 3.19543 10 3.31511 10 3.43749V6.55351C8.24219 6.50038 6.91406 6.21562 5.85664 5.66913C4.71406 5.07851 3.88555 4.19609 2.99258 3.05195C2.91247 2.94937 2.80234 2.87436 2.67755 2.83739C2.55276 2.80041 2.41954 2.80332 2.29648 2.8457V2.84648Z"
+        />
+      </svg>
+
+      <span>学院动态</span>
+    </a>
+  </li>
+    <li>
+    <a
+      href="../sptpxw/index.htm"
+      class="group border-b border-[#dee2e6] flex items-center gap-12 px-6 py-4 text-gray-900 hover:bg-primary hover:text-white transition-all duration-300"
+    >
+      <svg
+        class="w-4 h-4 transition-colors duration-300 fill-primary/20 group-hover:fill-white"
+        viewBox="0 0 20 20"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M2.29648 2.84648C2.17345 2.88885 2.0667 2.96857 1.99114 3.07452C1.91559 3.18047 1.87498 3.30736 1.875 3.43749C1.875 6.29296 2.44844 8.57656 3.58008 10.2254C4.94727 12.2176 7.10391 13.2902 10 13.4234V16.5625C10 16.6849 10.036 16.8046 10.1034 16.9067C10.1708 17.0088 10.2667 17.089 10.3792 17.1371C10.4917 17.1852 10.6159 17.1992 10.7363 17.1774C10.8568 17.1556 10.9681 17.099 11.0566 17.0144L17.9316 10.4519C17.9927 10.3936 18.0414 10.3235 18.0746 10.2458C18.1078 10.1681 18.1249 10.0845 18.1249 9.99999C18.1249 9.91551 18.1078 9.8319 18.0746 9.75422C18.0414 9.67654 17.9927 9.6064 17.9316 9.54804L11.0566 2.98554C10.9681 2.90102 10.8568 2.84434 10.7363 2.82254C10.6159 2.80074 10.4917 2.81478 10.3792 2.86291C10.2667 2.91104 10.1708 2.99114 10.1034 3.09328C10.036 3.19543 10 3.31511 10 3.43749V6.55351C8.24219 6.50038 6.91406 6.21562 5.85664 5.66913C4.71406 5.07851 3.88555 4.19609 2.99258 3.05195C2.91247 2.94937 2.80234 2.87436 2.67755 2.83739C2.55276 2.80041 2.41954 2.80332 2.29648 2.8457V2.84648Z"
+        />
+      </svg>
+
+      <span>视频图片新闻</span>
+    </a>
+  </li>
+</ul>
+
+</nav>
+</div>
+
+          </aside>
+
+          
+          <div class="flex-1 flex flex-col gap-6">
+            
+            <div
+              class="text-sm text-gray-600 bg-gray-100 py-3 px-3"
+              id="breadcrumb"
+            >
+    您现在所在的位置：              <a href="../../index.htm">首页</a>&raquo;
+             <a href="../index.htm">新闻中心</a>&raquo;
+    学院通知
+
+
+</div>
+
+            
+            <div class="flex-1  p-6 lg:p-10">
+              <div class="flex items-center justify-center gap-2 mb-4">
+                <h1
+                  class="text-2xl font-bold text-primary mb-3 flex items-center justify-center"
+                  id="channel_title"
+                >
+    学院通知
+
+</h1>
+              </div>
+
+              
+              <div class="list-content space-y-4" id="list-content">
+<div class="flex items-center justify-between py-3 border-b border-gray-100 hover:bg-gray-50 transition-colors">
+    <h3 class="text-base font-normal text-black hover:text-primary transition-colors flex-1">
+        <a href="14caeaf16e4641b19cec0ac7dd17deb7.htm">关于完成实验室安全“应知应会”测试的通知</a>
+    </h3>
+    <span class="text-base font-normal text-black ml-4">[2026-12-14]</span>
+</div>
+<div class="flex items-center justify-between py-3 border-b border-gray-100 hover:bg-gray-50 transition-colors">
+    <h3 class="text-base font-normal text-black hover:text-primary transition-colors flex-1">
+        <a href="0d56b707a6a34d2ba509be4fc321dfc9.htm">关于开展党的二十届五中全会精神专题学习暨警示教育大会的通知</a>
+    </h3>
+    <span class="text-base font-normal text-black ml-4">[2026-12-10]</span>
+</div>
+<div class="flex items-center justify-between py-3 border-b border-gray-100 hover:bg-gray-50 transition-colors">
+    <h3 class="text-base font-normal text-black hover:text-primary transition-colors flex-1">
+        <a href="10fdd3fb2be34328a753f832d07edb00.htm">机械与电子工程学院关于开展2026年度筑梦奖学金评定工作的通知</a>
+    </h3>
+    <span class="text-base font-normal text-black ml-4">[2026-12-10]</span>
+</div>
+<div class="flex items-center justify-between py-3 border-b border-gray-100 hover:bg-gray-50 transition-colors">
+    <h3 class="text-base font-normal text-black hover:text-primary transition-colors flex-1">
+        <a href="df65f4538130415ba5e0eefb6f7e64e2.htm">关于2026年秋季学期第14周教职工政治理论学习的通知</a>
+    </h3>
+    <span class="text-base font-normal text-black ml-4">[2026-12-08]</span>
+</div>
+<div class="flex items-center justify-between py-3 border-b border-gray-100 hover:bg-gray-50 transition-colors">
+    <h3 class="text-base font-normal text-black hover:text-primary transition-colors flex-1">
+        <a href="62003a5aa98942ee8d2706a85df72fcd.htm">机械与电子工程学院关于2027年春季学期本科生教材选用情况的公示</a>
+    </h3>
+    <span class="text-base font-normal text-black ml-4">[2026-12-07]</span>
+</div>
+<div class="flex items-center justify-between py-3 border-b border-gray-100 hover:bg-gray-50 transition-colors">
+    <h3 class="text-base font-normal text-black hover:text-primary transition-colors flex-1">
+        <a href="e511540c4b414841943581a40f7cc017.htm">机械与电子工程学院院史馆设计、制作、布设项目采购结果公告</a>
+    </h3>
+    <span class="text-base font-normal text-black ml-4">[2026-12-03]</span>
+</div>
+<div class="flex items-center justify-between py-3 border-b border-gray-100 hover:bg-gray-50 transition-colors">
+    <h3 class="text-base font-normal text-black hover:text-primary transition-colors flex-1">
+        <a href="3ab594fec61e4f3289e3d515bb491bb0.htm">关于开展评选2026年学生优秀共产党员工作的通知</a>
+    </h3>
+    <span class="text-base font-normal text-black ml-4">[2026-12-02]</span>
+</div>
+<div class="flex items-center justify-between py-3 border-b border-gray-100 hover:bg-gray-50 transition-colors">
+    <h3 class="text-base font-normal text-black hover:text-primary transition-colors flex-1">
+        <a href="45a83ff3ec99429ea029ca53acc0aec2.htm">关于2026年秋季学期第13周教职工政治理论学习的通知</a>
+    </h3>
+    <span class="text-base font-normal text-black ml-4">[2026-12-01]</span>
+</div>
+<div class="flex items-center justify-between py-3 border-b border-gray-100 hover:bg-gray-50 transition-colors">
+    <h3 class="text-base font-normal text-black hover:text-primary transition-colors flex-1">
+        <a href="6448718f4fc049fcb80651d7b92276e3.htm">&nbsp;机械与电子工程学院院史馆设计、制作、布设项目招标公告</a>
+    </h3>
+    <span class="text-base font-normal text-black ml-4">[2026-11-22]</span>
+</div>
+<div class="flex items-center justify-between py-3 border-b border-gray-100 hover:bg-gray-50 transition-colors">
+    <h3 class="text-base font-normal text-black hover:text-primary transition-colors flex-1">
+        <a href="78986315ad3f460f97345e87a607f4e8.htm">机械与电子工程学院关于开展2027年硕博连读方式攻读博士研究生考核工作的通知</a>
+    </h3>
+    <span class="text-base font-normal text-black ml-4">[2026-11-20]</span>
+</div>
+<div class="flex items-center justify-between py-3 border-b border-gray-100 hover:bg-gray-50 transition-colors">
+    <h3 class="text-base font-normal text-black hover:text-primary transition-colors flex-1">
+        <a href="7f3d9b5e4bb04c38be311178bb96d8f0.htm">机械与电子工程学院2027年“申请－审核”制招收博士研究生工作实施方案</a>
+    </h3>
+    <span class="text-base font-normal text-black ml-4">[2026-11-20]</span>
+</div>
+<div class="flex items-center justify-between py-3 border-b border-gray-100 hover:bg-gray-50 transition-colors">
+    <h3 class="text-base font-normal text-black hover:text-primary transition-colors flex-1">
+        <a href="ff82fca7efe748a3954dbed25aa03326.htm">关于杨陵区第十一届人民代表大会代表选举投票有关事项的通知</a>
+    </h3>
+    <span class="text-base font-normal text-black ml-4">[2026-11-19]</span>
+</div>
+<div class="flex items-center justify-between py-3 border-b border-gray-100 hover:bg-gray-50 transition-colors">
+    <h3 class="text-base font-normal text-black hover:text-primary transition-colors flex-1">
+        <a href="cdfd8666991f413faf6fcad830372e1c.htm">机械与电子工程学院关于开展 2026 年三峡集团
+教育援藏项目资助评选工作的通知</a>
+    </h3>
+    <span class="text-base font-normal text-black ml-4">[2026-11-18]</span>
+</div>
+<div class="flex items-center justify-between py-3 border-b border-gray-100 hover:bg-gray-50 transition-colors">
+    <h3 class="text-base font-normal text-black hover:text-primary transition-colors flex-1">
+        <a href="76945a1e108649b6948368e0dc133f41.htm">关于2026年秋季学期第11周教职工政治理论学习的通知</a>
+    </h3>
+    <span class="text-base font-normal text-black ml-4">[2026-11-16]</span>
+</div>
+<div class="flex items-center justify-between py-3 border-b border-gray-100 hover:bg-gray-50 transition-colors">
+    <h3 class="text-base font-normal text-black hover:text-primary transition-colors flex-1">
+        <a href="06cf2541c57c4ea9bdce478737beaf10.htm">关于2026年秋季学期第10周教职工政治理论学习的通知</a>
+    </h3>
+    <span class="text-base font-normal text-black ml-4">[2026-11-11]</span>
+</div>
+<div class="flex items-center justify-between py-3 border-b border-gray-100 hover:bg-gray-50 transition-colors">
+    <h3 class="text-base font-normal text-black hover:text-primary transition-colors flex-1">
+        <a href="70839f7cba5a428f961cc65aaed4e468.htm">关于举办第四届全国大学生职业规划大赛院级选拔赛的通知</a>
+    </h3>
+    <span class="text-base font-normal text-black ml-4">[2026-11-09]</span>
+</div>
+<div class="flex items-center justify-between py-3 border-b border-gray-100 hover:bg-gray-50 transition-colors">
+    <h3 class="text-base font-normal text-black hover:text-primary transition-colors flex-1">
+        <a href="5d8660aa60f9416eb2f940f9c8e3eb33.htm">关于2026年秋季学期第9周教职工政治理论学习的通知</a>
+    </h3>
+    <span class="text-base font-normal text-black ml-4">[2026-11-03]</span>
+</div>
+<div class="flex items-center justify-between py-3 border-b border-gray-100 hover:bg-gray-50 transition-colors">
+    <h3 class="text-base font-normal text-black hover:text-primary transition-colors flex-1">
+        <a href="f701df14800548fcbc63f750095c6557.htm">关于“十五五”首批校级规划教材项目申报名单的公示</a>
+    </h3>
+    <span class="text-base font-normal text-black ml-4">[2026-11-03]</span>
+</div>
+<div class="flex items-center justify-between py-3 border-b border-gray-100 hover:bg-gray-50 transition-colors">
+    <h3 class="text-base font-normal text-black hover:text-primary transition-colors flex-1">
+        <a href="https://xkjszx.nwafu.edu.cn/sstz/b4a83d1a47584503b4603bc61609244b.htm">关于组织我校学生参加第十二届国际大学生智能农业装备创新大赛的通知</a>
+    </h3>
+    <span class="text-base font-normal text-black ml-4">[2026-10-28]</span>
+</div>
+<div class="flex items-center justify-between py-3 border-b border-gray-100 hover:bg-gray-50 transition-colors">
+    <h3 class="text-base font-normal text-black hover:text-primary transition-colors flex-1">
+        <a href="93d11e46989d4317b8401118cfac3d92.htm">关于2026年秋季学期第8周教职工政治理论学习的通知</a>
+    </h3>
+    <span class="text-base font-normal text-black ml-4">[2026-10-27]</span>
+</div>
+
+</div>
+              
+              <div class="flex justify-center mt-10" id="pagination">
+<table>
+ <tr>
+ <td>共1431条新闻，分72页，当前第<font color=red>1</font>页&nbsp;&nbsp;</td>
+ <td><a href="index.htm">最前页</a>&nbsp;&nbsp;</td>
+ <td><a href="index.htm">上一页</a>&nbsp;&nbsp;</td>
+ <td><a href="index1.htm">下一页</a>&nbsp;&nbsp;</td>
+ <td><a href="index71.htm">最后页</a></td>
+ </tr>
+ </table>
+
+</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    
+    
+
+<footer>
+  
+  <div class="bg-primary py-10">
+    <div class="container mx-auto px-4">
+      <div class="flex flex-col lg:flex-row justify-between gap-8">
+
+        
+        <div class="flex-1">
+          <h3 class="text-white text-lg font-bold mb-6">快速通道</h3>
+          <div class="flex flex-wrap gap-x-8 gap-y-3 max-w-[660px]">
+            <a href="https://www.nwafu.edu.cn/" target="_blank" class="text-white text-sm hover:text-white/80 transition-colors min-w-[180px]">学校首页</a>
+            <a href="https://fwoa.nwafu.edu.cn/wui/main.jsp" target="_blank" class="text-white text-sm hover:text-white/80 transition-colors min-w-[180px]">电子政务</a>
+            <a href="https://lib.nwafu.edu.cn/" target="_blank" class="text-white text-sm hover:text-white/80 transition-colors min-w-[180px]">图书文献</a>
+            <a href="http://mail.nwafu.edu.cn/" target="_blank" class="text-white text-sm hover:text-white/80 transition-colors min-w-[180px]">电子邮箱</a>
+            <a href="https://ehall.nwafu.edu.cn" target="_blank" class="text-white text-sm hover:text-white/80 transition-colors min-w-[180px]">一网通办</a>
+            <a href="https://hr.nwafu.edu.cn" target="_blank" class="text-white text-sm hover:text-white/80 transition-colors min-w-[180px]">人事管理系统</a>
+            <a href="https://authserver.nwafu.edu.cn/authserver/login?service=http://cwbgpt.nwsuaf.edu.cn/caslogin.aspx" target="_blank" class="text-white text-sm hover:text-white/80 transition-colors min-w-[180px]">财务综合服务平台</a>
+            <a href="https://newehall.nwafu.edu.cn/" target="_blank" class="text-white text-sm hover:text-white/80 transition-colors min-w-[180px]">研究生管理系统</a>
+            <a href="https://hqehall.nwafu.edu.cn" target="_blank" class="text-white text-sm hover:text-white/80 transition-colors min-w-[180px]">智慧后勤数字服务</a>
+            <a href="https://newehall.nwafu.edu.cn" target="_blank" class="text-white text-sm hover:text-white/80 transition-colors min-w-[180px]">本科教务管理系统</a>
+            <a href="http://tyjfzfpt.nwsuaf.edu.cn/" target="_blank" class="text-white text-sm hover:text-white/80 transition-colors min-w-[180px]">校园统一缴费平台</a>
+            <a href="http://htxt.nwafu.edu.cn" target="_blank" class="text-white text-sm hover:text-white/80 transition-colors min-w-[180px]">合同管理系统</a>
+            <a href="https://ylb.nwafu.edu.cn/lzlntegratedportalweb/index.html#/home.htm" target="_blank" class="text-white text-sm hover:text-white/80 transition-colors min-w-[180px]">智慧教学云平台</a>
+            <a href="https://xnws.nwafu.edu.cn/" target="_blank" class="text-white text-sm hover:text-white/80 transition-colors min-w-[180px]">外事管理服务平台</a>
+            <a href="https://cg.nwafu.edu.cn/" target="_blank" class="text-white text-sm hover:text-white/80 transition-colors min-w-[180px]">采购服务系统</a>
+          </div>
+        </div>
+
+        
+        <div class="lg:w-[280px]">
+          <h3 class="text-white text-lg font-bold mb-6">联系我们</h3>
+          <div class="text-white text-sm leading-[30px]">
+            <p>西北农林科技大学机械与电子工程学院</p>
+            <p>地址: 陕西杨凌西农路22号</p>
+            <p>邮编：712100</p>
+            <p>电话: 029-87092391</p>
+            <p>网站负责人: 张静  网管员: 王亚利</p>
+            <p>技术支持: 绿道软件</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="bg-[#013c6c] py-3">
+    <div class="container mx-auto px-4">
+      <p class="text-white text-sm text-center">版权所有 2025 © 西北农林科技大学机械与电子工程学院</p>
+    </div>
+  </div>
+</footer>
+
+<script type="text/javascript" src="https://cga.nwsuaf.edu.cn/pub/cyycyxy/js/jquery-3.7.1.min.js"></script> 
+<script type="text/javascript" src="https://cga.nwsuaf.edu.cn/pub/cyycyxy/js/jquery.SuperSlide.2.1.3.js"></script> 
+</body>
+<script type="text/javascript">
+	jQuery.ajax({
+		url: '/wm/api/visit/write/channel',
+		type: 'get',
+		data: {
+			siteID: '183ed514dd33460fbb757f992675a3a1',
+			channelID:'4207',
+			channelName:encodeURIComponent("学院通知")
+		}
+	})
+</script>
+
+<script type="text/javascript">
+	jQuery.ajax({
+		url: '/wm/api/visit/write/site',
+		type: 'get',
+		data: {
+			siteID: '183ed514dd33460fbb757f992675a3a1'
+		}
+	})
+</script>
+
+<script type="text/javascript">
+	jQuery.ajax({
+		url: '/wm/api/visit/write/article',
+		type: 'get',
+		data: {
+			siteID: '183ed514dd33460fbb757f992675a3a1',
+			articleID:'$curArticle.id',
+			articleName:encodeURIComponent("$curArticle.name")
+		}
+	})
+</script>
+
+</html><!--tFsG/dKbtW3XmgOUFSvs5zoQJdWj6KJe7FHV5YgLgSRcw8NXmw25ysd/R0zFxW6j8cwbNMOV2b32rOLUh5wCo+wen52+/7/oUFxbFz9GzESOJhENtkNUPZ1LRVt/XkWbBjc9o2u9bhpAmw9HW+CHCoBG1wPsl8ibILgucYI7CDg=--><script type='text/javascript' src='../../g_style/g_list.js'></script><script type='text/javascript' src='../../g_style/4207_g_channel_index.js'></script><script src='/cms/web/writeLog.jsp?siteID=86&channelID=4207' async='async'></script>
+<meta name="author" content="" /><meta name="description" content="" /><meta name="keywords" content="" /><meta name="author" content="" /><meta name="description" content="" /><meta name="keywords" content="" /><meta name="ColumnName" content="学院通知" /><meta name="ColumnDescription" content="" /><meta name="ColumnKeywords" content="" /><meta name="ColumnType" content="学院通知" /><link rel='shortcut icon' href=''><script type='text/javascript' src='/publish/gPublic/all.js'></script></head><style>.selectTdClass{background-color:#edf5fa !important}.gpTable{ border-collapse:collapse;border:1px solid #000 }.gpTable td,.gpTable th{border:1px solid #000;  padding: 2px 3px;}.gpTable caption{border:1px dashed #DDD;border-bottom:0;padding:3px;text-align:center;}.gpTable th{border-top:1px solid #BBB;background-color:#F7F7F7;}.gpTable tr.firstRow th{border-top-width:2px;}.ue-table-interlace-color-single{ background-color: #fcfcfc; } .ue-table-interlace-color-double{ background-color: #f7faff; }td p{margin:0;padding:0;} th p{margin:0;padding:0;}blockquote {padding: 0 0 0 15px;margin: 0 0 18px;border-left: 5px solid #EEE;}</style>
+</body></html>

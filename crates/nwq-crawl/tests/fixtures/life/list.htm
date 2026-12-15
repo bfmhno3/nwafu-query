@@ -1,0 +1,385 @@
+
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>西北农林科技大学生命科学学院</title>
+    <script type="module" crossorigin src="/pub/smxy/assets/main-DDJGvEKp.js"></script>
+    <link rel="stylesheet" crossorigin href="/pub/smxy/assets/main-DJKGoaub.css">
+</head>
+
+<body>
+<header x-data="{ showMenu: false }" class="bg-gradient-to-r from-green-500 to-green-300">
+
+    <div class="container mx-auto ">
+
+        <div class="flex justify-between items-center py-4 lg:py-12 lg:px-20">
+
+            <button @click="showMenu = ! showMenu"
+                    class="flex-none mr-4 lg:hidden border-0 rounded-md border-2 w-8 h-8">
+                <svg xmlns="http://www.w3.org/2000/svg" id="menu-button" class="cursor-pointer block fill-white"
+                     viewBox="0 0 24 24" stroke="currentColor">
+                    <path  stroke-width="2" d="M4 6h16M4 12h16M4 18h16"  />
+                </svg>
+            </button>
+
+            <a id="logo" href="#" class="lg:w-7/12">
+                <img class="" src="/pub/smxy/images/logo.png" srcset="/pub/smxy/images/logo@2x.png 2x,/pub/smxy/images/logo@3x.png 3x,">
+            </a>
+
+            <div class="hidden lg:block">
+                <div class="flex py-2 justify-end ">
+                    <div class="flex justify-center items-center">
+                        <a href="https://www.nwafu.edu.cn" class="mr-4 text-white">学校首页</a>
+                        <form class="flex items-center  border border-gray-400 rounded-md" action="/cms/web/search/index.jsp"  method="post">
+                            <input type ="hidden" name="siteID" value="27" >
+                            <input type="hidden" name="searchScope" value="1" />
+                            <input type="text" placeholder="搜索" name="query" class="bg-transparent px-4 py-2 text-black focus:outline-none"/>
+                            <button class="px-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-5 h-5 text-white">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19a8 8 0 100-16 8 8 0 000 16zm5-5l4 4"/>
+                                </svg>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <nav x-show="showMenu" class="lg:hidden ">
+            <div class="grid grid-cols-1">
+
+                <div class="relative" x-data="{ $channel.path: false }" @mouseover="$channel.path = true" @mouseout="$channel.path = false">
+                    <a href="../index.htm"
+                       class="block  text-center px-4 bg:px-4 py-3 text-gray-500 hover:bg-green-500 hover:text-white">
+                        首页
+                    </a>
+                </div>
+                <div class="relative" x-data="{ $channel.path: false }" @mouseover="$channel.path = true" @mouseout="$channel.path = false">
+                    <a href="../xygk/xyjj/index.htm"
+                       class="block  text-center px-4 bg:px-4 py-3 text-gray-500 hover:bg-green-500 hover:text-white">
+                        学院概况
+                    </a>
+                </div>
+
+                <div class="relative" x-data="{ $channel.path: false }" @mouseover="$channel.path = true" @mouseout="$channel.path = false">
+                    <a href="../szdw/js2/index.htm"
+                       class="block  text-center px-4 bg:px-4 py-3 text-gray-500 hover:bg-green-500 hover:text-white">
+                        师资队伍
+                    </a>
+                </div>
+                <div class="relative" x-data="{ $channel.path: false }" @mouseover="$channel.path = true" @mouseout="$channel.path = false">
+                    <a href="../bksjy/zysz/index.htm"
+                       class="block  text-center px-4 bg:px-4 py-3 text-gray-500 hover:bg-green-500 hover:text-white">
+                        本科生教育
+                    </a>
+                </div>
+                <div class="relative" x-data="{ $channel.path: false }" @mouseover="$channel.path = true" @mouseout="$channel.path = false">
+                    <a href="../yjsjy/zyjd/index.htm"
+                       class="block  text-center px-4 bg:px-4 py-3 text-gray-500 hover:bg-green-500 hover:text-white">
+                        研究生教育
+                    </a>
+                </div>
+                <div class="relative" x-data="{ $channel.path: false }" @mouseover="$channel.path = true" @mouseout="$channel.path = false">
+                    <a href="../kxyj/kydt/index.htm"
+                       class="block  text-center px-4 bg:px-4 py-3 text-gray-500 hover:bg-green-500 hover:text-white">
+                        科学研究
+                    </a>
+                </div>
+                <div class="relative" x-data="{ $channel.path: false }" @mouseover="$channel.path = true" @mouseout="$channel.path = false">
+                    <a href="../xsgz/xgdw/index.htm"
+                       class="block  text-center px-4 bg:px-4 py-3 text-gray-500 hover:bg-green-500 hover:text-white">
+                        学生工作
+                    </a>
+                </div>
+                <div class="relative" x-data="{ $channel.path: false }" @mouseover="$channel.path = true" @mouseout="$channel.path = false">
+                    <a href="../dwgz/zzjg/index.htm"
+                       class="block  text-center px-4 bg:px-4 py-3 text-gray-500 hover:bg-green-500 hover:text-white">
+                        党群工作
+                    </a>
+                </div>
+                <div class="relative" x-data="{ $channel.path: false }" @mouseover="$channel.path = true" @mouseout="$channel.path = false">
+                    <a href="../xyzc/xydt/index.htm"
+                       class="block  text-center px-4 bg:px-4 py-3 text-gray-500 hover:bg-green-500 hover:text-white">
+                        校友之窗
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+</header>
+
+
+<nav class="hidden sticky top-0 z-10  lg:block bg-[#F3FEF6]">
+    <div class="container mx-auto lg:px-20">
+        <div class="grid grid-cols-9 text-lg font-bold">
+            <div class="relative">
+                <a href="../index.htm" class="block text-center px-4 bg:px-4 py-3 text-gray-500 hover:bg-green-500 hover:text-white ">
+                    首页
+                </a>
+            </div>
+
+            <div class="relative" x-data="{ $channel.path: false }" @mouseover="$channel.path = true" @mouseout="$channel.path = false">
+                <a href="../xygk/xyjj/index.htm"
+                   class="block  text-center px-4 bg:px-4 py-3 text-gray-500 hover:bg-green-500 hover:text-white">
+                    学院概况
+                </a>
+            </div>
+
+            <div class="relative" x-data="{ $channel.path: false }" @mouseover="$channel.path = true" @mouseout="$channel.path = false">
+                <a href="../szdw/js2/index.htm"
+                   class="block  text-center px-4 bg:px-4 py-3 text-gray-500 hover:bg-green-500 hover:text-white">
+                    师资队伍
+                </a>
+            </div>
+            <div class="relative" x-data="{ $channel.path: false }" @mouseover="$channel.path = true" @mouseout="$channel.path = false">
+                <a href="../bksjy/zysz/index.htm"
+                   class="block  text-center px-4 bg:px-4 py-3 text-gray-500 hover:bg-green-500 hover:text-white">
+                    本科生教育
+                </a>
+            </div>
+            <div class="relative" x-data="{ $channel.path: false }" @mouseover="$channel.path = true" @mouseout="$channel.path = false">
+                <a href="../yjsjy/zyjd/index.htm"
+                   class="block  text-center px-4 bg:px-4 py-3 text-gray-500 hover:bg-green-500 hover:text-white">
+                    研究生教育
+                </a>
+            </div>
+            <div class="relative" x-data="{ $channel.path: false }" @mouseover="$channel.path = true" @mouseout="$channel.path = false">
+                <a href="../kxyj/kydt/index.htm"
+                   class="block  text-center px-4 bg:px-4 py-3 text-gray-500 hover:bg-green-500 hover:text-white">
+                    科学研究
+                </a>
+            </div>
+            <div class="relative" x-data="{ $channel.path: false }" @mouseover="$channel.path = true" @mouseout="$channel.path = false">
+                <a href="../xsgz/xgdw/index.htm"
+                   class="block  text-center px-4 bg:px-4 py-3 text-gray-500 hover:bg-green-500 hover:text-white">
+                    学生工作
+                </a>
+            </div>
+            <div class="relative" x-data="{ $channel.path: false }" @mouseover="$channel.path = true" @mouseout="$channel.path = false">
+                <a href="../dwgz/zzjg/index.htm"
+                   class="block  text-center px-4 bg:px-4 py-3 text-gray-500 hover:bg-green-500 hover:text-white">
+                    党群工作
+                </a>
+            </div>
+            <div class="relative" x-data="{ $channel.path: false }" @mouseover="$channel.path = true" @mouseout="$channel.path = false">
+                <a href="../xyzc/xydt/index.htm"
+                   class="block  text-center px-4 bg:px-4 py-3 text-gray-500 hover:bg-green-500 hover:text-white">
+                    校友之窗
+                </a>
+            </div>
+
+        </div>
+    </div>
+</nav>
+    <div class="">
+        <img src="/pub/smxy/images/2025/b-1.png" class="w-full min-h-[200px] lg:max-h-[370px]">
+    </div>
+
+    <div style="background-image: url('/pub/smxy/images/2025/bg-1.png');">
+        <main class="container mx-auto -mt-14 lg:-mt-28 ">
+            <div class="flex flex-wrap">
+                <aside class="w-full lg:w-1/5 px-4 lg:py-8">
+                    <div class="">
+                        <h2
+                            class="px-12 py-4 lg:py-6 text-xl lg:text-2xl font-semibold text-center text-white bg-green-500/80">
+                             首页
+                        </h2>
+                        <ul class="grid grid-cols-1 divide-y divide-solid bg-gray-200/30   divide-gray-300/40">
+							<li><a href="../zhxw/index.htm" class="block p-4 text-lg hover:bg-gray-300 hover:text-white text-center">学院新闻</a></li>
+							<li><a href="index.htm" class="block p-4 text-lg hover:bg-gray-300 hover:text-white text-center">通知公告</a></li>
+
+                        </ul>
+                    </div>
+                </aside>
+                <section class="w-full lg:w-4/5 p-4 lg:p-12">
+                    <div class="lg:text-right text-base lg:pt-8 lg:px-8 mb-4 lg:mb-8 text-white ">
+                        您现在所在的位置：              <a href="../index.htm">首页</a>&raquo;
+    通知公告
+
+                    </div>
+                    <!--<h1 class="text-2xl text-center font-medium py-4 text-blue-700">$channel.title</h1>-->
+                    <ul class="leading-loose space-y-4 px-10 lg:my-4">
+
+                        <li class="flex flex-wrap lg:flex-row justify-between lg:px-4 text-lg"><a href="e3cc8175231845c98082ab3df22d55a4.htm"
+                                class="hover:font-bold hover:text-green-500">关于开展警示教育的通知</a><span
+                                class="whitespace-nowrap text-sm lg:text-lg">[2026-12-15]</span>
+                        </li>
+
+                        <li class="flex flex-wrap lg:flex-row justify-between lg:px-4 text-lg"><a href="1ecd24909ce94cf9bdf14f27270e3a8d.htm"
+                                class="hover:font-bold hover:text-green-500">生命学院关于12月16日教职工政治理论学习安排的通知</a><span
+                                class="whitespace-nowrap text-sm lg:text-lg">[2026-12-14]</span>
+                        </li>
+
+                        <li class="flex flex-wrap lg:flex-row justify-between lg:px-4 text-lg"><a href="62b7458d73c044679435f725fc9752dc.htm"
+                                class="hover:font-bold hover:text-green-500">生命科学学院关于开展2026年度筑梦奖学金评定工作的通知</a><span
+                                class="whitespace-nowrap text-sm lg:text-lg">[2026-12-11]</span>
+                        </li>
+
+                        <li class="flex flex-wrap lg:flex-row justify-between lg:px-4 text-lg"><a href="0856b3476fd3436395f2274cedf75ffb.htm"
+                                class="hover:font-bold hover:text-green-500">生命学院关于12月9日教职工政治理论学习安排的通知</a><span
+                                class="whitespace-nowrap text-sm lg:text-lg">[2026-12-07]</span>
+                        </li>
+
+                        <li class="flex flex-wrap lg:flex-row justify-between lg:px-4 text-lg"><a href="386801cb778e44fb83959d46486f229e.htm"
+                                class="hover:font-bold hover:text-green-500">生命科学学院2027春季学期本科生教材选用工作的通知</a><span
+                                class="whitespace-nowrap text-sm lg:text-lg">[2026-11-30]</span>
+                        </li>
+
+                        <li class="flex flex-wrap lg:flex-row justify-between lg:px-4 text-lg"><a href="9855056fbcad4f2bb4722af9bba82099.htm"
+                                class="hover:font-bold hover:text-green-500">关于评选2026年学生优秀共产党员的通知</a><span
+                                class="whitespace-nowrap text-sm lg:text-lg">[2026-11-30]</span>
+                        </li>
+
+                        <li class="flex flex-wrap lg:flex-row justify-between lg:px-4 text-lg"><a href="cc5741f18a894f1db7bae39098a2e2e9.htm"
+                                class="hover:font-bold hover:text-green-500">生命学院关于12月2日教职工政治理论学习安排的通知</a><span
+                                class="whitespace-nowrap text-sm lg:text-lg">[2026-11-30]</span>
+                        </li>
+
+                        <li class="flex flex-wrap lg:flex-row justify-between lg:px-4 text-lg"><a href="0fa941aea7de4a50a7461e74b8cb8e96.htm"
+                                class="hover:font-bold hover:text-green-500">关于举办第十四届国际青年学者论坛生命科学学院分论坛的通知</a><span
+                                class="whitespace-nowrap text-sm lg:text-lg">[2026-11-23]</span>
+                        </li>
+
+                        <li class="flex flex-wrap lg:flex-row justify-between lg:px-4 text-lg"><a href="416a1c60032a4c67845a1fe487e1ede7.htm"
+                                class="hover:font-bold hover:text-green-500">生命学院关于11月25日教职工政治理论学习安排的通知</a><span
+                                class="whitespace-nowrap text-sm lg:text-lg">[2026-11-23]</span>
+                        </li>
+
+                        <li class="flex flex-wrap lg:flex-row justify-between lg:px-4 text-lg"><a href="1db29aa046214d4393fd834348431954.htm"
+                                class="hover:font-bold hover:text-green-500">生命学院关于11月18日教职工政治理论学习安排的通知</a><span
+                                class="whitespace-nowrap text-sm lg:text-lg">[2026-11-16]</span>
+                        </li>
+
+                        <li class="flex flex-wrap lg:flex-row justify-between lg:px-4 text-lg"><a href="667002c0990b4fd1b19ae1141ac0e89c.htm"
+                                class="hover:font-bold hover:text-green-500">生命学院关于11月11日教职工政治理论学习安排的通知</a><span
+                                class="whitespace-nowrap text-sm lg:text-lg">[2026-11-09]</span>
+                        </li>
+
+                        <li class="flex flex-wrap lg:flex-row justify-between lg:px-4 text-lg"><a href="0610299cca9f4466923f9c405a2461e3.htm"
+                                class="hover:font-bold hover:text-green-500">生命学院关于在本科生中开展“学风建设主题月”相关工作的通知</a><span
+                                class="whitespace-nowrap text-sm lg:text-lg">[2026-11-03]</span>
+                        </li>
+
+                        <li class="flex flex-wrap lg:flex-row justify-between lg:px-4 text-lg"><a href="15719427006d4cdc87a5e269e55cf990.htm"
+                                class="hover:font-bold hover:text-green-500">关于做好生命科学学院2025-2026学年研究生先进集体及先进个人评选工作的通知</a><span
+                                class="whitespace-nowrap text-sm lg:text-lg">[2026-11-03]</span>
+                        </li>
+
+                        <li class="flex flex-wrap lg:flex-row justify-between lg:px-4 text-lg"><a href="3255a9ffb7d14c1f855e269291562895.htm"
+                                class="hover:font-bold hover:text-green-500">生命学院关于11月4日教职工政治理论学习安排的通知</a><span
+                                class="whitespace-nowrap text-sm lg:text-lg">[2026-11-03]</span>
+                        </li>
+
+                        <li class="flex flex-wrap lg:flex-row justify-between lg:px-4 text-lg"><a href="4436e3a1c40e4e7199ab42eb8d9ff16a.htm"
+                                class="hover:font-bold hover:text-green-500">生命学院关于开展 2026-2027学年秋季学期教学检查的通知</a><span
+                                class="whitespace-nowrap text-sm lg:text-lg">[2026-10-29]</span>
+                        </li>
+
+                        <li class="flex flex-wrap lg:flex-row justify-between lg:px-4 text-lg"><a href="763d7f1755d34c20842bd6e76a39bcf7.htm"
+                                class="hover:font-bold hover:text-green-500">关于开展生命科学学院第六轮岗位聘用的通知</a><span
+                                class="whitespace-nowrap text-sm lg:text-lg">[2026-10-28]</span>
+                        </li>
+
+                        <li class="flex flex-wrap lg:flex-row justify-between lg:px-4 text-lg"><a href="ed91f1ccbd1147e09b4ec270145c5e6b.htm"
+                                class="hover:font-bold hover:text-green-500">生命科学学院关于做好2026年“百名学生校园之星”评选工作的通知</a><span
+                                class="whitespace-nowrap text-sm lg:text-lg">[2026-10-28]</span>
+                        </li>
+
+                        <li class="flex flex-wrap lg:flex-row justify-between lg:px-4 text-lg"><a href="4d0019d84cb34787906f5acc69f06e05.htm"
+                                class="hover:font-bold hover:text-green-500">生命科学学院关于做好2025-2026学年本科生先进集体及先进个人评选工作的通知</a><span
+                                class="whitespace-nowrap text-sm lg:text-lg">[2026-10-28]</span>
+                        </li>
+
+                        <li class="flex flex-wrap lg:flex-row justify-between lg:px-4 text-lg"><a href="55426581d98e432f94a231a6d28390dd.htm"
+                                class="hover:font-bold hover:text-green-500">生命学院关于10月28日教职工政治理论学习安排的通知</a><span
+                                class="whitespace-nowrap text-sm lg:text-lg">[2026-10-27]</span>
+                        </li>
+
+                        <li class="flex flex-wrap lg:flex-row justify-between lg:px-4 text-lg"><a href="0941f57625174721873e3ef125d1f9b6.htm"
+                                class="hover:font-bold hover:text-green-500">关于2027届预毕业生本科毕业论文开题论证的通知</a><span
+                                class="whitespace-nowrap text-sm lg:text-lg">[2026-10-26]</span>
+                        </li>
+<div class="">
+<table>
+ <tr>
+ <td>共1201条新闻，分60页，当前第<font color=red>1</font>页&nbsp;&nbsp;</td>
+ <td><a href="index.htm">最前页</a>&nbsp;&nbsp;</td>
+ <td><a href="index.htm">上一页</a>&nbsp;&nbsp;</td>
+ <td><a href="index1.htm">下一页</a>&nbsp;&nbsp;</td>
+ <td><a href="index59.htm">最后页</a></td>
+ </tr>
+ </table>
+                </div>
+
+                    </ul>
+                </section>
+            </div>
+        </main>
+    </div>
+
+<footer>
+    <div class="min-h-[405px] bg-no-repeat bg-cover" style="background-image: url(/pub/smxy/images/fb.png)" >
+        <div class="flex items-end justify-center h-96 pb-4">
+            <div class="mx-auto">
+                <div class="flex flex-wrap justify-center items-center space-x-12 leading-loose">
+                    <div class="">
+                        <img class="" src="/pub/smxy/images/qrcode.png">
+                    </div>
+                    <ul class="text-md lg:text-base text-white">
+                        <li>版权所有：西北农林科技大学生命学院</li>
+                        <li>地址：陕西杨凌农业高新技术产业示范区西农路22号</li>
+                        <li>邮编：712100</li>
+                        <li>主管领导：徐三友</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</footer>
+
+<script src="https://nic.nwafu.edu.cn/js/jquery.min.js"></script>
+
+<script type="text/javascript">
+    jQuery.ajax({
+        url: '/wm/api/visit/write/channel',
+        type: 'get',
+        data: {
+            siteID: '1fc3184b238049619b113072cf5b8812',
+            channelID:'1342',
+            channelName:encodeURIComponent("通知公告")
+        }
+    })
+</script>                                                                                                                                                                                                                               
+
+<script type="text/javascript">
+    jQuery.ajax({
+        url: '/wm/api/visit/write/site',
+        type: 'get',
+        data: {
+            siteID: '1fc3184b238049619b113072cf5b8812'
+        }
+    })
+</script>
+
+<script type="text/javascript">
+    jQuery.ajax({
+        url: '/wm/api/visit/write/article',
+        type: 'get',
+        data: {
+            siteID: '1fc3184b238049619b113072cf5b8812',
+            articleID:'e3cc8175231845c98082ab3df22d55a4',
+            articleName:encodeURIComponent("关于开展警示教育的通知")
+        }
+    })
+</script>
+
+</body>
+</html><!--kw9RdHLbDTH1Rntxn7eSEjONN97t5IzL4F/QwBEPtoEMuqBDJqDAKVvXvrvvJf7U2jtlQjagPJezNtt3Kg19VPt1Qc2Sy4lp54+ZSi3LOpJnCPTnk2nXu3nIu2d+ZehOdbqobjDZ0FLqG5MyFk9jWg==--><script type='text/javascript' src='../g_style/g_list.js'></script><script type='text/javascript' src='../g_style/1342_g_channel_index.js'></script><script src='/cms/web/writeLog.jsp?siteID=27&channelID=1342' async='async'></script>
+<meta name="author" content="" /><meta name="description" content="" /><meta name="keywords" content="" /><meta name="author" content="" /><meta name="description" content="" /><meta name="keywords" content="" /><meta name="ColumnName" content="通知公告" /><meta name="ColumnDescription" content="" /><meta name="ColumnKeywords" content="" /><meta name="ColumnType" content="通知公告" /><link rel='shortcut icon' href=''><script type='text/javascript' src='/publish/gPublic/all.js'></script></head><style>.selectTdClass{background-color:#edf5fa !important}.gpTable{ border-collapse:collapse;border:1px solid #000 }.gpTable td,.gpTable th{border:1px solid #000;  padding: 2px 3px;}.gpTable caption{border:1px dashed #DDD;border-bottom:0;padding:3px;text-align:center;}.gpTable th{border-top:1px solid #BBB;background-color:#F7F7F7;}.gpTable tr.firstRow th{border-top-width:2px;}.ue-table-interlace-color-single{ background-color: #fcfcfc; } .ue-table-interlace-color-double{ background-color: #f7faff; }td p{margin:0;padding:0;} th p{margin:0;padding:0;}blockquote {padding: 0 0 0 15px;margin: 0 0 18px;border-left: 5px solid #EEE;}</style>
+</body></html>

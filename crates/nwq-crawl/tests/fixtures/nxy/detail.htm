@@ -1,0 +1,504 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>西北农林科技大学农学院</title>
+<script type="text/javascript"> 
+	var browser={
+	    versions:function(){
+	        var u = navigator.userAgent, app = navigator.appVersion;
+	        return {//移动终端浏览器版本信息
+	            trident: u.indexOf('Trident') > -1, //IE内核
+	            presto: u.indexOf('Presto') > -1, //opera内核
+	            webKit: u.indexOf('AppleWebKit') > -1, //苹果、谷歌内核
+	            gecko: u.indexOf('Gecko') > -1 && u.indexOf('KHTML') == -1, //火狐内核
+	            mobile: !!u.match(/AppleWebKit.*Mobile.*/)||u.indexOf('iPad') > -1, //是否为移动终端
+	            ios: !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/), //ios终端
+	            android: u.indexOf('Android') > -1 || u.indexOf('Linux') > -1, //android终端或者uc浏览器
+	            harmony: u.indexOf('ArkWeb') > -1 && (u.indexOf('Mobile') > -1 || u.indexOf('iPad') == -1), //鸿蒙系统（排除平板）
+	            iPhone: u.indexOf('iPhone') > -1, //是否为iPhone或者QQHD浏览器
+	            iPad: u.indexOf('iPad') > -1, //是否iPad
+	            webApp: u.indexOf('Safari') == -1 //是否web应该程序，没有头部与底部
+	        };
+	    }(),
+	}
+	
+	// 判断是否为移动设备（包括鸿蒙）
+	if(browser.versions.android || browser.versions.iPhone || browser.versions.harmony){
+		var url = document.location.href ;
+		var ext = url.substr(url.lastIndexOf("."),url.length) ;
+		if(ext != null && (ext == '.htm' || ext == '.html')){
+			url = url.substr(0,url.lastIndexOf(".")) ;
+			url = url + "_mobile" + ext ;
+		}else{
+			url = url + "index_mobile.htm" ;
+		}
+		document.location = url ;
+	}
+</script>
+    <link rel="stylesheet" href="https://nxy.nwafu.edu.cn/css/v202603/style.css">
+    <script type="text/javascript" src="https://nic.nwafu.edu.cn/js/jquery-3.0.0.js"></script>
+    <script src="https://nxy.nwafu.edu.cn/js/v202603/jquery.SuperSlide.2.1.3.js"></script>
+    <script src="https://nxy.nwafu.edu.cn/js/v202603/main.js"></script>
+
+
+</head>
+<body>
+
+    <!--搜索框-->
+    <div id="searchbox">
+        <div class="searchbox">
+            <form name="dataForm" class="search" action="/cms/web/search/index.jsp" target="_blank" method="post" accept-charset="utf-8" onsubmit="document.charset='utf-8';">
+                <input name="siteID" value="35" type="hidden">
+                <input class="notxt" value="" name="query" type="text" id="keywords" placeholder="请输入关键词">
+                <input class="notxt1" name="Submit" type="submit" value="搜索" />
+            </form>
+        </div>
+    </div>
+    <!--搜索框 end-->
+
+     <!--sortbanner-->
+    <div id="sortbanner">
+        
+    </div>
+    <!--banner end-->
+
+    <!--top-->
+    <div id="top"  style="margin-top: -500px;">
+        <div class="wrap  wow fadeInUp">
+            <div class="box">
+                <div id="logo"></div>
+                <div class="right">
+                    <a href="#">English</a>
+                    <div id="searchbtn"><img src="/images/v202603/search.png" alt=""></div>
+                </div>
+            </div>
+        </div>
+        
+               <!--nav-->
+
+	<div class="navBar wow fadeInUp">
+        <ul class="nav clearfix">
+            <li class="m"><h3><a href="/" title="网站首页">网站首页</a></h3></li>
+
+
+<li class="m" id="nav1"><h3><a href="../../xygk/index.htm" title="学院概况">学院概况</a></h3>
+        <ul class="sub">
+                <li><a href="../../xygk/xyjj/index.htm">学院简介</a></li>
+                <li><a href="../../xygk/jgsz/index.htm">机构设置</a></li>
+                <li><a href="../../xygk/xrld/index.htm">现任领导</a></li>
+                <li><a href="../../xygk/lsyg/index.htm">历史沿革</a></li>
+                <li><a href="../../xygk/lxwm/index.htm">联系我们</a></li>
+        </ul>
+</li>
+<li class="m" id="nav2"><h3><a href="../../xkjs/index.htm" title="学科建设">学科建设</a></h3>
+        <ul class="sub">
+                <li><a href="../../xkjs/xkjj/index.htm">学科简介</a></li>
+                <li><a href="../../xkjs/xkjqxkfxfzr/index.htm">学科及其学科方向负责人</a></li>
+                <li><a href="../../xkjs/xkpt/index.htm">学科平台</a></li>
+        </ul>
+</li>
+<li class="m" id="nav3"><h3><a href="../../szdw/index.htm" title="师资队伍">师资队伍</a></h3>
+        <ul class="sub">
+                <li><a href="../../szdw/zjrc/index.htm">人才队伍</a></li>
+                <li><a href="../../szdw/nxx/index.htm">农学系</a></li>
+                <li><a href="../../szdw/zzkxx/index.htm">种子科学系</a></li>
+                <li><a href="../../szdw/zwkxx/index.htm">植物科学系</a></li>
+                <li><a href="../../szdw/syzx/index.htm">实验中心</a></li>
+        </ul>
+</li>
+<li class="m" id="nav4"><h3><a href="../../rcpy/index.htm" title="人才培养">人才培养</a></h3>
+        <ul class="sub">
+                <li><a href="http://nxy.nwsuaf.edu.cn/yjsjy">研究生培养</a></li>
+                <li><a href="http://nxy.nwsuaf.edu.cn/bksjy">本科生培养</a></li>
+                <li><a href="http://nxy.nwsuaf.edu.cn/crjy">成人教育</a></li>
+        </ul>
+</li>
+<li class="m" id="nav5"><h3><a href="../../yjsjy/index.htm" title="研究生培养">研究生培养</a></h3>
+        <ul class="sub">
+                <li><a href="../../yjsjy/zsxkzy/index.htm">招生专业</a></li>
+                <li><a href="../../yjsjy/pyfa/index.htm">培养方案</a></li>
+                <li><a href="../../yjsjy/dsjj/index.htm">导师名单</a></li>
+                <li><a href="../../yjsjy/glzd/index.htm">管理制度</a></li>
+                <li><a href="../../yjsjy/jxgz/index.htm">教学工作</a></li>
+                <li><a href="../../yjsjy/xzzx/index.htm">下载中心</a></li>
+        </ul>
+</li>
+<li class="m" id="nav6"><h3><a href="../../kytg/index.htm" title="科研推广">科研推广</a></h3>
+        <ul class="sub">
+                <li><a href="../../kytg/kytgxm/index.htm">科研概况</a></li>
+                <li><a href="../../kytg/kytgcg/index.htm">科研成果</a></li>
+                <li><a href="../../kytg/kypt/index.htm">科研平台</a></li>
+                <li><a href="../../kytg/kydt/index.htm">管理办法</a></li>
+                <li><a href="../../kytg/lwzz/index.htm">专著编著</a></li>
+                <li><a href="../../kytg/syzjd/index.htm">试验站（基地）</a></li>
+                <li><a href="../../kytg/zwxbshldz/index.htm">作物学博士后流动站</a></li>
+        </ul>
+</li>
+<li class="m" id="nav7"><h3><a href="../../djgz/index.htm" title="党群工作">党群工作</a></h3>
+        <ul class="sub">
+                <li><a href="../../djgz/zzjg/index.htm">党建机构</a></li>
+                <li><a href="../../djgz/djdt/index.htm">党建动态</a></li>
+                <li><a href="../../djgz/xxyd/index.htm">学习园地</a></li>
+                <li><a href="../../djgz/djybzb/index.htm">样板支部</a></li>
+        </ul>
+</li>
+<li class="m" id="nav8"><h3><a href="../../xsgz/index.htm" title="学生工作">学生工作</a></h3>
+        <ul class="sub">
+                <li><a href="../../xsgz/zzjg_xsgz/index.htm">学工概况</a></li>
+                <li><a href="../../xsgz/fdydw/index.htm">辅导员队伍</a></li>
+                <li><a href="../../xsgz/bzrdw/index.htm">班主任队伍</a></li>
+                <li><a href="../../xsgz/txzz/index.htm">团学组织</a></li>
+                <li><a href="../../xsgz/xstd/index.htm">学生天地</a></li>
+        </ul>
+</li>
+<li class="m" id="nav9"><h3><a href="../../gjjl/index.htm" title="国际交流">国际交流</a></h3>
+        <ul class="sub">
+                <li><a href="../../gjjl/gjjljj/index.htm">国际交流简介</a></li>
+                <li><a href="../../gjjl/tzggZ/index.htm">通知公告</a></li>
+                <li><a href="../../gjjl/qydt/index.htm">前沿动态</a></li>
+                <li><a href="../../gjjl/lxxm/index.htm">留学项目</a></li>
+                <li><a href="../../gjjl/fwznZ/index.htm">服务指南</a></li>
+        </ul>
+</li>
+
+
+        </ul>
+</div>
+<div class="content" style="height:0px"><!-- 内容 --></div>
+
+<script type="text/javascript">
+    jQuery(".nav").slide({ 
+            type:"menu", //效果类型
+            titCell:".m", // 鼠标触发对象
+            targetCell:".sub", // 效果对象，必须被titCell包含
+            effect:"slideDown",//下拉效果
+            delayTime:300, // 效果时间
+            triggerTime:0, //鼠标延迟触发时间
+            returnDefault:true  //返回默认状态
+        });
+</script> 
+
+        <!--nav end-->
+
+    </div>
+    <!--top end-->
+
+    <div style="clear: both;"></div>
+
+ <div id="sortmain">
+        <div class="box">
+<!--menu开始-->
+
+<style>
+    .menu_t{width: 284px; height: 93px; line-height: 93px; background: #1f7f73; color: white; 
+background: rgba(248,177,77,0.6);margin-top: -93px;
+filter:progid:DXImageTransform.Microsoft.gradient(startColorstr=#88000000,endColorstr=#88000000);
+-ms-filter: "progid:DXImageTransform.Microsoft.gradient(startColorstr=#88000000, endColorstr=#88000000)";}
+    .menu_t span{font-size: 32px; display: block; background: url(../../images/v2022/linedt.png) no-repeat left bottom; height: 78px; margin-left: 45px;}
+    .menu{  border:0px solid #ddd;  width: 284px; float: left; display: inline-block;     box-shadow: 1px 1px 10px 1px #ccc; min-height:93px;}
+    .menu h3{ height:60px; line-height:60px; border-top:1px solid #e3e3e3; background:#fff; cursor:pointer;display: block;}
+    .menu h3 a{color:#333; display: block; height: 60px; line-height: 60px !important;font:normal 18px "Microsoft YaHei";padding-left: 40px;overflow: hidden;
+white-space: nowrap;
+text-overflow: ellipsis;}
+    .menu h3 a:hover{background: #1f7f73; color: white;}
+    .menu h3.on a{background: #1f7f73; color: white;}
+    .menu h3.selected a{background: #1f7f73; color: white;}
+    .menu ul{color:#999; display:none; /* 默认都隐藏 */ }
+    .menu ul li{height: 60px; line-height: 60px; padding: 0; overflow:hidden;}
+    .menu ul li+li{border-top:1px dashed #ccc;}
+    .menu ul li a{display: block; color:#333; padding-left: 60px;}
+    .menu ul li a.selected{background: #1f7f73; color: white;}
+    .menu ul li a:hover{background: #1f7f73; color:white;}
+    .menu ul li:hover{border-top:1px solid #1f7f73;}
+    .menu ul li:hover
+
+    </style>
+<div class="menu">
+            <div class="menu_t"><span>新闻中心</span></div>
+
+    	
+      
+		       <h3 class="selected"><a href="index.htm"  title="通知公告">通知公告</a></h3>
+               <ul></ul>
+		       <h3><a href="../xydt/index.htm"  title="学院动态">学院动态</a></h3>
+               <ul></ul>
+            
+
+
+</div>
+
+
+
+
+<script type="text/javascript">
+                    jQuery(".menu").slide({
+                        titCell:"h3", //鼠标触发对象
+                        targetCell:"ul", //与titCell一一对应，第n个titCell控制第n个targetCell的显示隐藏
+                        effect:"slideDown", //targetCell下拉效果
+                        delayTime:300 , //效果时间
+                        triggerTime:50, //鼠标延迟触发时间（默认150）
+                        defaultPlay:false,//默认是否执行效果（默认true）
+                        returnDefault:true //鼠标从.sideMen移走后返回默认状态（默认false）
+                        });
+                </script>
+<!--menu结束-->
+
+
+            <!--sortcontent-->
+            <dl id="sortcontent">
+                <dt><div id="navbar">当前位置：             <a href="../../index.htm">首页</a>»
+             <a href="../index.htm">新闻中心</a>»
+    通知公告
+</div><span>通知公告</span></dt>
+                <dd>
+                    <div class="article">
+                        <h2 class="t">农学院2027年博士研究生“申请-审核制”招生工作实施细则</h2>
+                        <div class="info">作者：　　<!--来源：　　-->发布日期：2026-11-24　　浏览次数：<span id="visit_count"><script src="/wm/api/visit/get/article?siteID=f032106e23a94ee9a801aac07a6ba360&articleID=ea484061d1fb43449d9ad4ba4682e6ba" async></script><span></div>
+	<p><br></p> 
+<p style="text-align: center;"> <iframe id="iframe0" src="../../pdf_view/viewer.html" data-src="../../docs/2026-11/0c5afafbf018410983fbdf40ae84f9d3.pdf" align="center" scrolling="no" frameborder="0" width="100%" height="680px"></iframe></p> 
+<p><br></p> 
+<p><br></p> 
+
+<div id='fujian'>
+<span>相关附件：</span>
+<ul>
+<li><img src="/pub/xxgcxy/images/attach.gif" alt=""><a href="../../docs//2026-11/0309f75c9cee4604bb1d8ec0a2efa6e9.pdf" target="_blank">附件1-西北农林科技大学报考攻读博士学位研究生思想政治品德考核表.pdf</a></li>
+<li><img src="/pub/xxgcxy/images/attach.gif" alt=""><a href="../../docs//2026-11/f40ae775017d44ecad26bae69f42d1f8.pdf" target="_blank">附件2-攻读西北农林科技大学博士研究生推荐意见书.pdf</a></li>
+<li><img src="/pub/xxgcxy/images/attach.gif" alt=""><a href="../../docs//2026-11/6e483a9ca3cf4d1282fa75511f706204.doc" target="_blank">附件3-研究计划书.doc</a></li>
+<li><img src="/pub/xxgcxy/images/attach.gif" alt=""><a href="../../docs//2026-11/9d6962a99a8c448f8be07f5db2302458.pdf" target="_blank">附件4-体检表.pdf</a></li>
+<li><img src="/pub/xxgcxy/images/attach.gif" alt=""><a href="../../docs//2026-11/cefa0b56fdd34463b1c523687d070e3b.pdf" target="_blank">附件5-西北农林科技大学博士研究生报名材料清单.pdf</a></li>
+</ul>
+</div>
+
+<!--编辑和终审 begin-->
+<div style="width:100%;line-height:30px;text-align:right;">
+</div>
+<!--编辑和终审 end-->
+                    </div>
+
+
+                    <div style="clear: both;"></div>
+                </dd>
+            </dl>
+
+            <div style="clear: both;"></div>
+            <!--sortcontent end-->
+        </div>
+    </div>
+
+
+<!--footer begin-->
+    <div id="footer">
+        <div class="box">
+            <div class="up">
+                <div id="foot1" class="foot">
+                    <span>校友</span>
+                    <ul>
+                        <li><a href="https://nxy.nwafu.edu.cn/qzzz/xyk/index.htm">校友会</a></li>
+                        <li><a href="#">捐赠</a></li>
+                    </ul>
+                </div>
+                <div id="foot2" class="foot">
+                    <span>教职工</span>
+                    <ul>
+                        <li><a href="https://nxy.nwafu.edu.cn/rczp/index.htm">招聘</a></li>
+                        <li><a href="http://nxy.nwafu.cn/" target="_blank">会议室预约</a></li>
+                        
+                    </ul>
+                </div>
+                <div id="foot3" class="foot">
+                    <span>学生</span>
+                    <ul>
+                        <li><a href="#">院团委</a></li>
+                        <li><a href="#">院学生会</a></li>
+                        <li><a href="https://nxy.nwafu.edu.cn/xsgz/xstd/index.htm">学生天地</a></li>
+                        <li><a href="https://nxy.nwafu.edu.cn/zszl/bkszs/index.htm">招生</a></li>
+                        <li><a href="https://nxy.nwafu.edu.cn/jyzd/jyxx/index.htm">就业</a></li>
+                    </ul>
+                </div>
+<style>
+/* 遮罩层 */
+.modal-mask {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  z-index: 999;
+  align-items: center;
+  justify-content: center;
+}
+/* 弹窗盒子 */
+.modal-box {
+  background: #fff;
+  padding: 32px 40px;
+  border-radius: 12px;
+  min-width: 320px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+.modal-box p {
+  font-size: 16px;
+  color: #333;
+  margin:0 0 24px;
+}
+/* 关闭按钮 */
+.modal-close {
+  display: block;
+  margin-left: auto;
+  padding: 8px 18px;
+  border: none;
+  background: #2374d1;
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size:14px;
+}
+.modal-close:hover{
+  background:#1b5fa9;
+}
+/* 链接按钮样式 */
+.email-link {
+  display: inline-block;
+  margin-right: 20px;
+  font-size:16px;
+  color:#2374d1;
+  cursor:pointer;
+}
+</style>
+
+                <div id="foot4" class="foot">
+                    <span>反馈</span>
+                    <ul>
+                        <li><a href="javascript:;" class="email-link" data-email="院长邮箱：nxy@nwafu.edu.cn">院长邮箱</a></li>
+                        <li><a href="javascript:;" class="email-link" data-email="书记邮箱：nxydw@nwafu.edu.cn">书记邮箱</a></li>
+                        <li><a href="https://st2338424.huoban.com/table_share?share_id=1255388&secret=Em9dAeAQ318vwvWM9AMEel1m8vj10eUEmElwEj8c&table_share_id=110289">安全维护</a></li>
+                    </ul>
+                </div>
+
+<!-- 弹窗结构 -->
+<div class="modal-mask" id="modal">
+  <div class="modal-box">
+    <p id="modalText"></p>
+    <button class="modal-close" id="closeModal">关闭</button>
+  </div>
+</div>
+
+<script>
+const emailLinks = document.querySelectorAll('.email-link');
+const modal = document.getElementById('modal');
+const modalText = document.getElementById('modalText');
+const closeBtn = document.getElementById('closeModal');
+
+// 打开弹窗，填入对应邮箱文字
+emailLinks.forEach(item=>{
+  item.onclick = function(e){
+    e.preventDefault();
+    modalText.innerText = this.dataset.email;
+    modal.style.display = 'flex';
+  }
+})
+
+// 关闭弹窗
+closeBtn.onclick = function(){
+  modal.style.display = 'none';
+}
+// 点击遮罩空白处也关闭弹窗
+modal.onclick = function(e){
+  if(e.target === modal){
+    modal.style.display = 'none';
+  }
+}
+</script>
+                <div id="foot5" class="foot">
+                    <span>特别推荐</span>
+                    <ul>
+                        <li><a href="http://xbnyxb.alljournals.cn/" target="_blank">西北农业学报</a></li>
+                        <li><a href="http://mlzwxb.alljournals.ac.cn/mlzwxb/ch/index.aspx" target="_blank">麦类作物学报</a></li>
+                        <li><a href="https://gac.nwsuaf.edu.cn/" target="_blank">中英绿色农业中心</a></li>
+                        <li><a href="http://www.mgcic.com/" target="_blank">中国小杂粮</a></li>
+                        <li><a href="https://nageb.nwsuaf.edu.cn/" target="_blank">全国农业专业学位研究生<br>实践教育示范基地</a></li>
+                        <li><a href="#" target="_blank" ></a></li>
+                    </ul>
+                </div>
+                <div id="foot6" class="foot">
+                    <span>联系我们</span>
+                    <ul>
+                        <li>地址： 中国 杨凌 邰城路3号</li>
+                        <li>邮编： 712100</li>
+                        <li>综合办公室： 029-87082845</li>
+                        <li>主管领导： 韩新辉</li>
+                        <li>网管员： 王磊</li>
+                    </ul>
+                </div>
+                <div id="foot7" class="foot">
+                    <span>微信平台"后稷有人"</span>
+                    <div id="wx"></div>
+                </div>
+            </div>
+            <div class="down">
+                <p>版权所有　西北农林科技大学农学院　<a href="https://nxy.nwsuaf.edu.cn/xygk/xyjj/327091.htm" target="_blank">我们的位置</a>　<!--您好，您是第<script src="/wm/api/visit/get/site?siteID=f032106e23a94ee9a801aac07a6ba360" ></script>位访客</p>-->
+            </div>
+        </div>
+    </div>
+    
+
+<script type="text/javascript">
+	jQuery.ajax({
+		url: '/wm/api/visit/write/channel',
+		type: 'get',
+		data: {
+			siteID: 'f032106e23a94ee9a801aac07a6ba360',
+			channelID:'2565',
+			channelName:encodeURIComponent("通知公告")
+		}
+	})
+</script>
+
+<script type="text/javascript">
+	jQuery.ajax({
+		url: '/wm/api/visit/write/site',
+		type: 'get',
+		data: {
+			siteID: 'f032106e23a94ee9a801aac07a6ba360'
+		}
+	})
+</script>
+<span id="arcName" style="display:none;">农学院2027年博士研究生“申请-审核制”招生工作实施细则</span>
+<script type="text/javascript">
+ var articleName = document.getElementById("arcName").innerText;
+	jQuery.ajax({
+		url: '/wm/api/visit/write/article',
+		type: 'get',
+		data: {
+			siteID: 'f032106e23a94ee9a801aac07a6ba360',
+			articleID:'ea484061d1fb43449d9ad4ba4682e6ba',
+			articleName:encodeURIComponent(articleName)
+		}
+	})
+</script><script type='text/javascript' src='../../g_style/g_article.js'></script><link rel='stylesheet' href='/publish/gPublic/all.css'><script src='/cms/web/writeLog.jsp?siteID=35&channelID=2565&contentID=ea484061d1fb43449d9ad4ba4682e6ba' async='async'></script><style type="text/css">
+    .divPlayerImgResponsive{max-width: 480px;overflow: hidden;position: relative;margin: 15px auto;}
+    .divPlayerResponsive2{text-align:center;max-width: 480px;overflow: hidden;position: relative;margin: 15px auto;}
+    .divPlayerResponsive2 video{width:100%;height: auto;}
+    .article i.iconfont{font-style: normal;}
+</style>
+<script type="text/javascript">
+    //2025-09-18 20:04:23
+    if (typeof jQuery == 'undefined') {
+        var myScript= document.createElement("script");
+        myScript.type = "text/javascript";
+        myScript.src="/publish/gpowersoft/js/jquery-3.5.1.min.js";
+        document.head.appendChild(myScript);
+    }
+</script>
+<script src="/publish/gpowersoft/js/videojs-ie8.min.js"></script>
+<script src="/publish/gpowersoft/js/video.js"></script>
+<script src="/publish/gpowersoft/js/videojs-flash.min.js"></script>
+<script src="/publish/gpowersoft/js/share-video-player.js"></script>
+<link href="/publish/gpowersoft/css/video-js-default.css" rel="stylesheet" type="text/css"/>
+<meta name="author" content="" /><meta name="description" content="" /><meta name="keywords" content="" /><meta name="author" content="" /><meta name="description" content="" /><meta name="keywords" content="" /><meta name="author" content="" /><meta name="description" content="" /><meta name="keywords" content="" /><meta name="ColumnName" content="通知公告" /><meta name="ColumnDescription" content="" /><meta name="ColumnKeywords" content="" /><meta name="ColumnType" content="通知公告" /><meta name="author" content="null" /><meta name="description" content="null" /><meta name="keywords" content="null" /><meta name="ArticleTitle" content="农学院2027年博士研究生“申请-审核制”招生工作实施细则" /><meta name="PubDate" content="2026-11-24 11:56:00" /><meta name="ContentSource" content="null" /><meta name="Image" content="null" /><meta name="Url" content="null" /><link rel='shortcut icon' href=''><script type='text/javascript' src='/publish/gPublic/all.js'></script></head><style>.selectTdClass{background-color:#edf5fa !important}.gpTable{ border-collapse:collapse;border:1px solid #000 }.gpTable td,.gpTable th{border:1px solid #000;  padding: 2px 3px;}.gpTable caption{border:1px dashed #DDD;border-bottom:0;padding:3px;text-align:center;}.gpTable th{border-top:1px solid #BBB;background-color:#F7F7F7;}.gpTable tr.firstRow th{border-top-width:2px;}.ue-table-interlace-color-single{ background-color: #fcfcfc; } .ue-table-interlace-color-double{ background-color: #f7faff; }td p{margin:0;padding:0;} th p{margin:0;padding:0;}blockquote {padding: 0 0 0 15px;margin: 0 0 18px;border-left: 5px solid #EEE;}</style>
+</body></html>

@@ -20,6 +20,24 @@ body = ".article, .article2, .art-body"
 info = ".article_author, .info, .art-meta"
 strip = "h2.t, .info, #fujian"
 
+[preset.sort]               # ".sort_rightcont" CMS template: list li/span.date, detail h1 + h2 meta + .cont
+item = ".sort_rightcont li"
+link = "a[href]"
+date = "span"
+page = "index{n}.htm"
+body = ".cont"
+info = ".sort_rightcont2 h2"
+strip = "h1, h2, .line, .Annex"
+
+[preset.tw]                 # Tailwind template: #list-content > div > h3 a + span[YYYY-MM-DD]
+item = "#list-content > div"
+link = "h3 a[href]"
+date = "span"
+page = "index{n}.htm"
+body = "#content"
+info = "#article_meta"
+strip = "#article_title, #article_meta, #attachment"
+
 [[source]]
 id = "school"
 name = "学校通知公告"
@@ -36,8 +54,284 @@ list = "https://jiaowu.nwsuaf.edu.cn/tzggB/index.htm"
 preset = "span-date"
 
 [[source]]
+id = "yjshy"
+name = "研究生院"
+kind = "department"
+list = "https://yjshy.nwafu.edu.cn/tzgg/index.htm"
+preset = "sort"
+
+[[source]]
+id = "gs"
+name = "后勤管理服务处"
+kind = "department"
+list = "https://gs.nwafu.edu.cn/tzggB/index.htm"
+preset = "span-date"
+item = "ul#list-content > li"
+date = ".date-card"
+title = "h3"
+
+[[source]]
+id = "job"
+name = "就业指导中心"
+kind = "department"
+list = "https://job.nwafu.edu.cn/xwgg/tzgg/index.htm"
+preset = "span-date"
+
+[[source]]
+id = "xuegong"
+name = "学生工作部（学生处）"
+kind = "department"
+list = "https://xuegong.nwafu.edu.cn/tzgg/index.htm"
+preset = "tw"
+item = "#list-content > a"
+link = "a[href]"
+date = ".w-16"
+title = "h3"
+
+[[source]]
+id = "54youth"
+name = "校团委"
+kind = "department"
+list = "https://54youth.nwafu.edu.cn/twsy/tzgg/index.htm"
+preset = "span-date"
+item = "ul.leading-loose li"
+body = "#content"
+info = "h2"
+
+[[source]]
+id = "gjc"
+name = "国际合作与交流处"
+kind = "department"
+list = "https://gjc.nwafu.edu.cn/tzgg/index.htm"
+preset = "sort"
+
+[[source]]
+id = "zhshw"
+name = "本科招生网"
+kind = "department"
+list = "https://zhshw.nwafu.edu.cn/zszn/zsdt/index.htm"
+preset = "span-date"
+
+[[source]]
+id = "nxy"
+name = "农学院"
+kind = "college"
+list = "https://nxy.nwafu.edu.cn/xytz/tzgg_xwzx/index.htm"
+preset = "span-date"
+
+[[source]]
+id = "ppc"
+name = "植物保护学院"
+kind = "college"
+list = "https://ppc.nwafu.edu.cn/tzgg/index.htm"
+preset = "span-date"
+
+[[source]]
+id = "yyxy"
+name = "园艺学院"
+kind = "college"
+list = "https://yyxy.nwafu.edu.cn/tzgg/index.htm"
+preset = "sort"
+
+[[source]]
+id = "dkxy"
+name = "动物科技学院"
+kind = "college"
+list = "https://dkxy.nwafu.edu.cn/tzgg/index.htm"
+preset = "span-date"
+item = "#list-content > li"
+date = ".meta span"
+title = ".tt"
+body = "#content"
+info = "#article_meta"
+
+[[source]]
+id = "cga"
+name = "草业与草原学院"
+kind = "college"
+list = "https://cga.nwafu.edu.cn/xxfbB/tzggB/index.htm"
+preset = "sort"
+
+[[source]]
+id = "dyxy"
+name = "动物医学院"
+kind = "college"
+list = "https://dyxy.nwafu.edu.cn/tzgg/index.htm"
+preset = "span-date"
+item = "ul.leading-12 > li"
+body = "#article"
+info = "article > div.text-center"
+
+[[source]]
+id = "cf"
+name = "林学院"
+kind = "college"
+list = "https://cf.nwafu.edu.cn/tzgg/index.htm"
+preset = "sort"
+
+[[source]]
+id = "ylxy"
+name = "风景园林艺术学院"
+kind = "college"
+list = "https://ylxy.nwafu.edu.cn/tzgg/index.htm"
+preset = "tw"
+item = "#list-content-figma > div"
+
+[[source]]
+id = "zhxy"
+name = "资源环境学院"
+kind = "college"
+list = "https://zhxy.nwafu.edu.cn/tzgg/index.htm"
+preset = "sort"
+
+[[source]]
+id = "iswc"
+name = "水土保持科学与工程学院"
+kind = "college"
+list = "https://iswc.cas.cn/xwdt/tzgg_171981/index.html"
+preset = "span-date"
+item = "ul#content > li"
+page = "index_{n}.html"
+body = ".trs_editor_view"
+info = ".gl_xq_ly"
+
+[[source]]
+id = "sjxy"
+name = "水利与建筑工程学院"
+kind = "college"
+list = "https://sjxy.nwafu.edu.cn/tzggB/index.htm"
+preset = "sort"
+
+[[source]]
+id = "cmee"
+name = "机械与电子工程学院"
+kind = "college"
+list = "https://cmee.nwafu.edu.cn/xwzx/xytz/index.htm"
+preset = "tw"
+
+[[source]]
 id = "cie"
 name = "信息工程学院"
 kind = "college"
 list = "https://cie.nwafu.edu.cn/dtytz/tzgg/index.htm"
 preset = "span-date"
+
+[[source]]
+id = "air"
+name = "人工智能与机器人学院"
+kind = "college"
+list = "https://air.nwafu.edu.cn/tzgg/index.htm"
+preset = "span-date"
+
+[[source]]
+id = "food"
+name = "食品科学与工程学院"
+kind = "college"
+list = "https://food.nwafu.edu.cn/zhdt/xytz/index.htm"
+preset = "sort"
+
+[[source]]
+id = "wine"
+name = "葡萄酒学院"
+kind = "college"
+list = "https://wine.nwafu.edu.cn/xydt/tzgg/xytzgg/index.htm"
+preset = "span-date"
+item = "ul.leading-loose li"
+body = "#content"
+info = "h4"
+
+[[source]]
+id = "life"
+name = "生命科学学院"
+kind = "college"
+list = "https://life.nwafu.edu.cn/tzgg/index.htm"
+preset = "span-date"
+item = "ul.leading-loose li"
+body = "article"
+info = "div.text-gray-700"
+strip = "h1, .leading-8"
+
+[[source]]
+id = "lxy"
+name = "理学院"
+kind = "college"
+list = "https://lxy.nwafu.edu.cn/tzggxy/index.htm"
+preset = "sort"
+
+[[source]]
+id = "hxyyxy"
+name = "化学与药学院"
+kind = "college"
+list = "https://hxyyxy.nwafu.edu.cn/tzggxyB/index.htm"
+preset = "tw"
+
+[[source]]
+id = "cem"
+name = "经济管理学院"
+kind = "college"
+list = "https://cem.nwafu.edu.cn/tzgg/index.htm"
+preset = "sort"
+
+[[source]]
+id = "ch"
+name = "人文社会发展学院"
+kind = "college"
+list = "https://ch.nwafu.edu.cn/tzgg/index.htm"
+preset = "span-date"
+
+[[source]]
+id = "iipe"
+name = "马克思主义学院"
+kind = "college"
+list = "https://iipe.nwafu.edu.cn/xxfw/tzgg/index.htm"
+preset = "sort"
+
+[[source]]
+id = "fld"
+name = "语言文化学院"
+kind = "college"
+list = "https://fld.nwafu.edu.cn/tzgg/index.htm"
+preset = "sort"
+
+[[source]]
+id = "is"
+name = "国际学院"
+kind = "college"
+list = "https://is.nwafu.edu.cn/tzgg/index.htm"
+preset = "sort"
+
+[[source]]
+id = "mc"
+name = "梅西学院"
+kind = "college"
+list = "https://mc.nwafu.edu.cn/xxfb/tzgg/index.htm"
+preset = "card"
+item = "ul.plist li"
+link = "a.prow"
+date = ".prow__date"
+title = ".prow__ttl"
+body = ".art__body"
+info = ".art__meta"
+strip = ".art__files"
+
+[[source]]
+id = "tyb"
+name = "体育部"
+kind = "college"
+list = "https://tyb.nwafu.edu.cn/tzgg/index.htm"
+preset = "sort"
+
+[[source]]
+id = "cjxy"
+name = "继续教育学院"
+kind = "college"
+list = "https://cjxy.nwafu.edu.cn/tzgg/index.htm"
+preset = "span-date"
+item = "ul.list li"
+
+[[source]]
+id = "zhsz"
+name = "综合素质教育学院"
+kind = "college"
+list = "https://zhsz.nwafu.edu.cn/tzgg/index.htm"
+preset = "sort"

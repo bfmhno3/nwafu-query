@@ -1,0 +1,331 @@
+
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>西北农林科技大学生命科学学院</title>
+    <script type="module" crossorigin src="/pub/smxy/assets/main-DDJGvEKp.js"></script>
+    <link rel="stylesheet" crossorigin href="/pub/smxy/assets/main-DJKGoaub.css">
+</head>
+
+<body>
+<header x-data="{ showMenu: false }" class="bg-gradient-to-r from-green-500 to-green-300">
+
+    <div class="container mx-auto ">
+
+        <div class="flex justify-between items-center py-4 lg:py-12 lg:px-20">
+
+            <button @click="showMenu = ! showMenu"
+                    class="flex-none mr-4 lg:hidden border-0 rounded-md border-2 w-8 h-8">
+                <svg xmlns="http://www.w3.org/2000/svg" id="menu-button" class="cursor-pointer block fill-white"
+                     viewBox="0 0 24 24" stroke="currentColor">
+                    <path  stroke-width="2" d="M4 6h16M4 12h16M4 18h16"  />
+                </svg>
+            </button>
+
+            <a id="logo" href="#" class="lg:w-7/12">
+                <img class="" src="/pub/smxy/images/logo.png" srcset="/pub/smxy/images/logo@2x.png 2x,/pub/smxy/images/logo@3x.png 3x,">
+            </a>
+
+            <div class="hidden lg:block">
+                <div class="flex py-2 justify-end ">
+                    <div class="flex justify-center items-center">
+                        <a href="https://www.nwafu.edu.cn" class="mr-4 text-white">学校首页</a>
+                        <form class="flex items-center  border border-gray-400 rounded-md" action="/cms/web/search/index.jsp"  method="post">
+                            <input type ="hidden" name="siteID" value="27" >
+                            <input type="hidden" name="searchScope" value="1" />
+                            <input type="text" placeholder="搜索" name="query" class="bg-transparent px-4 py-2 text-black focus:outline-none"/>
+                            <button class="px-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-5 h-5 text-white">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19a8 8 0 100-16 8 8 0 000 16zm5-5l4 4"/>
+                                </svg>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <nav x-show="showMenu" class="lg:hidden ">
+            <div class="grid grid-cols-1">
+
+                <div class="relative" x-data="{ $channel.path: false }" @mouseover="$channel.path = true" @mouseout="$channel.path = false">
+                    <a href="../index.htm"
+                       class="block  text-center px-4 bg:px-4 py-3 text-gray-500 hover:bg-green-500 hover:text-white">
+                        首页
+                    </a>
+                </div>
+                <div class="relative" x-data="{ $channel.path: false }" @mouseover="$channel.path = true" @mouseout="$channel.path = false">
+                    <a href="../xygk/xyjj/index.htm"
+                       class="block  text-center px-4 bg:px-4 py-3 text-gray-500 hover:bg-green-500 hover:text-white">
+                        学院概况
+                    </a>
+                </div>
+
+                <div class="relative" x-data="{ $channel.path: false }" @mouseover="$channel.path = true" @mouseout="$channel.path = false">
+                    <a href="../szdw/js2/index.htm"
+                       class="block  text-center px-4 bg:px-4 py-3 text-gray-500 hover:bg-green-500 hover:text-white">
+                        师资队伍
+                    </a>
+                </div>
+                <div class="relative" x-data="{ $channel.path: false }" @mouseover="$channel.path = true" @mouseout="$channel.path = false">
+                    <a href="../bksjy/zysz/index.htm"
+                       class="block  text-center px-4 bg:px-4 py-3 text-gray-500 hover:bg-green-500 hover:text-white">
+                        本科生教育
+                    </a>
+                </div>
+                <div class="relative" x-data="{ $channel.path: false }" @mouseover="$channel.path = true" @mouseout="$channel.path = false">
+                    <a href="../yjsjy/zyjd/index.htm"
+                       class="block  text-center px-4 bg:px-4 py-3 text-gray-500 hover:bg-green-500 hover:text-white">
+                        研究生教育
+                    </a>
+                </div>
+                <div class="relative" x-data="{ $channel.path: false }" @mouseover="$channel.path = true" @mouseout="$channel.path = false">
+                    <a href="../kxyj/kydt/index.htm"
+                       class="block  text-center px-4 bg:px-4 py-3 text-gray-500 hover:bg-green-500 hover:text-white">
+                        科学研究
+                    </a>
+                </div>
+                <div class="relative" x-data="{ $channel.path: false }" @mouseover="$channel.path = true" @mouseout="$channel.path = false">
+                    <a href="../xsgz/xgdw/index.htm"
+                       class="block  text-center px-4 bg:px-4 py-3 text-gray-500 hover:bg-green-500 hover:text-white">
+                        学生工作
+                    </a>
+                </div>
+                <div class="relative" x-data="{ $channel.path: false }" @mouseover="$channel.path = true" @mouseout="$channel.path = false">
+                    <a href="../dwgz/zzjg/index.htm"
+                       class="block  text-center px-4 bg:px-4 py-3 text-gray-500 hover:bg-green-500 hover:text-white">
+                        党群工作
+                    </a>
+                </div>
+                <div class="relative" x-data="{ $channel.path: false }" @mouseover="$channel.path = true" @mouseout="$channel.path = false">
+                    <a href="../xyzc/xydt/index.htm"
+                       class="block  text-center px-4 bg:px-4 py-3 text-gray-500 hover:bg-green-500 hover:text-white">
+                        校友之窗
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+</header>
+
+
+<nav class="hidden sticky top-0 z-10  lg:block bg-[#F3FEF6]">
+    <div class="container mx-auto lg:px-20">
+        <div class="grid grid-cols-9 text-lg font-bold">
+            <div class="relative">
+                <a href="../index.htm" class="block text-center px-4 bg:px-4 py-3 text-gray-500 hover:bg-green-500 hover:text-white ">
+                    首页
+                </a>
+            </div>
+
+            <div class="relative" x-data="{ $channel.path: false }" @mouseover="$channel.path = true" @mouseout="$channel.path = false">
+                <a href="../xygk/xyjj/index.htm"
+                   class="block  text-center px-4 bg:px-4 py-3 text-gray-500 hover:bg-green-500 hover:text-white">
+                    学院概况
+                </a>
+            </div>
+
+            <div class="relative" x-data="{ $channel.path: false }" @mouseover="$channel.path = true" @mouseout="$channel.path = false">
+                <a href="../szdw/js2/index.htm"
+                   class="block  text-center px-4 bg:px-4 py-3 text-gray-500 hover:bg-green-500 hover:text-white">
+                    师资队伍
+                </a>
+            </div>
+            <div class="relative" x-data="{ $channel.path: false }" @mouseover="$channel.path = true" @mouseout="$channel.path = false">
+                <a href="../bksjy/zysz/index.htm"
+                   class="block  text-center px-4 bg:px-4 py-3 text-gray-500 hover:bg-green-500 hover:text-white">
+                    本科生教育
+                </a>
+            </div>
+            <div class="relative" x-data="{ $channel.path: false }" @mouseover="$channel.path = true" @mouseout="$channel.path = false">
+                <a href="../yjsjy/zyjd/index.htm"
+                   class="block  text-center px-4 bg:px-4 py-3 text-gray-500 hover:bg-green-500 hover:text-white">
+                    研究生教育
+                </a>
+            </div>
+            <div class="relative" x-data="{ $channel.path: false }" @mouseover="$channel.path = true" @mouseout="$channel.path = false">
+                <a href="../kxyj/kydt/index.htm"
+                   class="block  text-center px-4 bg:px-4 py-3 text-gray-500 hover:bg-green-500 hover:text-white">
+                    科学研究
+                </a>
+            </div>
+            <div class="relative" x-data="{ $channel.path: false }" @mouseover="$channel.path = true" @mouseout="$channel.path = false">
+                <a href="../xsgz/xgdw/index.htm"
+                   class="block  text-center px-4 bg:px-4 py-3 text-gray-500 hover:bg-green-500 hover:text-white">
+                    学生工作
+                </a>
+            </div>
+            <div class="relative" x-data="{ $channel.path: false }" @mouseover="$channel.path = true" @mouseout="$channel.path = false">
+                <a href="../dwgz/zzjg/index.htm"
+                   class="block  text-center px-4 bg:px-4 py-3 text-gray-500 hover:bg-green-500 hover:text-white">
+                    党群工作
+                </a>
+            </div>
+            <div class="relative" x-data="{ $channel.path: false }" @mouseover="$channel.path = true" @mouseout="$channel.path = false">
+                <a href="../xyzc/xydt/index.htm"
+                   class="block  text-center px-4 bg:px-4 py-3 text-gray-500 hover:bg-green-500 hover:text-white">
+                    校友之窗
+                </a>
+            </div>
+
+        </div>
+    </div>
+</nav><style>
+
+.leading-loose  p img{    display: inline;}
+</style>
+
+
+    <div class="">
+        <img src="/pub/smxy/images/2025/b-1.png" class="w-full min-h-[200px] lg:max-h-[370px]">
+    </div>
+    <div class="bg-no-repeat bg-bottom" style="background-image: url('/pub/smxy/images/2025/bg-1.png');">
+        <main class="container mx-auto -mt-14 lg:-mt-28 ">
+            <div class="flex flex-wrap">
+                <aside class="w-full lg:w-1/5 px-4 lg:py-8">
+                    <div class="">
+                        <h2
+                                class="px-12 py-4 lg:py-6 text-xl lg:text-2xl font-semibold text-center text-white bg-green-500/80">
+                              首页
+                        </h2>
+                        <ul class="grid grid-cols-1 divide-y divide-solid bg-gray-200/30   divide-gray-300/40">
+							<li><a href="../zhxw/index.htm" class="block p-4 text-lg hover:bg-gray-300 hover:text-white text-center">学院新闻</a></li>
+							<li><a href="index.htm" class="block p-4 text-lg hover:bg-gray-300 hover:text-white text-center">通知公告</a></li>
+                        </ul>
+                    </div>
+                </aside>
+                <section class="w-full lg:w-4/5 p-4 lg:p-12">
+                    <div class="text-right text-sm lg:pt-8 lg:px-8 lg:mb-8 text-white">
+                        您现在所在的位置：              <a href="../index.htm">首页</a>&raquo;
+    通知公告
+
+                    </div>
+                    <h1 class="text-2xl text-center font-medium py-4 text-blue-700">生命科学学院关于开展2026年度筑梦奖学金评定工作的通知</h1>
+					<div class="mb-8 text-gray-700 text-sm text-center">        发布日期：2026-12-11   浏览次数：
+<span id="visit_count"><script src="/wm/api/visit/get/article?siteID=1fc3184b238049619b113072cf5b8812&articleID=62b7458d73c044679435f725fc9752dc" async></script></span></div>
+                    <article class="leading-loose text-lg lg:px-10 py-4 space-y-4">
+                          <p style="text-indent: 0em;">各学生班：</p> 
+<p style="text-indent: 2em;">根据相关工作安排，学院将开展2026年度筑梦奖学金评定工作，现就有关事项通知如下：</p> 
+<p style="text-indent: 2em;">一、申请条件</p> 
+<p style="text-indent: 2em;">（一）热爱祖国，拥护中国共产党的领导，遵守宪法和法律，遵守学校规章制度；</p> 
+<p style="text-indent: 2em;">（二）诚实守信，道德品质优良；</p> 
+<p style="text-indent: 2em;">（三）在校期间学习成绩优良，学业成绩和素测成绩排名均位于专业前50%；</p> 
+<p style="text-indent: 2em;">（四）经学校认定的本年度家庭经济困难本科生；</p> 
+<p style="text-indent: 2em;">（五）本年度获国家开发银行承办的国家助学贷款；</p> 
+<p style="text-indent: 2em;">（六）同一学年内，未获得国家奖学金或国家励志奖学金。</p> 
+<p style="text-indent: 2em;">二、奖励标准及名额</p> 
+<p style="text-indent: 2em;">本次计划奖励2名，奖励标准为每人4000元。</p> 
+<p style="text-indent: 2em;">三、评选程序</p> 
+<p style="text-indent: 2em;">（一）个人申请（12月11日至12月14日）</p> 
+<p style="text-indent: 2em;">学生本人向所在学院提交下列材料：</p> 
+<p style="text-indent: 2em;">1.纸质版《附件1：筑梦奖学金申请表》2份，双面打印、本人签字；</p> 
+<p style="text-indent: 2em;">2.电子版《附件2：筑梦奖学金名单汇总表》发送至各年级辅导员处。</p> 
+<p style="text-indent: 2em;">（二）学院初评及公示（12月15日至12月17日）</p> 
+<p style="text-indent: 2em;">学院审核申请材料，确定推荐名单并在学院范围内公示。</p> 
+<p style="text-indent: 2em;">（三）学校复核及公示</p> 
+<p style="text-indent: 2em;">学院公示无异议后，将《附件2：筑梦奖学金名单汇总表》及学生申请材料报学生资助管理中心复核。</p> 
+<p style="text-indent: 2em;"><br></p> 
+<p style="text-indent: 2em; text-align: right;">生命科学学院</p> 
+<p style="text-indent: 2em; text-align: right;">2026年12月11日</p>
+
+						 <div class="leading-8">
+								<h3 class="text-lg font-bold">相关附件</h3>
+								<ul class="">
+									<li ><a href="../docs//2026-12/2317a3ca55f74cfeb0386ef35d4b8dac.doc" target="_blank" class="">附件1：筑梦奖学金申请表.doc</a></li>
+									<li ><a href="../docs//2026-12/3f5baf3a3b8a40d6aeea0f0a5ff1db85.xls" target="_blank" class="">附件2：筑梦奖学金名单汇总表.xls</a></li>
+								</ul>
+						</div>
+                    </article>
+                </section>
+            </div>
+        </main>
+    </div>
+
+
+
+
+<footer>
+    <div class="min-h-[405px] bg-no-repeat bg-cover" style="background-image: url(/pub/smxy/images/fb.png)" >
+        <div class="flex items-end justify-center h-96 pb-4">
+            <div class="mx-auto">
+                <div class="flex flex-wrap justify-center items-center space-x-12 leading-loose">
+                    <div class="">
+                        <img class="" src="/pub/smxy/images/qrcode.png">
+                    </div>
+                    <ul class="text-md lg:text-base text-white">
+                        <li>版权所有：西北农林科技大学生命学院</li>
+                        <li>地址：陕西杨凌农业高新技术产业示范区西农路22号</li>
+                        <li>邮编：712100</li>
+                        <li>主管领导：徐三友</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</footer>
+
+<script src="https://nic.nwafu.edu.cn/js/jquery.min.js"></script>
+
+<script type="text/javascript">
+    jQuery.ajax({
+        url: '/wm/api/visit/write/channel',
+        type: 'get',
+        data: {
+            siteID: '1fc3184b238049619b113072cf5b8812',
+            channelID:'1342',
+            channelName:encodeURIComponent("通知公告")
+        }
+    })
+</script>                                                                                                                                                                                                                               
+
+<script type="text/javascript">
+    jQuery.ajax({
+        url: '/wm/api/visit/write/site',
+        type: 'get',
+        data: {
+            siteID: '1fc3184b238049619b113072cf5b8812'
+        }
+    })
+</script>
+
+<script type="text/javascript">
+    jQuery.ajax({
+        url: '/wm/api/visit/write/article',
+        type: 'get',
+        data: {
+            siteID: '1fc3184b238049619b113072cf5b8812',
+            articleID:'62b7458d73c044679435f725fc9752dc',
+            articleName:encodeURIComponent("生命科学学院关于开展2026年度筑梦奖学金评定工作的通知")
+        }
+    })
+</script>
+
+</body>
+</html><!--kw9RdHLbDTH1Rntxn7eSEjONN97t5IzL4F/QwBEPtoFCNuQU10RHF8+I9/eEjIQv2jtlQjagPJezNtt3Kg19VO+BQpkDQvpxEtEZS9GadBWYNQRZjhtiNpHw4Ym7yX+kZDeutpW0GOcW8x7JzOMyXA==--><script type='text/javascript' src='../g_style/g_article.js'></script><link rel='stylesheet' href='/publish/gPublic/all.css'><script src='/cms/web/writeLog.jsp?siteID=27&channelID=1342&contentID=62b7458d73c044679435f725fc9752dc' async='async'></script><style type="text/css">
+    .divPlayerImgResponsive{max-width: 480px;overflow: hidden;position: relative;margin: 15px auto;}
+    .divPlayerResponsive2{text-align:center;max-width: 480px;overflow: hidden;position: relative;margin: 15px auto;}
+    .divPlayerResponsive2 video{width:100%;height: auto;}
+    .article i.iconfont{font-style: normal;}
+</style>
+<script type="text/javascript">
+    //2025-09-18 20:04:23
+    if (typeof jQuery == 'undefined') {
+        var myScript= document.createElement("script");
+        myScript.type = "text/javascript";
+        myScript.src="/publish/gpowersoft/js/jquery-3.5.1.min.js";
+        document.head.appendChild(myScript);
+    }
+</script>
+<script src="/publish/gpowersoft/js/videojs-ie8.min.js"></script>
+<script src="/publish/gpowersoft/js/video.js"></script>
+<script src="/publish/gpowersoft/js/videojs-flash.min.js"></script>
+<script src="/publish/gpowersoft/js/share-video-player.js"></script>
+<link href="/publish/gpowersoft/css/video-js-default.css" rel="stylesheet" type="text/css"/>
+<meta name="author" content="" /><meta name="description" content="" /><meta name="keywords" content="" /><meta name="author" content="" /><meta name="description" content="" /><meta name="keywords" content="" /><meta name="author" content="" /><meta name="description" content="" /><meta name="keywords" content="" /><meta name="ColumnName" content="通知公告" /><meta name="ColumnDescription" content="" /><meta name="ColumnKeywords" content="" /><meta name="ColumnType" content="通知公告" /><meta name="author" content="null" /><meta name="description" content="null" /><meta name="keywords" content="null" /><meta name="ArticleTitle" content="生命科学学院关于开展2026年度筑梦奖学金评定工作的通知" /><meta name="PubDate" content="2026-12-11 10:13:00" /><meta name="ContentSource" content="null" /><meta name="Image" content="null" /><meta name="Url" content="null" /><link rel='shortcut icon' href=''><script type='text/javascript' src='/publish/gPublic/all.js'></script></head><style>.selectTdClass{background-color:#edf5fa !important}.gpTable{ border-collapse:collapse;border:1px solid #000 }.gpTable td,.gpTable th{border:1px solid #000;  padding: 2px 3px;}.gpTable caption{border:1px dashed #DDD;border-bottom:0;padding:3px;text-align:center;}.gpTable th{border-top:1px solid #BBB;background-color:#F7F7F7;}.gpTable tr.firstRow th{border-top-width:2px;}.ue-table-interlace-color-single{ background-color: #fcfcfc; } .ue-table-interlace-color-double{ background-color: #f7faff; }td p{margin:0;padding:0;} th p{margin:0;padding:0;}blockquote {padding: 0 0 0 15px;margin: 0 0 18px;border-left: 5px solid #EEE;}</style>
+</body></html>
