@@ -1,0 +1,108 @@
+name: Release
+on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch: # dry run: build + smoke test only, publish is skipped
+permissions:
+  contents: read
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: x86_64-unknown-linux-gnu, os: ubuntu-22.04, rustflags: "" }
+          - { target: aarch64-unknown-linux-gnu, os: ubuntu-22.04-arm, rustflags: "" }
+          - { target: x86_64-unknown-linux-musl, os: ubuntu-24.04, rustflags: "" }
+          - { target: aarch64-unknown-linux-musl, os: ubuntu-24.04-arm, rustflags: "" }
+          - { target: x86_64-pc-windows-msvc, os: windows-2025, rustflags: "-C target-feature=+crt-static" }
+          - { target: aarch64-pc-windows-msvc, os: windows-11-arm, rustflags: "-C target-feature=+crt-static" }
+    runs-on: ${{ matrix.os }}
+    env:
+      TARGET: ${{ matrix.target }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions-rust-lang/setup-rust-toolchain@v2
+        with:
+          target: ${{ matrix.target }}
+          cache: false
+      - name: Install musl toolchain
+        if: contains(matrix.target, 'musl')
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y musl-tools
+          echo "CC_${TARGET//-/_}=musl-gcc" >> "$GITHUB_ENV"
+      - name: Use clang-cl for Windows ARM64
+        if: matrix.target == 'aarch64-pc-windows-msvc'
+        run: |
+          printf '%s\n' 'C:\Program Files\LLVM\bin' >> "$GITHUB_PATH"
+          echo "CC_aarch64_pc_windows_msvc=clang-cl" >> "$GITHUB_ENV"
+      - name: Build
+        env:
+          RUSTFLAGS: ${{ matrix.rustflags }}
+        run: cargo build --release --locked -p nwq --target "$TARGET"
+      - name: Smoke test
+        run: |
+          bin="target/$TARGET/release/nwq"
+          db="$RUNNER_TEMP/index.sqlite"
+          "$bin" --version
+          "$bin" --db "$db" sync
+          "$bin" --db "$db" status
+          "$bin" --db "$db" search has:attachment -n 1
+      - name: Package (Unix)
+        if: runner.os != 'Windows'
+        run: tar -czf "nwq-$TARGET.tar.gz" -C "target/$TARGET/release" nwq -C "$GITHUB_WORKSPACE" README.md LICENSE
+      - name: Package (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: Compress-Archive -Path "target/$env:TARGET/release/nwq.exe", README.md, LICENSE -DestinationPath "nwq-$env:TARGET.zip"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: nwq-${{ matrix.target }}
+          path: nwq-${{ matrix.target }}.*
+          if-no-files-found: error
+  publish:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Check tag matches workspace version
+        run: |
+          want=$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -n1)
+          if [ "v$want" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::tag $GITHUB_REF_NAME 与 Cargo.toml 版本 $want 不一致"
+            exit 1
+          fi
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: nwq-*
+          merge-multiple: true
+          path: dist
+      - name: Changelog
+        id: changelog
+        uses: cocogitto/cocogitto-action@v4
+        with:
+          command: changelog
+          args: --at ${{ github.ref_name }}
+      - name: Publish
+        env:
+          NOTES: ${{ steps.changelog.outputs.stdout }}
+        run: |
+          printf '%s\n' "$NOTES" > "$RUNNER_TEMP/notes.md"
+          cd dist
+          sha256sum nwq-* > SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" --verify-tag --latest \
+            --title "nwq $GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md" nwq-* SHA256SUMS
