@@ -15,8 +15,11 @@ use crate::urls;
 // Literal patterns: `Regex::new` cannot fail on them.
 static DATE_RE: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(\d{4})\D+(\d{1,2})\D+(\d{1,2})").expect("valid regex"));
+// Day-first cards: `11 2026-12`; anchored so titles cannot match.
+static DMY_RE: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"^\D*(\d{1,2})\D+(\d{4})\D+(\d{1,2})\D*$").expect("valid regex"));
 static LABEL_RE: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(作者|来源|发布日期|发布时间|浏览次数|点击次数|字号)\s*[：:]")
+    Regex::new(r"(作者|来源|发布日期|发布时间|时间|浏览次数|点击次数|字号)\s*[：:]")
         .expect("valid regex")
 });
 
@@ -59,8 +62,11 @@ fn text_of(el: ElementRef<'_>) -> String {
 }
 
 pub fn list_date(text: &str) -> Option<NaiveDate> {
-    let c = DATE_RE.captures(text)?;
-    NaiveDate::from_ymd_opt(c[1].parse().ok()?, c[2].parse().ok()?, c[3].parse().ok()?)
+    if let Some(c) = DATE_RE.captures(text) {
+        return NaiveDate::from_ymd_opt(c[1].parse().ok()?, c[2].parse().ok()?, c[3].parse().ok()?);
+    }
+    let c = DMY_RE.captures(text)?;
+    NaiveDate::from_ymd_opt(c[2].parse().ok()?, c[3].parse().ok()?, c[1].parse().ok()?)
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -70,14 +76,29 @@ pub struct ListItem {
     pub published: NaiveDate,
 }
 
+/// Link text with a leading/trailing list date removed; `None` if nothing is left.
+fn strip_date(title: String, date: &str) -> Option<String> {
+    let t = title
+        .strip_prefix(date)
+        .or_else(|| title.strip_suffix(date))
+        .unwrap_or(&title)
+        .trim();
+    (!t.is_empty()).then(|| t.to_owned())
+}
+
 fn parse_item(item: ElementRef<'_>, page_url: &Url, rules: &Rules) -> Option<ListItem> {
-    let link = item.select(&rules.link).next()?;
+    let link = if rules.link.matches(&item) {
+        item
+    } else {
+        item.select(&rules.link).next()?
+    };
     let url = page_url.join(link.value().attr("href")?).ok()?;
     if !matches!(url.scheme(), "http" | "https") {
         return None;
     }
     let url = urls::normalize(url);
-    let published = list_date(&text_of(item.select(&rules.date).next()?))?;
+    let date_text = text_of(item.select(&rules.date).next()?);
+    let published = list_date(&date_text)?;
     let from_sel = rules
         .title
         .as_ref()
@@ -91,7 +112,7 @@ fn parse_item(item: ElementRef<'_>, page_url: &Url, rules: &Rules) -> Option<Lis
                 .map(clean)
                 .filter(|t| !t.is_empty())
         })
-        .or_else(|| Some(text_of(link)).filter(|t| !t.is_empty()))?;
+        .or_else(|| strip_date(text_of(link), &date_text))?;
     Some(ListItem {
         url,
         title,
@@ -174,33 +195,51 @@ fn ext_of(name: &str) -> Option<String> {
         .then(|| ext.to_ascii_lowercase())
 }
 
+/// `(last path segment, extension)` when `url` points at a downloadable file.
+fn file_link(url: &Url) -> Option<(String, Option<String>)> {
+    let segment = url
+        .path_segments()
+        .and_then(|mut s| s.next_back())
+        .unwrap_or("")
+        .to_owned();
+    let ext = ext_of(&segment);
+    let is_file =
+        url.path().contains("/docs/") || ext.as_deref().is_some_and(|e| FILE_EXTS.contains(&e));
+    is_file.then_some((segment, ext))
+}
+
+/// An attachment for a list entry that links straight to a file.
+pub fn file_attachment(url: &Url, title: &str) -> Option<Attachment> {
+    let (_, ext) = file_link(url)?;
+    Some(Attachment {
+        name: title.to_owned(),
+        url: url.to_string(),
+        ext,
+    })
+}
+
 fn attachments(doc: &Html, page_url: &Url) -> Vec<Attachment> {
     // Literal selector: cannot fail to parse.
-    let Ok(sel) = Selector::parse("a[href]") else {
+    let Ok(sel) = Selector::parse("a[href], iframe") else {
         return Vec::new();
     };
     let mut seen = HashSet::new();
     let mut out = Vec::new();
     for a in doc.select(&sel) {
-        let Some(url) = a
-            .value()
-            .attr("href")
+        let attr = if a.value().name() == "iframe" {
+            a.value().attr("data-src").or_else(|| a.value().attr("src"))
+        } else {
+            a.value().attr("href")
+        };
+        let Some(url) = attr
             .and_then(|h| page_url.join(h).ok())
             .filter(|u| matches!(u.scheme(), "http" | "https"))
         else {
             continue;
         };
-        let segment = url
-            .path_segments()
-            .and_then(|mut s| s.next_back())
-            .unwrap_or("")
-            .to_owned();
-        let seg_ext = ext_of(&segment);
-        let is_file = url.path().contains("/docs/")
-            || seg_ext.as_deref().is_some_and(|e| FILE_EXTS.contains(&e));
-        if !is_file {
+        let Some((segment, seg_ext)) = file_link(&url) else {
             continue;
-        }
+        };
         let url = urls::normalize(url);
         if !seen.insert(url.clone()) {
             continue;
@@ -304,5 +343,53 @@ mod tests {
         let (u, r) = rules("cie");
         let html = "<div class=\"article\"><style>.x{color:red}</style><p>甲</p><p>乙</p></div>";
         assert_eq!(detail(html, &u, &r).body.as_deref(), Some("甲\n乙"));
+    }
+
+    #[test]
+    fn day_first_dates() {
+        let d = |s| list_date(s).map(|d| d.to_string());
+        assert_eq!(d("11 2026-12").as_deref(), Some("2026-12-11"));
+        assert_eq!(d("09 2026-09").as_deref(), Some("2026-09-09"));
+        assert_eq!(d("2026 09-29").as_deref(), Some("2026-09-29"));
+        assert_eq!(d("12-11"), None);
+        assert_eq!(d("2026-12"), None);
+    }
+
+    #[test]
+    fn item_may_be_the_link() {
+        let t = "[preset.p]\nitem=\"#l > a\"\npage=\"i{n}.htm\"\nlink=\"a[href]\"\ndate=\".d\"\ntitle=\"h3\"\nbody=\"b\"\ninfo=\"i\"\n[[source]]\nid=\"a\"\nname=\"A\"\nkind=\"college\"\nlist=\"https://a.nwafu.edu.cn/i.htm\"\npreset=\"p\"\n";
+        let c = Catalog::from_toml(t).unwrap();
+        let s = c.get("a").unwrap();
+        let html =
+            r#"<div id="l"><a href="a.htm"><div class="d">09 2026-09</div><h3>标题</h3></a></div>"#;
+        let items = list(html, s.list_url(), s.rules());
+        assert_eq!(items.len(), 1);
+        assert_eq!(items[0].title, "标题");
+        assert_eq!(items[0].published.to_string(), "2026-09-09");
+    }
+
+    #[test]
+    fn date_stripped_from_link_text_title() {
+        let (u, r) = rules("jiaowu");
+        let html = r#"<li><a href="a.htm"><span>2026-12-11</span>标题</a></li>"#;
+        assert_eq!(list(html, &u, &r)[0].title, "标题");
+    }
+
+    #[test]
+    fn time_label_recognized() {
+        let (u, r) = rules("cie");
+        let html = "<div class=\"article\"><div class=\"info\">来源： 作者： 时间：2026-12-09</div><p>正文</p></div>";
+        let d = detail(html, &u, &r);
+        assert_eq!((d.author, d.origin), (None, None));
+    }
+
+    #[test]
+    fn iframe_file_is_attachment() {
+        let (u, r) = rules("cie");
+        let html = r#"<div class="article"><iframe src="../pdf_view/viewer.html" data-src="../docs/2026-12/x.pdf"></iframe></div>"#;
+        let d = detail(html, &u, &r);
+        assert_eq!(d.attachments.len(), 1);
+        assert_eq!(d.attachments[0].name, "x.pdf");
+        assert_eq!(d.attachments[0].ext.as_deref(), Some("pdf"));
     }
 }
