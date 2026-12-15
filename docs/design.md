@@ -21,7 +21,7 @@ flowchart LR
 | nwq-core | 领域模型 Source/SourceKind/Notice/Attachment；查询语言（手写递归下降解析为 AST）；部分日期解析；无 IO | serde, chrono, thiserror |
 | nwq-store | SQLite schema 与迁移（`PRAGMA user_version`）、upsert、AST→SQL、排序分页、`regexp` 函数 | rusqlite (bundled, functions), regex, thiserror |
 | nwq-crawl | 来源目录 `sources.toml`（`include_str!` 内嵌）、HTTP、列表/详情解析、增量与限速 | tokio, reqwest (rustls), scraper, url, toml, thiserror |
-| nwq | clap CLI、表格/JSON 输出、sync 下载校验、打开浏览器 | clap, anyhow, directories, comfy-table, serde_json, open, zstd, sha2 |
+| nwq | clap CLI、表格/JSON 输出、sync 下载校验、打开浏览器 | clap, anyhow, directories, comfy-table, serde_json, open, zstd, sha2, reqwest, indicatif, tempfile |
 
 依赖方向 `nwq → nwq-crawl → nwq-store → nwq-core`；库用 thiserror，仅二进制用 anyhow。
 
@@ -174,7 +174,7 @@ word    = 连续的非空白且非 ( ) " | 字符 ;
 | `nwq show <ID>` | | 标题（加粗）、日期、来源、作者、发布单位、链接、空行、正文（无正文时提示用 `nwq open`）、附件列表；终端控制字符会被过滤 |
 | `nwq open <ID>` | | 系统浏览器打开 URL；仅 http(s)，否则拒绝 |
 | `nwq sources` | `--kind`(可重复) | 列 ID、名称、类型、通知数、最近发布 |
-| `nwq sync` | `--url <URL>`（env `NWQ_INDEX_URL`）, `--force` | 读 manifest → schema 不符则提示升级 nwq；sha256 与本地相同则“已是最新”；否则下载到临时文件、校验 sha256、解压、原子替换 |
+| `nwq sync` | `--url <URL>`（env `NWQ_INDEX_URL`）, `--force` | 读 manifest（`sha256`/`size` 描述**解压后**的 `index.sqlite`）→ schema 不符则提示升级 nwq；本地文件 size 与 sha256 均相同则“已是最新”（`--force` 跳过此检查）；否则下载 `.zst` 到临时文件，流式解压并计算 sha256（超过 `size` 即中止），校验通过后原子替换；下载进度条输出到 stderr（非终端时不显示） |
 | `nwq crawl` | `--src <ID>`(可重复), `--full`, `--since <DATE>`, `--max-pages <N>` | 见第 4 节；每个来源一行 `<id>\t新增 N\t更新 N\t失败 N`（出错时附 `\t错误：…`），进度与警告写 stderr |
 | `nwq status` | | 索引路径与大小、schema、构建时间、nwq 版本、收录起始、来源数、通知数（含正文）、附件数 |
 

@@ -20,6 +20,11 @@ comfy-table.workspace = true
 open.workspace = true
 serde.workspace = true
 serde_json.workspace = true
+reqwest.workspace = true
+sha2.workspace = true
+zstd.workspace = true
+indicatif.workspace = true
+tempfile.workspace = true
 
 [lints]
 workspace = true

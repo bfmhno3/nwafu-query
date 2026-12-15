@@ -9,6 +9,7 @@ pre-alpha，功能按 [docs/design.md](docs/design.md) 的路线图推进。
 ## 当前可用
 
 ```sh
+nwq sync                            # 下载最新的预构建索引
 nwq crawl --src cie --max-pages 1   # 抓取信息工程学院第 1 页到本地索引
 nwq status                          # 查看索引状态
 nwq s 奖学金 -研究生 after:2026-09

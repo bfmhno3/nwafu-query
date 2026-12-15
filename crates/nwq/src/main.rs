@@ -18,6 +18,7 @@ use nwq_store::{Record, SearchOptions, Sort, Store};
 
 mod argv;
 mod render;
+mod sync;
 
 #[derive(Parser)]
 #[command(name = "nwq", version, about = "西北农林科技大学通知公告检索工具")]
@@ -50,11 +51,21 @@ enum Command {
     /// 列出已收录的来源
     Sources(SourcesArgs),
     /// 下载最新的预构建索引
-    Sync,
+    Sync(SyncArgs),
     /// 抓取来源并更新本地索引（维护者使用）
     Crawl(CrawlArgs),
     /// 显示本地索引状态
     Status,
+}
+
+#[derive(Args)]
+struct SyncArgs {
+    /// 索引发布地址：包含 manifest.json 与 index.sqlite.zst 的目录 URL
+    #[arg(long, env = "NWQ_INDEX_URL", value_name = "URL", default_value = sync::DEFAULT_INDEX_URL)]
+    url: String,
+    /// 跳过“已是最新”检查，总是重新下载
+    #[arg(long)]
+    force: bool,
 }
 
 #[derive(Clone, Copy, ValueEnum)]
@@ -215,7 +226,7 @@ fn run_crawl(db: PathBuf, args: CrawlArgs) -> anyhow::Result<ExitCode> {
     })
 }
 
-fn human_size(bytes: u64) -> String {
+pub(crate) fn human_size(bytes: u64) -> String {
     if bytes >= 1_048_576 {
         format!("{:.1} MB", bytes as f64 / 1_048_576.0)
     } else {
@@ -393,6 +404,6 @@ fn main() -> anyhow::Result<ExitCode> {
         Command::Show(a) => run_show(db_path(cli.db)?, a.id, color),
         Command::Open(a) => run_open(db_path(cli.db)?, a.id),
         Command::Sources(a) => run_sources(db_path(cli.db)?, a, color),
-        Command::Sync => bail!("`nwq sync` 尚未实现，见 docs/design.md 的路线图"),
+        Command::Sync(a) => sync::run(&db_path(cli.db)?, &a.url, a.force),
     }
 }
