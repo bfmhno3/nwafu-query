@@ -191,7 +191,12 @@ nwq s '/第[一二三]轮/' src:jiaowu
 
 ## 8. 索引发布
 
-`.github/workflows/index.yml`（M3）：cron `0 22 * * *`（北京 06:00）+ `workflow_dispatch`；构建 nwq → 下载上一版 `index.sqlite.zst`（首跑 404 忽略）→ `nwq crawl --db index.sqlite` → `zstd -19` → `manifest.json {schema_version, built_at, sha256, size}` → `gh release upload index … --clobber`（固定 prerelease tag `index`）。默认 URL `https://github.com/bfmhno3/nwafu-query/releases/download/index/`。
+`.github/workflows/index.yml`：cron `0 22 * * *`（北京 06:00）+ `workflow_dispatch`；构建 nwq → 下载上一版 `index.sqlite.zst`（首跑无 release 则从头抓取）→ `nwq crawl --db index.sqlite` → `VACUUM` → `manifest.json {schema_version, built_at, sha256, size}` → `zstd -19` → `gh release upload index … --clobber`。默认 URL `https://github.com/bfmhno3/nwafu-query/releases/download/index/`。
+
+- manifest 的 `sha256`/`size` 描述**解压后**的 `index.sqlite`，在 `VACUUM` 之后计算。
+- 固定 prerelease tag `index`，首次运行时自动创建。
+- 先上传 `index.sqlite.zst` 再上传 `manifest.json`：两次上传之间客户端会校验失败而不会替换本地索引。
+- crawl 退出码 1 → 作业失败、不发布；退出码 2（部分来源失败）→ 照常发布，随后将本次运行标红。
 
 风险：GitHub 托管 runner 访问校园站点或学生访问 GitHub 可能慢/受限（unverified）。退路：自建 runner/VPS cron；`NWQ_INDEX_URL` 指向国内镜像。
 
@@ -204,6 +209,6 @@ workspace 结构、just 配方、cocogitto 发版流程、Nix 环境见 [AGENTS.
 - **M0** 骨架（已完成）。
 - **M1**（已完成）crawl + store：school、jiaowu、cie 端到端入库，`crawl`/`status`，fixture 测试，实测索引体积。
 - **M2**（已完成）查询语言 + `search/show/open/sources`。
-- **M3** 全量来源目录、`index.yml`、`sync`。
+- **M3** 全量来源目录、`index.yml`、`sync`。（已完成）
 - **M4** tag 触发多平台二进制发布（Linux/macOS/Windows）+ 安装说明。
 - 之后可选 TUI/Web 前端（复用 nwq-store）。

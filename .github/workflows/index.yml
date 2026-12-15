@@ -1,0 +1,67 @@
+name: Index
+on:
+  schedule:
+    - cron: "0 22 * * *" # 06:00 Beijing
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: index
+  cancel-in-progress: false
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions-rust-lang/setup-rust-toolchain@v2
+      - run: cargo build --release --locked -p nwq
+      - name: Download previous index
+        run: |
+          if gh release view index --json assets -q '.assets[].name' 2>/dev/null | grep -qx index.sqlite.zst; then
+            gh release download index -p index.sqlite.zst
+            zstd -d --rm -f index.sqlite.zst -o index.sqlite
+          else
+            echo "No previous index; crawling from scratch"
+          fi
+      - name: Crawl
+        id: crawl
+        run: |
+          set +e
+          ./target/release/nwq crawl --db index.sqlite
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          [ "$code" -eq 0 ] || [ "$code" -eq 2 ]
+      - name: Build manifest
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, sqlite3
+          con = sqlite3.connect("index.sqlite")
+          con.execute("VACUUM")
+          schema = con.execute("PRAGMA user_version").fetchone()[0]
+          built_at = con.execute("SELECT value FROM meta WHERE key = 'built_at'").fetchone()[0]
+          con.close()
+          h = hashlib.sha256()
+          with open("index.sqlite", "rb") as f:
+              for chunk in iter(lambda: f.read(1 << 20), b""):
+                  h.update(chunk)
+          m = {"schema_version": schema, "built_at": built_at,
+               "sha256": h.hexdigest(), "size": os.path.getsize("index.sqlite")}
+          with open("manifest.json", "w") as f:
+              json.dump(m, f)
+          print(m)
+          PY
+          zstd -19 -T0 -q -f index.sqlite -o index.sqlite.zst
+      - name: Publish
+        run: |
+          gh release view index >/dev/null 2>&1 || gh release create index --prerelease \
+            --title "预构建索引" --notes "由 index.yml 每日自动更新，供 nwq sync 下载。"
+          gh release upload index index.sqlite.zst --clobber
+          gh release upload index manifest.json --clobber
+      - name: Fail on partial crawl
+        if: steps.crawl.outputs.code == '2'
+        run: |
+          echo "::error::部分来源抓取失败，详见 Crawl 步骤输出"
+          exit 1
