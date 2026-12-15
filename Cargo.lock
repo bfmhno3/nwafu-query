@@ -1250,7 +1250,7 @@ dependencies = [
 
 [[package]]
 name = "nwq"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "anyhow",
  "chrono",
@@ -1273,7 +1273,7 @@ dependencies = [
 
 [[package]]
 name = "nwq-core"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "chrono",
  "serde",
@@ -1282,7 +1282,7 @@ dependencies = [
 
 [[package]]
 name = "nwq-crawl"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "chrono",
  "futures-util",
@@ -1300,7 +1300,7 @@ dependencies = [
 
 [[package]]
 name = "nwq-store"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "chrono",
  "nwq-core",
