@@ -162,6 +162,49 @@ async fn incremental_runs() {
 }
 
 #[tokio::test]
+async fn file_entries_are_attachments() {
+    let page =
+        r#"<ul><li><span>2026-12-10</span><a href="../docs/2026-12/x.pdf">值班表</a></li></ul>"#;
+    let f = FakeFetcher::new(&[("index.htm", Ok(page))]);
+    let store = Mutex::new(Store::open_in_memory().unwrap());
+    let r = run(&f, &store, false, None).await;
+    assert_eq!(r.added, 1);
+    assert!(f.take_log().iter().all(|l| !l.ends_with(".pdf")));
+    let n = store
+        .lock()
+        .unwrap()
+        .get_notice("https://t.nwafu.edu.cn/docs/2026-12/x.pdf")
+        .unwrap()
+        .unwrap();
+    assert_eq!(n.body, None);
+    assert_eq!(n.attachments.len(), 1);
+    assert_eq!(n.attachments[0].name, "值班表");
+    assert_eq!(n.attachments[0].ext.as_deref(), Some("pdf"));
+}
+
+#[tokio::test]
+async fn detail_uses_rules_of_its_host() {
+    let catalog = format!(
+        "{CATALOG}\n[[source]]\nid = \"u\"\nname = \"U\"\nkind = \"college\"\nlist = \"https://u.nwafu.edu.cn/tzgg/index.htm\"\npreset = \"p\"\nitem = \"li\"\nlink = \"a[href]\"\ndate = \"span\"\npage = \"index{{n}}.htm\"\nbody = \".cont\"\ninfo = \".info\"\n"
+    );
+    let page = r#"<ul><li><span>2026-12-10</span><a href="https://u.nwafu.edu.cn/tzgg/x.htm">X</a></li></ul>"#;
+    let f = FakeFetcher::new(&[("index.htm", Ok(page))]);
+    f.pages.borrow_mut().insert(
+        "https://u.nwafu.edu.cn/tzgg/x.htm".to_owned(),
+        Ok(r#"<div class="cont"><p>正文U</p></div>"#.to_owned()),
+    );
+    let store = Mutex::new(Store::open_in_memory().unwrap());
+    run_with(&catalog, &f, &store, false, None).await;
+    let n = store
+        .lock()
+        .unwrap()
+        .get_notice("https://u.nwafu.edu.cn/tzgg/x.htm")
+        .unwrap()
+        .unwrap();
+    assert_eq!(n.body.as_deref(), Some("正文U"));
+}
+
+#[tokio::test]
 async fn empty_first_page_is_error() {
     let f = FakeFetcher::new(&[("index.htm", Ok("<html></html>"))]);
     let store = Mutex::new(Store::open_in_memory().unwrap());

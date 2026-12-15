@@ -1,6 +1,6 @@
 //! Incremental crawler: walks list pages newest-first and stores new or changed notices.
 
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 use std::sync::{Mutex, MutexGuard, PoisonError};
 
 use chrono::{NaiveDate, SecondsFormat, Utc};
@@ -9,7 +9,7 @@ use futures_util::stream;
 use nwq_core::{Notice, Source};
 use nwq_store::{Store, Upsert};
 
-use crate::catalog::{Catalog, SourceSpec};
+use crate::catalog::{Catalog, Rules, SourceSpec};
 use crate::fetch::{Fetch, FetchError};
 use crate::{CrawlError, parse, urls};
 
@@ -71,6 +71,13 @@ pub async fn crawl<F: Fetch>(
         .filter_map(|s| s.list_url().host_str().map(str::to_owned))
         .collect();
     let list_hosts = &list_hosts;
+    let mut detail_rules: HashMap<String, &Rules> = HashMap::new();
+    for s in catalog.specs() {
+        if let Some(h) = s.list_url().host_str() {
+            detail_rules.entry(h.to_owned()).or_insert(s.rules());
+        }
+    }
+    let detail_rules = &detail_rules;
 
     let mut results: Vec<(usize, SourceReport)> = stream::iter(selected.iter().enumerate())
         .map(|(i, spec)| async move {
@@ -83,6 +90,7 @@ pub async fn crawl<F: Fetch>(
                 store,
                 spec,
                 list_hosts,
+                detail_rules,
                 opts,
                 on_event,
             };
@@ -103,6 +111,8 @@ struct Ctx<'a, F> {
     store: &'a Mutex<Store>,
     spec: &'a SourceSpec,
     list_hosts: &'a HashSet<String>,
+    /// Detail-page rules by host: the first source listed on that host wins.
+    detail_rules: &'a HashMap<String, &'a Rules>,
     opts: &'a CrawlOptions,
     on_event: &'a dyn Fn(Event<'_>),
 }
@@ -140,6 +150,7 @@ async fn walk<F: Fetch>(
         store,
         spec,
         list_hosts,
+        detail_rules,
         opts,
         on_event,
     } = *cx;
@@ -216,10 +227,18 @@ async fn walk<F: Fetch>(
                 body: None,
                 attachments: Vec::new(),
             };
-            if urls::has_detail(&item.url, list_hosts) {
+            if let Some(att) = parse::file_attachment(&item.url, &notice.title) {
+                notice.attachments = vec![att];
+            } else if urls::has_detail(&item.url, list_hosts) {
                 match fetcher.get(&item.url).await {
                     Ok(html) => {
-                        let d = parse::detail(&html, &item.url, rules);
+                        let detail_rules = item
+                            .url
+                            .host_str()
+                            .and_then(|h| detail_rules.get(h))
+                            .copied()
+                            .unwrap_or(rules);
+                        let d = parse::detail(&html, &item.url, detail_rules);
                         if d.body.is_none() {
                             warn(format!("{} 未找到正文", item.url));
                         }

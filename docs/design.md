@@ -76,7 +76,14 @@ preset = "card"             # 可在 source 内覆盖任一 preset 字段
 - 不存在的列表页：302 → `/403.htm` → 最终 404。
 - 学校列表**并非全程按日期倒序**：index–index2 是最新 ~50 条（2026 年），之后从 2009 年起按日期**升序**排到 index148（2025-12）。2022–2025 年的条目位于 index137 之后。故 source 可设 `tail = true`（school 已设）：头部按下述规则抓完后，从 pager 中最大的页号（index148）起**倒序**往前抓，直到某页全部早于 `since`（或全部已在库中）为止；`--max-pages` 对头部与尾部合计。实测默认窗口内 school 共 277 条（2022-12-15 起），再次运行只请求 2 个列表页。
 - 部分学院页（如 `cie.nwafu.edu.cn/dqgz/...`）与站外链接（`rcb.nwafu.edu.cn/zt/`、`lib.nwafu.edu.cn/engine2/`）使用其他模板，M1 实测约 7% 的条目因此 `body = NULL`（抓取时打印“未找到正文”）。
-附件规则固定：详情页内 href 含 `/docs/` 或以 `pdf doc docx xls xlsx ppt pptx zip rar 7z wps` 结尾的链接，去重，名称取 `download` 属性或链接文本。
+附件规则固定：详情页内 `a[href]` 的 href、或 `iframe` 的 `data-src`/`src`，含 `/docs/` 或以 `pdf doc docx xls xlsx ppt pptx zip rar 7z wps` 结尾的链接，去重，名称取 `download` 属性或链接文本（iframe 取文件名）。
+
+通用解析规则：
+
+- 日期：先匹配 `YYYY M D`；失败时回退到整段文本的日在前格式 `DD YYYY-MM`（gs / xuegong 的日期卡片 `11` / `2026-12`）。
+- 条目本身即链接（`link` 匹配 `item` 自身，如 xuegong 的 `#list-content > a`）时，直接使用该元素。
+- 标题取自链接文本时，剔除其首/尾的列表日期（dyxy 的 `<a><span>日期</span>标题</a>`）。
+- 详情元信息标签识别 `作者 来源 发布日期 发布时间 时间 浏览次数 点击次数 字号`（iswc 用 `时间：`）。
 
 v1 目录：学校通知公告、教务处、研究生院、后勤、就业、综合素质教育学院 + 学院部所页列出的全部学院（已确认的栏目先行；水保学院 iswc.cas.cn 需单独 preset，`page = "index_{n}.html"`）。
 
@@ -85,7 +92,7 @@ v1 目录：学校通知公告、教务处、研究生院、后勤、就业、�
 - 从 `index.htm` 起逐页；某页全部条目 URL 已在库中 → 停（置顶条目不影响该判定）；`--full` 忽略此规则。
 - 时间窗口：只收录发布日期 ≥ `since`（默认今天往前 4 年），某页全部条目早于 `since` → 停；第 2 页起列表页返回 4xx → 停；第 1 页失败或解析出 0 条 → 该来源报错。
 - URL 规范化作为去重键：scheme→https、host 小写、`.nwsuaf.edu.cn`→`.nwafu.edu.cn`、去 fragment（2026-12-14 核实 www/jiaowu/cie/gs 两域名页面一致）。同一通知出现在多个来源 → 一条 notice，多条 notice_sources。
-- 只对 host 属于 `*.nwafu.edu.cn` / `*.nwsuaf.edu.cn` 或任一来源 list host 的条目抓详情；其他（微信等）只存列表信息，`body = NULL`。
+- 只对 host 属于 `*.nwafu.edu.cn` / `*.nwsuaf.edu.cn` 或任一来源 list host 的条目抓详情；其他（微信等）只存列表信息，`body = NULL`。列表条目本身指向文件（`/docs/` 或文件扩展名）时不抓取，直接存为附件（名称取列表标题），`body = NULL`。详情按 host 匹配来源规则解析（该 host 上第一个来源的规则），无匹配则用所属来源的规则（学院转载教务处、研究生院通知时模板不同）。
 - 礼貌：UA `nwq/<version> (+https://github.com/bfmhno3/nwafu-query)`；每 host 串行、请求间隔 ≥500 ms；最多 8 个 host 并行；超时 20 s；仅超时/5xx 重试 3 次（1/2/4 s）；详情 4xx → 仅保存列表信息并计入“失败”；详情超时/5xx/网络错误 → 不入库、计入“失败”，仅当之后某次运行再次抓到该页（或 `--full`）才会重试；增量运行对库中已有条目只建立与来源的关联，不更新内容。
 - 单来源失败不影响其他来源；结束时按来源打印 新增/更新/失败；首页解析出 0 条视为模板失效。
 - 退出码：0 全部成功，2 部分来源失败（CI 仍发布索引后再标红），1 致命错误。
