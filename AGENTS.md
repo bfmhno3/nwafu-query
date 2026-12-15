@@ -74,7 +74,7 @@
 
 - SemVer; single version in `[workspace.package].version`; tags `vX.Y.Z`.
 - Never edit versions or `CHANGELOG.md` by hand.
-- `just release` (`cog bump --auto`) runs `just check`, sets the version, updates lockfile and changelog, commits `chore(version): …` and tags. Pushing is manual: `git push --follow-tags`.
+- `just release` (`cog bump --auto`) runs `just check`, sets the version, updates lockfile and changelog, commits `chore(version): …` and tags. Pushing is manual: `git push --follow-tags`. Pushing the `vX.Y.Z` tag runs `.github/workflows/release.yml`, which publishes the binaries.
 - On 0.x `cog bump --auto` never reaches 1.0.0 (breaking → minor); 1.0.0 is a deliberate `cog bump --major`.
 - Index `SCHEMA_VERSION` (nwq-store, `PRAGMA user_version`) is separate: any schema change increments it, adds a migration and is a breaking commit.
 

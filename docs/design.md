@@ -200,6 +200,10 @@ nwq s '/第[一二三]轮/' src:jiaowu
 
 风险：GitHub 托管 runner 访问校园站点或学生访问 GitHub 可能慢/受限（unverified）。退路：自建 runner/VPS cron；`NWQ_INDEX_URL` 指向国内镜像。
 
+### 二进制发布
+
+`.github/workflows/release.yml`：推送 tag `v*.*.*`（`just release` + `git push --follow-tags`）触发；在原生 runner 上构建 6 个目标（Linux gnu/musl × Windows，各 x86_64 与 aarch64），逐个运行冒烟测试（`--version`、`sync`、`status`、`search`），全部成功后才创建 GitHub Release：资产 `nwq-<target>.tar.gz|zip` + `SHA256SUMS`，正文为 cog 生成的 changelog，并标记 `--latest`（`index` prerelease 不参与）。`workflow_dispatch` 为演练：只构建和冒烟测试，不发布。前置条件：`index` release 已存在，因为冒烟测试会运行 `sync`。
+
 ## 9. 工程约定
 
 workspace 结构、just 配方、cocogitto 发版流程、Nix 环境见 [AGENTS.md](../AGENTS.md)，此处不重复。
@@ -210,5 +214,5 @@ workspace 结构、just 配方、cocogitto 发版流程、Nix 环境见 [AGENTS.
 - **M1**（已完成）crawl + store：school、jiaowu、cie 端到端入库，`crawl`/`status`，fixture 测试，实测索引体积。
 - **M2**（已完成）查询语言 + `search/show/open/sources`。
 - **M3** 全量来源目录、`index.yml`、`sync`。（已完成）
-- **M4** tag 触发多平台二进制发布（Linux/macOS/Windows）+ 安装说明。
+- **M4**（已完成）tag 触发多平台二进制发布（Linux gnu/musl、Windows，x86_64/aarch64；不含 macOS）+ 安装说明（含 Nix flake）。
 - 之后可选 TUI/Web 前端（复用 nwq-store）。

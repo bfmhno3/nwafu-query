@@ -6,6 +6,64 @@
 
 pre-alpha，功能按 [docs/design.md](docs/design.md) 的路线图推进。
 
+## 安装
+
+### 预编译二进制
+
+从 [Releases](https://github.com/bfmhno3/nwafu-query/releases/latest) 下载：
+
+| 文件 | 平台 |
+| --- | --- |
+| `nwq-x86_64-unknown-linux-musl.tar.gz` | Linux x86_64，静态链接，任意发行版 |
+| `nwq-aarch64-unknown-linux-musl.tar.gz` | Linux aarch64，静态链接，任意发行版 |
+| `nwq-x86_64-unknown-linux-gnu.tar.gz` | Linux x86_64，需 glibc ≥ 2.35 |
+| `nwq-aarch64-unknown-linux-gnu.tar.gz` | Linux aarch64，需 glibc ≥ 2.35 |
+| `nwq-x86_64-pc-windows-msvc.zip` | Windows x86_64 |
+| `nwq-aarch64-pc-windows-msvc.zip` | Windows ARM64 |
+
+暂不提供 macOS 二进制，macOS 用户请用 cargo 或 Nix 安装。
+
+Linux：
+
+```sh
+target=x86_64-unknown-linux-musl
+base=https://github.com/bfmhno3/nwafu-query/releases/latest/download
+curl -LO "$base/nwq-$target.tar.gz" -LO "$base/SHA256SUMS"
+sha256sum --ignore-missing -c SHA256SUMS
+tar -xzf "nwq-$target.tar.gz" nwq
+install -Dm755 nwq ~/.local/bin/nwq
+```
+
+Windows（PowerShell）：
+
+```powershell
+$target = "x86_64-pc-windows-msvc"   # ARM64 用 aarch64-pc-windows-msvc
+$base = "https://github.com/bfmhno3/nwafu-query/releases/latest/download"
+Invoke-WebRequest "$base/nwq-$target.zip" -OutFile nwq.zip
+Invoke-WebRequest "$base/SHA256SUMS" -OutFile SHA256SUMS
+(Get-FileHash nwq.zip -Algorithm SHA256).Hash.ToLower()   # 与 SHA256SUMS 中对应行比对
+Expand-Archive nwq.zip -DestinationPath "$HOME\nwq"
+$p = [Environment]::GetEnvironmentVariable("Path", "User")
+[Environment]::SetEnvironmentVariable("Path", "$p;$HOME\nwq", "User")   # 重开终端生效
+```
+
+### Cargo
+
+```sh
+cargo install --locked --git https://github.com/bfmhno3/nwafu-query nwq
+```
+
+需要最新 stable Rust；指定版本加 `--tag vX.Y.Z`。
+
+### Nix
+
+```sh
+nix profile install github:bfmhno3/nwafu-query
+nix run github:bfmhno3/nwafu-query -- s 奖学金
+```
+
+安装后先运行 `nwq sync` 下载索引。
+
 ## 当前可用
 
 ```sh
